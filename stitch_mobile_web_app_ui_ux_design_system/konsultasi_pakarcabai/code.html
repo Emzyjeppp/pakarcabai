@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>PakarCabai - Sistem Pakar Penyakit Tanaman Cabai</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary-fixed-dim":"#93ccff","text-muted":"#627D98","secondary":"#006398","text-display":"#0B1A2C","sky-vibrant":"#0284C7","on-error-container":"#93000a","on-primary":"#ffffff","status-healthy":"#10B981","surface-container":"#e3efff","on-tertiary-fixed-variant":"#005236","on-surface-variant":"#43474d","on-error":"#ffffff","surface-container-lowest":"#ffffff","primary":"#00152a","secondary-fixed":"#cce5ff","inverse-primary":"#b0c9e8","surface-container-highest":"#cee5ff","on-secondary":"#ffffff","on-tertiary-container":"#00a472","error":"#ba1a1a","surface":"#f7f9ff","on-surface":"#001d32","on-tertiary":"#ffffff","tertiary":"#00190e","outline":"#74777e","status-warning":"#F59E0B","surface-variant":"#cee5ff","surface-dim":"#c1ddfb","primary-fixed":"#d1e4ff","surface-subtle":"#EFF3FA","inverse-on-surface":"#e8f2ff","on-background":"#001d32","primary-container":"#102a43","surface-white":"#FFFFFF","on-primary-fixed-variant":"#314863","surface-container-low":"#edf4ff","surface-container-high":"#d8eaff","navy-header":"#0D1B2A","on-secondary-fixed-variant":"#004b73","tertiary-container":"#00301e","tertiary-fixed-dim":"#4edea3","on-secondary-container":"#00476e","on-tertiary-fixed":"#002113","surface-tint":"#49607c","status-danger":"#EF4444","on-primary-container":"#7a92b0","inverse-surface":"#16334a","error-container":"#ffdad6","primary-fixed-dim":"#b0c9e8","canvas-bg":"#F4F7FC","background":"#f7f9ff","surface-bright":"#f7f9ff","on-primary-fixed":"#011d35","outline-variant":"#c3c6ce","navy-accent":"#1A237E","secondary-container":"#5bb8fe","on-secondary-fixed":"#001d31","tertiary-fixed":"#6ffbbe"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1.5rem","space-lg":"1.5rem","space-2xs":"0.25rem","space-sm":"0.75rem","margin-desktop":"3rem","space-2xl":"3rem","gutter-desktop":"2rem","space-3xl":"4rem","space-xs":"0.5rem","space-xl":"2rem","gutter":"1.5rem","space-md":"1rem"},"fontFamily":{"label-sm":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"code-sm":["Space Grotesk"],"title-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"]},"fontSize":{"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"headline-xl-mobile":["30px",{"lineHeight":"38px","letterSpacing":"-0.01em","fontWeight":"800"}],"headline-xl":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"code-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"700"}]}}}}</script></head><body class="bg-canvas-bg font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface-white/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-margin lg:px-margin-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm shrink-0"><div class="w-9 h-9 rounded-lg bg-navy-header flex items-center justify-center shadow-[0_2px_6px_rgba(16,42,67,0.12)]"><span class="material-symbols-outlined text-tertiary-fixed text-[20px]">eco</span></div><span class="font-title-lg text-title-lg text-primary tracking-tight">PakarCabai</span></div><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-secondary-fixed text-on-secondary-fixed font-bold rounded-lg"><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="beranda" href="#">Beranda</a><a aria-current="page" class="px-space-sm py-space-xs transition-colors bg-secondary-fixed text-on-secondary-fixed font-bold rounded-lg" data-path="konsultasi" href="#">Konsultasi</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="daftar-penyakit" href="#">Daftar Penyakit</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="riwayat" href="#">Riwayat</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="tentang-&-metode" href="#">Tentang & Metode</a></nav><div class="flex items-center gap-space-sm shrink-0"><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-subtle"><span class="w-2 h-2 rounded-full bg-status-healthy"></span><span class="font-code-sm text-code-sm text-on-surface-variant">Forward Chaining AI</span></div><div class="flex items-center gap-space-xs pl-space-2xs pr-space-sm py-space-2xs rounded-full bg-surface-container-low"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="hidden md:inline font-label-md text-label-md text-on-surface">Agronomis</span></div></div></div></header><main class="w-full pt-16 bg-canvas-bg"><div class="flex flex-col w-full">
+<section class="max-w-7xl mx-auto w-full px-margin lg:px-margin-desktop pt-space-lg pb-space-md">
+<div class="bg-surface-white rounded-2xl shadow-sm p-space-md lg:px-space-xl lg:py-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-status-healthy/15 text-status-healthy flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-status-healthy uppercase">Tahap 1</span>
+<span class="font-label-lg text-label-lg text-on-surface">Input Gambar / Scan</span>
+</div>
+</div>
+<div class="hidden md:block flex-1 h-1 bg-status-healthy/30 rounded-full mx-space-sm"></div>
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="font-code-sm text-code-sm">2</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-sky-vibrant uppercase">Tahap 2 • Aktif</span>
+<span class="font-label-lg text-label-lg text-text-display">Tanya-Jawab Gejala</span>
+</div>
+</div>
+<div class="hidden md:block flex-1 h-1 bg-surface-subtle rounded-full mx-space-sm"></div>
+<div class="flex items-center gap-space-sm opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-subtle text-text-muted flex items-center justify-center shrink-0">
+<span class="font-code-sm text-code-sm">3</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-muted uppercase">Tahap 3</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Hasil Diagnosis</span>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto w-full px-margin lg:px-margin-desktop pb-space-2xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start">
+<div class="lg:col-span-6 flex flex-col gap-space-lg">
+<div class="bg-surface-white rounded-3xl shadow-md p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-sky-vibrant text-[22px]">center_focus_strong</span>
+<h2 class="font-title-lg text-title-lg text-text-display">Referensi Visual & Scan</h2>
+</div>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle font-code-sm text-code-sm text-on-surface-variant">
+              SPECIMEN #CB-042
+            </span>
+</div>
+<div class="relative rounded-2xl overflow-hidden bg-primary-container group">
+<img class="w-full h-80 object-cover transition-transform duration-300 ease-out" data-alt="Close-up macro photograph of a fresh green chili pepper leaf showing small circular dry brown and gray spots with subtle yellow halos, natural daylight agricultural field photography, crisp botanical detail, cool clinical contrast matching navy and ice-blue interface tones." id="specimen-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCyatpZgsT_Esh-CBvnaXK10cJxcg18WIdS-KPDC1v4BCaTmQYJUR4AtP1sdNePY6MtBSu9ef0m_YzOFBIwCtR2FqBJM7ggf0AWnzS1sH4e4ZOA9O-ka2EZjgSMW_oo058FMid-yZrw66YZw4s6PtIdzsEd3ee5eOaaBCNhKllbS1FfWOO5OL_1_zGioYxYlql6w2iwFC6mZ5j1lh7zpI5t5KewiIsb_ff4sGiKaw"/>
+<div class="absolute inset-0 pointer-events-none p-space-md flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="w-6 h-6 relative">
+<span class="absolute top-0 left-0 w-4 h-0.5 bg-surface-white/90 rounded-full"></span>
+<span class="absolute top-0 left-0 w-0.5 h-4 bg-surface-white/90 rounded-full"></span>
+</div>
+<div class="px-space-sm py-space-2xs rounded-full bg-navy-header/75 backdrop-blur-md text-on-primary font-code-sm text-code-sm flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-status-warning"></span>
+<span>Fokus: Bercak Daun</span>
+</div>
+<div class="w-6 h-6 relative">
+<span class="absolute top-0 right-0 w-4 h-0.5 bg-surface-white/90 rounded-full"></span>
+<span class="absolute top-0 right-0 w-0.5 h-4 bg-surface-white/90 rounded-full"></span>
+</div>
+</div>
+<div class="self-center w-12 h-12 rounded-full bg-surface-white/10 backdrop-blur-xs flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>
+</div>
+<div class="flex justify-between items-end">
+<div class="w-6 h-6 relative">
+<span class="absolute bottom-0 left-0 w-4 h-0.5 bg-surface-white/90 rounded-full"></span>
+<span class="absolute bottom-0 left-0 w-0.5 h-4 bg-surface-white/90 rounded-full"></span>
+</div>
+<span class="px-space-sm py-space-2xs rounded-lg bg-navy-header/75 backdrop-blur-md text-on-primary font-code-sm text-code-sm">
+                  Zoom: <span id="zoom-label">1.0x</span> • 1080p
+                </span>
+<div class="w-6 h-6 relative">
+<span class="absolute bottom-0 right-0 w-4 h-0.5 bg-surface-white/90 rounded-full"></span>
+<span class="absolute bottom-0 right-0 w-0.5 h-4 bg-surface-white/90 rounded-full"></span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-space-sm">
+<button class="flex items-center justify-center gap-space-xs py-space-sm px-space-sm rounded-xl bg-surface-subtle hover:bg-surface-container-high text-primary-container font-label-md text-label-md transition-colors" onclick="simulateAction('Kamera siap digunakan')" type="button">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span>Buka Kamera</span>
+</button>
+<button class="flex items-center justify-center gap-space-xs py-space-sm px-space-sm rounded-xl bg-surface-subtle hover:bg-surface-container-high text-primary-container font-label-md text-label-md transition-colors" onclick="simulateAction('Foto sampel diperbarui')" type="button">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+<span>Unggah Foto</span>
+</button>
+<button class="flex items-center justify-center gap-space-xs py-space-sm px-space-sm rounded-xl bg-secondary-fixed/60 hover:bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md transition-colors" id="zoom-btn" onclick="toggleZoom()" type="button">
+<span class="material-symbols-outlined text-[18px]">zoom_in</span>
+<span>Zoom/Potong</span>
+</button>
+</div>
+<div class="bg-surface-subtle rounded-2xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">analytics</span>
+<span class="font-label-lg text-label-lg text-text-display">Analisis Visual Awal</span>
+</div>
+<span class="font-code-sm text-code-sm text-status-healthy">Terdeteksi</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-white rounded-xl p-space-sm flex items-center gap-space-sm shadow-xs">
+<span class="w-3 h-3 rounded-full bg-status-warning shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-text-muted truncate">Indikator Warna</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Klorosis Kuning (24%)</span>
+</div>
+</div>
+<div class="bg-surface-white rounded-xl p-space-sm flex items-center gap-space-sm shadow-xs">
+<span class="w-3 h-3 rounded-full bg-status-danger shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-text-muted truncate">Tekstur Bercak</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Nekrotik Bulat Kering</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-sky-vibrant text-[18px] shrink-0 mt-0.5">tips_and_updates</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface">Rekomendasi Fokus:</strong> Sarankan pemeriksaan gejala <span class="font-code-sm text-code-sm text-secondary">G13–G15</span> (pola bercak daun Cercospora).
+              </p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 flex flex-col gap-space-lg">
+<div class="bg-surface-white rounded-3xl shadow-xl p-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-label-md text-label-md text-text-muted" id="progress-text">Pertanyaan 2 dari 3</span>
+<span class="px-space-sm py-space-2xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-code-sm text-code-sm" id="symptom-code">
+                G13
+              </span>
+</div>
+<div class="w-full h-2 bg-surface-subtle rounded-full overflow-hidden">
+<div class="h-full bg-sky-vibrant rounded-full transition-all duration-300" id="progress-bar" style="width: 66%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm text-sky-vibrant uppercase tracking-wider">Gejala Daun • Evaluasi Forward Chaining</span>
+<h1 class="font-headline-md text-headline-md text-text-display" id="question-text">
+              Apakah pada daun terdapat bercak-bercak kecil berbentuk bulat dan kering?
+            </h1>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">visibility</span>
+<div class="flex flex-col gap-space-2xs">
+<span class="font-label-md text-label-md text-on-surface">Panduan Pengamatan Singkat</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="guide-text">
+                Periksa permukaan atas dan bawah daun. Bercak umumnya berdiameter 2–5 mm dengan tepi cokelat tua dan bagian tengah berwarna abu-abu kering.
+              </p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-space-xs">
+<button class="py-space-md px-space-lg rounded-2xl bg-primary-container hover:bg-sky-vibrant text-on-primary font-title-md text-title-md shadow-md transition-all flex items-center justify-center gap-space-xs" onclick="answerQuestion(true)" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>YA, Sesuai Gejala</span>
+</button>
+<button class="py-space-md px-space-lg rounded-2xl bg-surface-subtle hover:bg-surface-container-high text-primary-container font-title-md text-title-md transition-all flex items-center justify-center gap-space-xs" onclick="answerQuestion(false)" type="button">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+<span>TIDAK</span>
+</button>
+</div>
+<div class="flex items-center justify-between pt-space-sm">
+<button class="flex items-center gap-space-2xs text-text-muted hover:text-on-surface font-label-md text-label-md transition-colors" onclick="prevQuestion()" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Kembali</span>
+</button>
+<button class="flex items-center gap-space-2xs text-text-muted hover:text-status-danger font-label-md text-label-md transition-colors" onclick="resetConsultation()" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Reset</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-white rounded-2xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[20px]">memory</span>
+<h3 class="font-title-md text-title-md text-text-display">Working Memory (Fakta Teruji)</h3>
+</div>
+<span class="px-space-sm py-space-2xs rounded-lg bg-surface-subtle font-code-sm text-code-sm text-primary-container" id="wm-set">
+              F = {G14}
+            </span>
+</div>
+<div class="flex flex-wrap gap-space-xs" id="wm-chips">
+<span class="px-space-sm py-space-2xs rounded-full bg-status-healthy/15 text-on-tertiary-fixed-variant font-code-sm text-code-sm flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span>G14: Daun menguning di sekitar bercak</span>
+</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-status-warning text-[20px] shrink-0 mt-0.5">info</span>
+<div class="flex flex-col gap-space-2xs">
+<span class="font-label-md text-label-md text-on-surface">Catatan Pembeda Visual</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Jika tanaman menunjukkan gejala layu mendadak pada seluruh tajuk tanpa bercak bulat kering, sistem akan mengarahkan evaluasi ke Layu Fusarium (<span class="font-code-sm text-code-sm">P003</span>) atau Layu Bakteri (<span class="font-code-sm text-code-sm">P004</span>).
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="fixed bottom-6 right-6 z-50 hidden px-space-md py-space-sm rounded-xl bg-navy-header text-on-primary shadow-xl font-label-md text-label-md items-center gap-space-xs" id="toast-feedback">
+<span class="material-symbols-outlined text-tertiary-fixed text-[18px]">check_circle</span>
+<span id="toast-message">Aksi berhasil</span>
+</div>
+</div>
+<script>
+  let isZoomed = false;
+  let currentStep = 2;
+  const facts = new Set(['G14']);
+
+  const questions = {
+    2: {
+      code: 'G13',
+      text: 'Apakah pada daun terdapat bercak-bercak kecil berbentuk bulat dan kering?',
+      guide: 'Periksa permukaan atas dan bawah daun. Bercak umumnya berdiameter 2–5 mm dengan tepi cokelat tua dan bagian tengah berwarna abu-abu kering.',
+      progress: 'Pertanyaan 2 dari 3',
+      width: '66%'
+    },
+    3: {
+      code: 'G15',
+      text: 'Apakah daun yang terinfeksi mulai gugur sebelum waktunya (rontok)?',
+      guide: 'Amati pangkal tangkai daun dan area sekitar pangkal batang apakah banyak daun menguning yang sudah rontok.',
+      progress: 'Pertanyaan 3 dari 3',
+      width: '100%'
+    }
+  };
+
+  function toggleZoom() {
+    const img = document.getElementById('specimen-image');
+    const label = document.getElementById('zoom-label');
+    isZoomed = !isZoomed;
+    if (isZoomed) {
+      img.classList.add('scale-125');
+      label.textContent = '1.5x';
+    } else {
+      img.classList.remove('scale-125');
+      label.textContent = '1.0x';
+    }
+  }
+
+  function simulateAction(msg) {
+    const toast = document.getElementById('toast-feedback');
+    const toastMsg = document.getElementById('toast-message');
+    toastMsg.textContent = msg;
+    toast.classList.remove('hidden');
+    toast.classList.add('flex');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }, 2500);
+  }
+
+  function renderWorkingMemory() {
+    const wmSet = document.getElementById('wm-set');
+    const wmChips = document.getElementById('wm-chips');
+    wmSet.textContent = `F = {${Array.from(facts).join(', ')}}`;
+
+    const labels = {
+      'G14': 'G14: Daun menguning di sekitar bercak',
+      'G13': 'G13: Bercak bulat kecil & kering',
+      'G15': 'G15: Daun gugur sebelum waktunya'
+    };
+
+    wmChips.innerHTML = '';
+    facts.forEach(code => {
+      const chip = document.createElement('span');
+      chip.className = 'px-space-sm py-space-2xs rounded-full bg-status-healthy/15 text-on-tertiary-fixed-variant font-code-sm text-code-sm flex items-center gap-space-2xs';
+      chip.innerHTML = `<span class="material-symbols-outlined text-[14px]">check</span><span>${labels[code] || code}</span>`;
+      wmChips.appendChild(chip);
+    });
+  }
+
+  function answerQuestion(isYes) {
+    const currentCode = questions[currentStep].code;
+    if (isYes) {
+      facts.add(currentCode);
+      simulateAction(`Fakta ${currentCode} ditambahkan ke Working Memory`);
+    } else {
+      facts.delete(currentCode);
+      simulateAction(`Fakta ${currentCode} tidak terpenuhi`);
+    }
+    renderWorkingMemory();
+
+    if (currentStep < 3) {
+      currentStep++;
+      updateQuestionUI();
+    } else {
+      simulateAction('Evaluasi selesai! Siap menampilkan Hasil Diagnosis.');
+    }
+  }
+
+  function prevQuestion() {
+    if (currentStep > 2) {
+      currentStep--;
+      updateQuestionUI();
+    } else {
+      simulateAction('Anda berada di pertanyaan awal sesi ini');
+    }
+  }
+
+  function resetConsultation() {
+    currentStep = 2;
+    facts.clear();
+    facts.add('G14');
+    updateQuestionUI();
+    renderWorkingMemory();
+    simulateAction('Sesi konsultasi direset');
+  }
+
+  function updateQuestionUI() {
+    const q = questions[currentStep];
+    document.getElementById('progress-text').textContent = q.progress;
+    document.getElementById('symptom-code').textContent = q.code;
+    document.getElementById('question-text').textContent = q.text;
+    document.getElementById('guide-text').textContent = q.guide;
+    document.getElementById('progress-bar').style.width = q.width;
+  }
+</script></main><footer class="w-full bg-surface-container-low py-space-xl mt-space-2xl"><div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span><span class="font-label-md text-label-md text-on-surface">PakarCabai</span><span class="font-body-sm text-body-sm text-text-muted">© 2025 Sistem Pakar Penyakit Tanaman Cabai</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">Alat bantu konsultasi awal, bukan pengganti validasi pakar atau pemeriksaan laboratorium.</p></div></footer></body></html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>PakarCabai - Sistem Pakar Penyakit Tanaman Cabai</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary-fixed-dim":"#93ccff","text-muted":"#627D98","secondary":"#006398","text-display":"#0B1A2C","sky-vibrant":"#0284C7","on-error-container":"#93000a","on-primary":"#ffffff","status-healthy":"#10B981","surface-container":"#e3efff","on-tertiary-fixed-variant":"#005236","on-surface-variant":"#43474d","on-error":"#ffffff","surface-container-lowest":"#ffffff","primary":"#00152a","secondary-fixed":"#cce5ff","inverse-primary":"#b0c9e8","surface-container-highest":"#cee5ff","on-secondary":"#ffffff","on-tertiary-container":"#00a472","error":"#ba1a1a","surface":"#f7f9ff","on-surface":"#001d32","on-tertiary":"#ffffff","tertiary":"#00190e","outline":"#74777e","status-warning":"#F59E0B","surface-variant":"#cee5ff","surface-dim":"#c1ddfb","primary-fixed":"#d1e4ff","surface-subtle":"#EFF3FA","inverse-on-surface":"#e8f2ff","on-background":"#001d32","primary-container":"#102a43","surface-white":"#FFFFFF","on-primary-fixed-variant":"#314863","surface-container-low":"#edf4ff","surface-container-high":"#d8eaff","navy-header":"#0D1B2A","on-secondary-fixed-variant":"#004b73","tertiary-container":"#00301e","tertiary-fixed-dim":"#4edea3","on-secondary-container":"#00476e","on-tertiary-fixed":"#002113","surface-tint":"#49607c","status-danger":"#EF4444","on-primary-container":"#7a92b0","inverse-surface":"#16334a","error-container":"#ffdad6","primary-fixed-dim":"#b0c9e8","canvas-bg":"#F4F7FC","background":"#f7f9ff","surface-bright":"#f7f9ff","on-primary-fixed":"#011d35","outline-variant":"#c3c6ce","navy-accent":"#1A237E","secondary-container":"#5bb8fe","on-secondary-fixed":"#001d31","tertiary-fixed":"#6ffbbe"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1.5rem","space-lg":"1.5rem","space-2xs":"0.25rem","space-sm":"0.75rem","margin-desktop":"3rem","space-2xl":"3rem","gutter-desktop":"2rem","space-3xl":"4rem","space-xs":"0.5rem","space-xl":"2rem","gutter":"1.5rem","space-md":"1rem"},"fontFamily":{"label-sm":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"code-sm":["Space Grotesk"],"title-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"]},"fontSize":{"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"headline-xl-mobile":["30px",{"lineHeight":"38px","letterSpacing":"-0.01em","fontWeight":"800"}],"headline-xl":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"code-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"700"}]}}}}</script></head><body class="bg-canvas-bg font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface-white/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-margin lg:px-margin-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm shrink-0"><div class="w-9 h-9 rounded-lg bg-navy-header flex items-center justify-center shadow-[0_2px_6px_rgba(16,42,67,0.12)]"><span class="material-symbols-outlined text-tertiary-fixed text-[20px]">eco</span></div><span class="font-title-lg text-title-lg text-primary tracking-tight">PakarCabai</span></div><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-secondary-fixed text-on-secondary-fixed font-bold rounded-lg"><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="beranda" href="#">Beranda</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="konsultasi" href="#">Konsultasi</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="daftar-penyakit" href="#">Daftar Penyakit</a><a aria-current="page" class="px-space-sm py-space-xs transition-colors bg-secondary-fixed text-on-secondary-fixed font-bold rounded-lg" data-path="riwayat" href="#">Riwayat</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="tentang-&-metode" href="#">Tentang & Metode</a></nav><div class="flex items-center gap-space-sm shrink-0"><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-subtle"><span class="w-2 h-2 rounded-full bg-status-healthy"></span><span class="font-code-sm text-code-sm text-on-surface-variant">Forward Chaining AI</span></div><div class="flex items-center gap-space-xs pl-space-2xs pr-space-sm py-space-2xs rounded-full bg-surface-container-low"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="hidden md:inline font-label-md text-label-md text-on-surface">Agronomis</span></div></div></div></header><main class="w-full pt-16 bg-canvas-bg"><div class="flex flex-col w-full">
+<div class="w-full max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-xl flex flex-col gap-space-xl">
+<!-- Header & Quick Stats -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs">
+<span class="font-label-sm text-label-sm text-sky-vibrant uppercase tracking-wider">Arsip Konsultasi</span>
+<h1 class="font-headline-lg text-headline-lg text-text-display">Riwayat Diagnosis</h1>
+<p class="font-body-md text-body-md text-text-muted max-w-2xl">Pantau seluruh sesi konsultasi Forward Chaining yang tersimpan, tinjau bukti inferensi, dan unduh kartu hasil siap cetak.</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-white text-status-danger font-label-lg text-label-lg shadow-sm hover:bg-error-container/40 transition-colors cursor-pointer" id="btn-clear-all" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+<span>Kosongkan Riwayat</span>
+</button>
+<a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-xl bg-sky-vibrant text-on-primary font-label-lg text-label-lg shadow-md hover:bg-secondary transition-colors" data-path="konsultasi" href="#">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Mulai Konsultasi Baru</span>
+</a>
+</div>
+</div>
+<!-- 3-Column Stat Summary -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="bg-surface-white rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs">
+<span class="font-label-md text-label-md text-text-muted">Total Sesi Tersimpan</span>
+<span class="font-headline-md text-headline-md text-text-display" id="stat-total">3</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[24px]">folder_open</span>
+</div>
+</div>
+<div class="bg-surface-white rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs">
+<span class="font-label-md text-label-md text-text-muted">Teridentifikasi Akurat</span>
+<span class="font-headline-md text-headline-md text-status-healthy" id="stat-identified">2</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed/30 flex items-center justify-center text-on-tertiary-fixed-variant shrink-0">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="bg-surface-white rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs">
+<span class="font-label-md text-label-md text-text-muted">Gejala Parsial</span>
+<span class="font-headline-md text-headline-md text-status-warning" id="stat-partial">1</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-status-warning/15 flex items-center justify-center text-status-warning shrink-0">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">pending</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Filter & Search Bar -->
+<section class="bg-surface-white rounded-xl p-space-sm shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-sm">
+<div aria-label="Filter status riwayat" class="flex flex-wrap items-center gap-space-xs" role="tablist">
+<button class="filter-btn px-space-md py-space-xs rounded-lg font-label-lg text-label-lg bg-primary-container text-on-primary transition-colors cursor-pointer" data-filter="all" type="button">
+          Semua Status
+        </button>
+<button class="filter-btn px-space-md py-space-xs rounded-lg font-label-lg text-label-lg bg-surface-subtle text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer" data-filter="identified" type="button">
+          Teridentifikasi
+        </button>
+<button class="filter-btn px-space-md py-space-xs rounded-lg font-label-lg text-label-lg bg-surface-subtle text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer" data-filter="partial" type="button">
+          Belum Lengkap
+        </button>
+</div>
+<div class="relative w-full md:w-80">
+<span class="material-symbols-outlined text-[20px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-space-xs rounded-lg bg-surface-subtle text-on-surface font-body-md text-body-md placeholder:text-text-muted focus:outline-none focus:bg-surface-container-low transition-colors" id="search-input" placeholder="Cari penyakit, kode, atau gejala..." type="text"/>
+</div>
+</section>
+<!-- 2-Column Split Workspace -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start">
+<!-- Left Column: Daftar Riwayat Sesi -->
+<div class="lg:col-span-7 flex flex-col gap-space-md" id="history-list">
+<!-- Cards injected/managed by JS, with initial SSR markup for instant render -->
+</div>
+<!-- Right Column: Pratinjau Kartu Hasil Siap Unduh -->
+<aside class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-space-md">
+<div class="flex items-center justify-between px-space-2xs">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Pratinjau Kartu Hasil Siap Unduh</span>
+<span class="px-space-sm py-space-2xs rounded-full bg-error-container text-on-error-container font-code-sm text-code-sm" id="preview-badge-status">Siap Ekspor</span>
+</div>
+<div class="bg-surface-white rounded-xl shadow-xl overflow-hidden flex flex-col" id="preview-card">
+<!-- Dynamic Preview Content -->
+</div>
+</aside>
+</section>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-space-sm px-space-lg py-space-sm rounded-xl bg-navy-header text-on-primary shadow-xl" id="toast-banner">
+<span class="material-symbols-outlined text-tertiary-fixed text-[20px]">check_circle</span>
+<span class="font-label-lg text-label-lg" id="toast-message">Aksi berhasil dijalankan.</span>
+</div>
+</div>
+<script>
+(function() {
+  const sessions = [
+    {
+      id: 'S-2025-001',
+      date: '14 Mei 2025 • 09:42 WIB',
+      status: 'identified',
+      code: 'P001',
+      disease: 'Busuk Buah Antraknosa',
+      pathogen: 'Colletotrichum capsici',
+      rule: 'R1: IF G9 AND G10 AND G11 THEN P001',
+      ruleShort: 'R1',
+      symptoms: [
+        { code: 'G9', label: 'Bercak cekung pada buah' },
+        { code: 'G10', label: 'Pusat bercak berwarna hitam/oranye' },
+        { code: 'G11', label: 'Buah mengkerut & membusuk basah' }
+      ],
+      treatment: 'Petik dan musnahkan buah yang terinfeksi agar spora tidak menyebar. Semprotkan fungisida berbahan aktif Mankozeb atau Klorotalonil sesuai dosis anjuran, serta perbaiki drainase bedengan.',
+      imageAlt: 'Close-up macro photograph of a red chili pepper fruit showing sunken circular anthracnose lesions with dark concentric rings, set in a bright clinical agricultural inspection tray with soft daylight.',
+      confidence: '100% Aturan Terpenuhi'
+    },
+    {
+      id: 'S-2025-002',
+      date: '12 Mei 2025 • 15:18 WIB',
+      status: 'identified',
+      code: 'P002',
+      disease: 'Bercak Daun Cercospora',
+      pathogen: 'Cercospora capsici',
+      rule: 'R2: IF G1 AND G2 AND G4 THEN P002',
+      ruleShort: 'R2',
+      symptoms: [
+        { code: 'G1', label: 'Bercak bulat kecil pada daun' },
+        { code: 'G2', label: 'Tepi bercak cokelat tua, tengah pucat' },
+        { code: 'G4', label: 'Daun menguning dan mudah rontok' }
+      ],
+      treatment: 'Pangkas daun bawah yang terinfeksi berat untuk mengurangi kelembapan kanopi. Aplikasikan fungisida berbahan aktif Azoksistrobin atau Difenokonazol pada pagi hari.',
+      imageAlt: 'Detailed botanical photograph of green chili plant leaves displaying circular frogeye Cercospora leaf spots with pale centers and dark brown borders under natural diffused field lighting.',
+      confidence: '100% Aturan Terpenuhi'
+    },
+    {
+      id: 'S-2025-003',
+      date: '10 Mei 2025 • 11:05 WIB',
+      status: 'partial',
+      code: 'PARSIAL',
+      disease: 'Gejala belum memenuhi aturan diagnosis',
+      pathogen: 'Data fakta belum mencukupi untuk konklusi pasti',
+      rule: 'Belum ada aturan yang terpenuhi penuh',
+      ruleShort: 'Parsial',
+      symptoms: [
+        { code: 'G1', label: 'Bercak bulat kecil pada daun' },
+        { code: 'G7', label: 'Pertumbuhan tunas agak melambat' }
+      ],
+      treatment: 'Lakukan pengamatan ulang dalam 2–3 hari ke depan. Periksa bagian bawah daun dan pangkal batang untuk melengkapi fakta gejala sebelum melakukan konsultasi ulang.',
+      imageAlt: 'High-resolution photograph of a young green chili plant showing mild early leaf discoloration and slight curling, captured in a clean agricultural field setting with soft natural light.',
+      confidence: 'Fakta Belum Lengkap'
+    }
+  ];
+
+  let activeFilter = 'all';
+  let searchQuery = '';
+  let selectedId = sessions[0].id;
+
+  const listEl = document.getElementById('history-list');
+  const previewEl = document.getElementById('preview-card');
+  const previewBadgeEl = document.getElementById('preview-badge-status');
+  const searchInput = document.getElementById('search-input');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const btnClearAll = document.getElementById('btn-clear-all');
+  const toastEl = document.getElementById('toast-banner');
+  const toastMsgEl = document.getElementById('toast-message');
+
+  function showToast(msg) {
+    toastMsgEl.textContent = msg;
+    toastEl.classList.remove('hidden');
+    toastEl.classList.add('flex');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      toastEl.classList.add('hidden');
+      toastEl.classList.remove('flex');
+    }, 2800);
+  }
+
+  function updateStats() {
+    const total = sessions.length;
+    const identified = sessions.filter(s => s.status === 'identified').length;
+    const partial = sessions.filter(s => s.status === 'partial').length;
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-identified').textContent = identified;
+    document.getElementById('stat-partial').textContent = partial;
+  }
+
+  function getFilteredSessions() {
+    return sessions.filter(s => {
+      const matchesFilter = activeFilter === 'all' || s.status === activeFilter;
+      const q = searchQuery.trim().toLowerCase();
+      const matchesSearch = !q ||
+        s.code.toLowerCase().includes(q) ||
+        s.disease.toLowerCase().includes(q) ||
+        s.symptoms.some(sym => sym.code.toLowerCase().includes(q) || sym.label.toLowerCase().includes(q));
+      return matchesFilter && matchesSearch;
+    });
+  }
+
+  function renderList() {
+    const filtered = getFilteredSessions();
+    if (filtered.length === 0) {
+      listEl.innerHTML = `
+        <div class="bg-surface-white rounded-xl p-space-2xl shadow-sm flex flex-col items-center justify-center text-center gap-space-sm">
+          <div class="w-14 h-14 rounded-full bg-surface-subtle flex items-center justify-center text-text-muted">
+            <span class="material-symbols-outlined text-[28px]">history_toggle_off</span>
+          </div>
+          <h3 class="font-title-md text-title-md text-text-display">Tidak ada riwayat ditemukan</h3>
+          <p class="font-body-md text-body-md text-text-muted max-w-sm">Ubah kata kunci pencarian atau filter status untuk melihat sesi konsultasi lainnya.</p>
+        </div>
+      `;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(item => {
+      const isSelected = item.id === selectedId;
+      const isIdentified = item.status === 'identified';
+      const statusBadge = isIdentified
+        ? `<span class="px-space-sm py-space-2xs rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-code-sm text-code-sm">${item.code}</span>`
+        : `<span class="px-space-sm py-space-2xs rounded-full bg-status-warning/15 text-status-warning font-code-sm text-code-sm">PARSIAL</span>`;
+
+      const cardBg = isSelected ? 'bg-surface-white shadow-md' : 'bg-surface-white shadow-sm hover:shadow-md';
+
+      return `
+        <article class="${cardBg} rounded-xl p-space-lg transition-all flex flex-col gap-space-md relative overflow-hidden">
+          ${isSelected ? '<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-sky-vibrant"></div>' : ''}
+          
+          <div class="flex flex-col sm:flex-row gap-space-md">
+            <div class="w-full sm:w-28 h-28 rounded-xl overflow-hidden bg-surface-subtle shrink-0">
+              <img src="placeholder" data-alt="${item.imageAlt}" class="w-full h-full object-cover">
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-space-xs">
+              <div class="flex flex-wrap items-center justify-between gap-space-xs">
+                <span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[15px]">schedule</span>
+                  ${item.date}
+                </span>
+                <div class="flex items-center gap-space-xs">
+                  ${statusBadge}
+                  <span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">Aturan: ${item.ruleShort}</span>
+                </div>
+              </div>
+
+              <div>
+                <h2 class="font-title-lg text-title-lg text-text-display truncate">${isIdentified ? `${item.code} • ${item.disease}` : item.disease}</h2>
+                <p class="font-body-sm text-body-sm text-text-muted italic truncate">${item.pathogen}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-space-xs">
+                ${item.symptoms.map(sym => `
+                  <span class="px-space-sm py-space-2xs rounded-full bg-surface-container-low text-on-secondary-container font-code-sm text-code-sm">${sym.code}</span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs bg-surface-subtle/60 -mx-space-lg -mb-space-lg px-space-lg py-space-sm">
+            <button type="button" data-action="detail" data-id="${item.id}" class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-sky-vibrant transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">visibility</span>
+              <span>Lihat Detail</span>
+            </button>
+
+            <div class="flex items-center gap-space-xs">
+              <button type="button" data-action="download" data-id="${item.id}" class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-white text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container-low transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">download</span>
+                <span>Unduh PNG</span>
+              </button>
+              <button type="button" data-action="delete" data-id="${item.id}" class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-white text-status-danger font-label-md text-label-md shadow-sm hover:bg-error-container/40 transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+                <span>Hapus</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderPreview() {
+    const item = sessions.find(s => s.id === selectedId) || sessions[0];
+    if (!item) {
+      previewBadgeEl.textContent = 'Kosong';
+      previewEl.innerHTML = `
+        <div class="p-space-2xl text-center flex flex-col items-center gap-space-sm">
+          <span class="material-symbols-outlined text-[36px] text-text-muted">description</span>
+          <p class="font-body-md text-body-md text-text-muted">Pilih salah satu sesi riwayat untuk melihat pratinjau kartu hasil.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const isIdentified = item.status === 'identified';
+    const bannerClass = isIdentified ? 'bg-status-danger text-on-error' : 'bg-status-warning text-on-primary';
+    previewBadgeEl.textContent = isIdentified ? 'Teridentifikasi' : 'Parsial';
+    previewBadgeEl.className = isIdentified
+      ? 'px-space-sm py-space-2xs rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-code-sm text-code-sm'
+      : 'px-space-sm py-space-2xs rounded-full bg-status-warning/15 text-status-warning font-code-sm text-code-sm';
+
+    previewEl.innerHTML = `
+      <!-- Header Banner -->
+      <div class="${bannerClass} px-space-lg py-space-md flex items-center justify-between gap-space-sm">
+        <div class="flex items-center gap-space-xs">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">${isIdentified ? 'warning' : 'help'}</span>
+          <span class="font-label-lg text-label-lg">${isIdentified ? 'Hasil Diagnosis Penyakit' : 'Diagnosis Belum Lengkap'}</span>
+        </div>
+        <span class="font-code-sm text-code-sm opacity-90">${item.id}</span>
+      </div>
+
+      <div class="p-space-lg flex flex-col gap-space-md">
+        <!-- Specimen Photo & Title -->
+        <div class="flex items-center gap-space-md">
+          <div class="w-20 h-20 rounded-xl overflow-hidden bg-surface-subtle shrink-0">
+            <img src="placeholder" data-alt="${item.imageAlt}" class="w-full h-full object-cover">
+          </div>
+          <div class="min-w-0 flex flex-col gap-space-2xs">
+            <span class="font-code-sm text-code-sm text-sky-vibrant">${item.date}</span>
+            <h3 class="font-headline-sm text-headline-sm text-text-display leading-snug">${isIdentified ? `${item.code} • ${item.disease}` : item.disease}</h3>
+            <p class="font-body-sm text-body-sm text-text-muted italic">${item.pathogen}</p>
+          </div>
+        </div>
+
+        <!-- Inference Proof Panel -->
+        <div class="bg-surface-subtle rounded-xl p-space-md flex flex-col gap-space-sm">
+          <div class="flex items-center justify-between gap-space-xs">
+            <span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Bukti Inferensi</span>
+            <span class="font-code-sm text-code-sm text-primary-container">${item.confidence}</span>
+          </div>
+          <div class="bg-surface-white rounded-lg px-space-sm py-space-xs font-code-sm text-code-sm text-primary-container">
+            ${item.rule}
+          </div>
+          <div class="flex flex-col gap-space-2xs">
+            ${item.symptoms.map(sym => `
+              <div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-status-healthy text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                <span class="font-code-sm text-code-sm text-secondary">${sym.code}</span>
+                <span>${sym.label}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Saran Penanganan Awal -->
+        <div class="flex flex-col gap-space-2xs">
+          <span class="font-label-md text-label-md text-text-display">Saran Penanganan Awal</span>
+          <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">${item.treatment}</p>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="bg-surface-container-low rounded-lg px-space-md py-space-sm flex items-start gap-space-xs">
+          <span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">info</span>
+          <p class="font-body-sm text-body-sm text-on-secondary-container">
+            <strong>Disclaimer:</strong> Perlu konfirmasi petugas pertanian atau penyuluh lapangan sebelum aplikasi pestisida skala luas.
+          </p>
+        </div>
+
+        <!-- Export Actions -->
+        <div class="flex flex-col sm:flex-row gap-space-sm pt-space-xs">
+          <button type="button" id="btn-export-png" class="flex-1 inline-flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-sky-vibrant transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">image</span>
+            <span>Unduh Gambar Hasil (.PNG)</span>
+          </button>
+          <button type="button" id="btn-export-pdf" class="flex-1 inline-flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-subtle text-primary-container font-label-lg text-label-lg hover:bg-surface-container-low transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">print</span>
+            <span>Cetak / Simpan PDF</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btn-export-png').addEventListener('click', () => {
+      showToast(`Mengunduh kartu hasil ${item.id}.png...`);
+    });
+    document.getElementById('btn-export-pdf').addEventListener('click', () => {
+      showToast(`Menyiapkan dokumen cetak PDF untuk ${item.id}...`);
+    });
+  }
+
+  listEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const id = btn.dataset.id;
+
+    if (action === 'detail') {
+      selectedId = id;
+      renderList();
+      renderPreview();
+    } else if (action === 'download') {
+      showToast(`Mengunduh gambar hasil ${id}.png...`);
+    } else if (action === 'delete') {
+      const idx = sessions.findIndex(s => s.id === id);
+      if (idx !== -1) {
+        sessions.splice(idx, 1);
+        if (selectedId === id) {
+          selectedId = sessions[0] ? sessions[0].id : null;
+        }
+        updateStats();
+        renderList();
+        renderPreview();
+        showToast(`Sesi ${id} telah dihapus dari riwayat.`);
+      }
+    }
+  });
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter;
+      filterBtns.forEach(b => {
+        if (b.dataset.filter === activeFilter) {
+          b.className = 'filter-btn px-space-md py-space-xs rounded-lg font-label-lg text-label-lg bg-primary-container text-on-primary transition-colors cursor-pointer';
+        } else {
+          b.className = 'filter-btn px-space-md py-space-xs rounded-lg font-label-lg text-label-lg bg-surface-subtle text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer';
+        }
+      });
+      renderList();
+    });
+  });
+
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderList();
+  });
+
+  btnClearAll.addEventListener('click', () => {
+    if (sessions.length === 0) {
+      showToast('Riwayat sudah kosong.');
+      return;
+    }
+    sessions.length = 0;
+    selectedId = null;
+    updateStats();
+    renderList();
+    renderPreview();
+    showToast('Seluruh riwayat konsultasi telah dikosongkan.');
+  });
+
+  updateStats();
+  renderList();
+  renderPreview();
+})();
+</script></main><footer class="w-full bg-surface-container-low py-space-xl mt-space-2xl"><div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span><span class="font-label-md text-label-md text-on-surface">PakarCabai</span><span class="font-body-sm text-body-sm text-text-muted">© 2025 Sistem Pakar Penyakit Tanaman Cabai</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">Alat bantu konsultasi awal, bukan pengganti validasi pakar atau pemeriksaan laboratorium.</p></div></footer></body></html>

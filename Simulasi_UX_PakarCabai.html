@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi UX Interaktif — PakarCabai (Forward Chaining)</title>
+  <style>
+    :root {
+      --green-dark: #174b32;
+      --green-mid: #2d6a4f;
+      --green-soft: #eaf2ec;
+      --green-border: #b7c9bc;
+      --amber-soft: #fef7e6;
+      --amber-border: #d99b26;
+      --amber-text: #7a5209;
+      --red-soft: #fdf0ef;
+      --red-border: #d4847c;
+      --red-text: #8c2f27;
+      --bg-page: #f2f5f3;
+      --bg-card: #ffffff;
+      --text-main: #1f2924;
+      --text-muted: #5a6860;
+      --shadow: 0 12px 32px rgba(23, 75, 50, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--green-dark);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar-title strong {
+      font-size: 1rem;
+      letter-spacing: 0.2px;
+    }
+
+    .topbar-title span {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .workspace {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: minmax(320px, 430px) 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .workspace.solo {
+      grid-template-columns: minmax(320px, 460px);
+      justify-content: center;
+    }
+
+    .workspace.solo .inspector-panel {
+      display: none;
+    }
+
+    /* Phone / App Prototype Frame */
+    .phone-frame {
+      background: var(--bg-card);
+      border: 2px solid var(--green-border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-header {
+      background: var(--green-dark);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .screen-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .app-body {
+      padding: 20px 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-card {
+      background: var(--green-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-card svg {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 8px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--green-dark);
+    }
+
+    .welcome-title {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--green-dark);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-mid);
+    }
+
+    .btn-yes {
+      background: var(--green-dark);
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-yes:hover {
+      background: var(--green-mid);
+    }
+
+    .btn-no {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border: 1.5px solid var(--red-border);
+      flex: 1;
+    }
+
+    .btn-no:hover {
+      background: #fbe1df;
+    }
+
+    .btn-secondary {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      padding: 10px 14px;
+      font-size: 0.86rem;
+    }
+
+    .btn-secondary:hover {
+      background: #dceadf;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid #d5ded8;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn-ghost:hover {
+      background: #f3f6f4;
+      color: var(--text-main);
+    }
+
+    .scope-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0 18px;
+    }
+
+    .chip {
+      background: #f4f7f5;
+      border: 1px solid #d7e2da;
+      color: var(--green-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .nav-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #e7ede9;
+    }
+
+    /* Question Screen */
+    .wizard-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .part-badge {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .step-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e6ede8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green-mid);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: #fafcfb;
+      border: 1.5px solid #dce6df;
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+
+    .code-tag {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      background: var(--green-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .helper-box {
+      background: #ffffff;
+      border-left: 3px solid var(--green-mid);
+      padding: 9px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .answer-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .wm-mini {
+      margin-top: auto;
+      background: #f7faf8;
+      border: 1px dashed var(--green-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .wm-mini strong {
+      color: var(--green-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Result Screens */
+    .result-banner {
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .result-banner.success {
+      background: var(--green-soft);
+      border: 1.5px solid var(--green-border);
+    }
+
+    .result-banner.warning {
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+    }
+
+    .result-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .result-banner.success .result-eyebrow { color: var(--green-mid); }
+    .result-banner.warning .result-eyebrow { color: var(--amber-text); }
+
+    .result-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .result-banner.warning .result-title { color: var(--amber-text); }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-block h3 {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .fact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+      background: #f8fbf9;
+      border: 1px solid #e2ebe5;
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+
+    .fact-badge {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .fact-badge.yes {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .fact-badge.no {
+      background: var(--red-soft);
+      color: var(--red-text);
+    }
+
+    .rule-box {
+      font-family: Consolas, monospace;
+      font-size: 0.82rem;
+      background: #174b32;
+      color: #ecf7ef;
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+
+    .advice-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+    }
+
+    .advice-list li {
+      margin-bottom: 4px;
+    }
+
+    .disclaimer-box {
+      background: var(--amber-soft);
+      border: 1px solid #ead098;
+      color: var(--amber-text);
+      font-size: 0.8rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    /* Reference Disease List (SCR-04) */
+    .disease-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .disease-item {
+      border: 1px solid #dce6df;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fafcfb;
+    }
+
+    .disease-item strong {
+      color: var(--green-dark);
+      font-size: 0.92rem;
+      display: block;
+    }
+
+    .disease-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    /* Right Inspector Panel (UX/Simulation Guide) */
+    .inspector-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid #d5e0d8;
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(23, 75, 50, 0.04);
+    }
+
+    .panel-card h2 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .scenario-btn {
+      text-align: left;
+      background: #f6faf7;
+      border: 1px solid var(--green-border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .scenario-btn:hover {
+      background: var(--green-soft);
+      border-color: var(--green-mid);
+    }
+
+    .scenario-btn strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--green-dark);
+    }
+
+    .scenario-btn span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .rules-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin-top: 8px;
+    }
+
+    .rules-table th, .rules-table td {
+      border: 1px solid #dde7e0;
+      padding: 7px 9px;
+      text-align: left;
+    }
+
+    .rules-table th {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .rules-table tr.active-rule {
+      background: #e3f5e8;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .status-waiting { background: #eef2ef; color: var(--text-muted); }
+    .status-checking { background: var(--amber-soft); color: var(--amber-text); }
+    .status-fired { background: var(--green-dark); color: #fff; }
+    .status-failed { background: var(--red-soft); color: var(--red-text); }
+
+    .ux-notes {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .ux-notes li {
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 880px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .phone-frame {
+        max-width: 460px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <strong>PakarCabai — Simulasi UX Interaktif (Forward Chaining)</strong>
+      <span>Acuan Prototipe Fungsional untuk Tim UI &amp; Demo Presentasi Tugas 3</span>
+    </div>
+    <div class="topbar-controls">
+      <button class="toggle-btn" id="togglePanelBtn" type="button">Sembunyikan Panel Simulasi</button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <!-- LEFT: Interactive App Prototype -->
+    <section class="phone-frame" aria-label="Prototipe Interaktif PakarCabai">
+      <div class="app-header">
+        <div class="app-brand">
+          <span>🌿</span>
+          <span>PakarCabai</span>
+        </div>
+        <span class="screen-pill" id="screenBadge">SCR-01</span>
+      </div>
+      <div class="app-body" id="appBody">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- RIGHT: Simulation & UX Inspector Panel -->
+    <aside class="inspector-panel" aria-label="Panel Penelusuran Forward Chaining dan Brief UI">
+      <div class="panel-card">
+        <h2>
+          <span>1. Skenario Uji Cepat (Test Cases UX)</span>
+          <span class="screen-pill" style="background:var(--green-soft);color:var(--green-dark);border-color:var(--green-border);" id="activeTestBadge">Manual</span>
+        </h2>
+        <p class="muted" style="margin:0;">Klik salah satu skenario di bawah untuk langsung melihat alur pertanyaan &amp; hasil akhirnya, atau klik langsung pada layar di sebelah kiri.</p>
+        <div class="scenario-grid" id="scenarioGrid"></div>
+      </div>
+
+      <div class="panel-card">
+        <h2>2. Trace Mesin Inferensi (Forward Chaining)</h2>
+        <p class="muted" style="margin:0 0 8px;">Memperlihatkan isi <strong>Working Memory</strong> dan evaluasi 5 aturan produksi secara real-time.</p>
+        <div style="font-size:0.84rem; margin-bottom:8px;">
+          <strong>Working Memory (Fakta = Ya):</strong>
+          <span id="wmTrace" style="font-family:Consolas,monospace;color:var(--green-dark);">{ }</span>
+        </div>
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Premis IF</th>
+              <th>Kesimpulan THEN</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="rulesTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel-card">
+        <h2>3. Catatan Brief untuk Bagian UI (Pada Layar Aktif)</h2>
+        <ul class="ux-notes" id="uxNotesList"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA BASIS PENGETAHUAN & COPYWRITING UX (Sesuai Laporan & Dokumen UX)
+    // =========================================================================
+    const SYMPTOMS = {
+      G9: {
+        code: "G9",
+        part: "Buah",
+        question: "Apakah buah cabai memiliki bercak cokelat kehitaman yang kemudian menjadi lunak?",
+        helper: "Periksa permukaan buah cabai yang matang maupun muda.",
+        short: "Bercak cokelat kehitaman pada buah & lunak",
+        yesNext: "G10",
+        noNext: "G13"
+      },
+      G10: {
+        code: "G10",
+        part: "Buah",
+        question: "Apakah terdapat kumpulan titik hitam di bagian tengah bercak?",
+        helper: "Amati bagian tengah bercak lunak pada kulit buah.",
+        short: "Kumpulan titik hitam di tengah bercak",
+        yesNext: "G11",
+        noNext: "FALLBACK:R1"
+      },
+      G11: {
+        code: "G11",
+        part: "Buah",
+        question: "Apakah buah cabai terlihat keriput dan mengering?",
+        helper: "Bandingkan bentuk buah dengan buah sehat di tanaman yang sama.",
+        short: "Buah keriput dan mengering",
+        yesNext: "RESULT:P001",
+        noNext: "FALLBACK:R1"
+      },
+      G13: {
+        code: "G13",
+        part: "Daun",
+        question: "Apakah pada daun terdapat bercak kecil berbentuk bulat dan kering?",
+        helper: "Lihat permukaan atas dan bawah daun secara merata.",
+        short: "Bercak kecil bulat dan kering pada daun",
+        yesNext: "G14",
+        noNext: "G1"
+      },
+      G14: {
+        code: "G14",
+        part: "Daun",
+        question: "Apakah bercak pada daun meluas hingga berdiameter sekitar 0,5 cm?",
+        helper: "Ukuran 0,5 cm kira-kira sebesar ujung penghapus pensil.",
+        short: "Bercak daun meluas ±0,5 cm",
+        yesNext: "G15",
+        noNext: "FALLBACK:R2"
+      },
+      G15: {
+        code: "G15",
+        part: "Daun",
+        question: "Apakah pusat bercak berwarna pucat sampai putih dengan warna tepi lebih tua?",
+        helper: "Perhatikan kontras warna di tengah bercak dan pinggirannya.",
+        short: "Pusat bercak pucat/putih dengan tepi lebih tua",
+        yesNext: "RESULT:P002",
+        noNext: "FALLBACK:R2"
+      },
+      G1: {
+        code: "G1",
+        part: "Daun",
+        question: "Apakah sekitar tulang daun menebal berwarna hijau tua dan daun berwarna kuning?",
+        helper: "Periksa daun muda di pucuk maupun daun bagian tengah.",
+        short: "Sekitar tulang daun menebal hijau tua & daun kuning",
+        yesNext: "G2",
+        noNext: "G21"
+      },
+      G2: {
+        code: "G2",
+        part: "Daun",
+        question: "Apakah tulang daun menebal dan daun menggulung ke atas?",
+        helper: "Lihat apakah tepi helai daun melengkung ke arah atas.",
+        short: "Tulang daun menebal & daun menggulung ke atas",
+        yesNext: "G3",
+        noNext: "FALLBACK:R4"
+      },
+      G3: {
+        code: "G3",
+        part: "Daun",
+        question: "Apakah daun mengecil dan berwarna kuning terang?",
+        helper: "Bandingkan ukuran daun baru dengan daun sehat.",
+        short: "Daun mengecil & berwarna kuning terang",
+        yesNext: "RESULT:P004",
+        noNext: "FALLBACK:R4"
+      },
+      G21: {
+        code: "G21",
+        part: "Daun & Batang",
+        question: "Apakah tanaman layu mulai dari daun bagian bawah dan anak tulang daun menguning?",
+        helper: "Periksa daun terbawah dekat pangkal batang terlebih dahulu (ciri pembeda Fusarium).",
+        short: "Layu dari daun bawah & anak tulang daun menguning",
+        yesNext: "G22",
+        noNext: "G24"
+      },
+      G22: {
+        code: "G22",
+        part: "Akar & Batang",
+        question: "Apakah warna jaringan akar dan batang berubah menjadi cokelat?",
+        helper: "Amati pangkal batang atau akar jika tanaman dicabut.",
+        short: "Jaringan akar dan batang berwarna cokelat",
+        yesNext: "G23",
+        noNext: "FALLBACK:R3"
+      },
+      G23: {
+        code: "G23",
+        part: "Akar & Batang",
+        question: "Apakah tempat luka infeksi tertutup hifa berwarna putih seperti kapas?",
+        helper: "Cek permukaan luka di pangkal batang/akar yang lembap.",
+        short: "Luka infeksi tertutup hifa putih seperti kapas",
+        yesNext: "RESULT:P003",
+        noNext: "FALLBACK:R3"
+      },
+      G24: {
+        code: "G24",
+        part: "Daun",
+        question: "Apakah warna daun tetap hijau tetapi tanaman tampak layu?",
+        helper: "Ciri khas layu bakteri: tanaman layu mendadak meski daun belum menguning.",
+        short: "Warna daun tetap hijau tetapi tanaman layu",
+        yesNext: "G25",
+        noNext: "FALLBACK:NONE"
+      },
+      G25: {
+        code: "G25",
+        part: "Daun",
+        question: "Apakah gejala layu tampak pada daun-daun yang terletak di bagian bawah?",
+        helper: "Amati kelayuan pada lapisan daun bagian bawah tanaman.",
+        short: "Layu tampak pada daun bagian bawah",
+        yesNext: "G26",
+        noNext: "FALLBACK:R5"
+      },
+      G26: {
+        code: "G26",
+        part: "Batang & Akar",
+        question: "Apakah jaringan vaskuler (pembuluh) batang bagian bawah dan akar menjadi kecokelatan?",
+        helper: "Sayat tipis pangkal batang bawah untuk melihat warna pembuluh dalam.",
+        short: "Vaskuler batang bagian bawah & akar kecokelatan",
+        yesNext: "RESULT:P005",
+        noNext: "FALLBACK:R5"
+      }
+    };
+
+    const RULES = [
+      { id: "R1", premises: ["G9", "G10", "G11"], diseaseId: "P001", label: "P001 • Busuk buah antraknosa" },
+      { id: "R2", premises: ["G13", "G14", "G15"], diseaseId: "P002", label: "P002 • Bercak daun Cercospora" },
+      { id: "R3", premises: ["G21", "G22", "G23"], diseaseId: "P003", label: "P003 • Layu Fusarium" },
+      { id: "R4", premises: ["G1", "G2", "G3"], diseaseId: "P004", label: "P004 • Virus kuning" },
+      { id: "R5", premises: ["G24", "G25", "G26"], diseaseId: "P005", label: "P005 • Layu bakteri Ralstonia" }
+    ];
+
+    const DISEASES = {
+      P001: {
+        code: "P001",
+        name: "Busuk Buah Antraknosa",
+        agent: "Colletotrichum spp. dan Gloeosporium spp.",
+        rule: "R1: IF G9 AND G10 AND G11 THEN P001",
+        advice: [
+          "Singkirkan dan buang buah cabai yang terinfeksi agar tidak menular.",
+          "Lakukan sanitasi kebun dan jaga kebersihan area tanam.",
+          "Gunakan benih sehat serta lakukan rotasi dengan tanaman bukan inang.",
+          "Gunakan fungisida hanya sesuai rekomendasi petugas pertanian."
+        ]
+      },
+      P002: {
+        code: "P002",
+        name: "Bercak Daun Cercospora",
+        agent: "Cercospora sp. / Cercospora capsici",
+        rule: "R2: IF G13 AND G14 AND G15 THEN P002",
+        advice: [
+          "Lakukan sanitasi kebun dan pangkas daun yang terinfeksi berat.",
+          "Terapkan rotasi tanaman untuk memutus siklus patogen.",
+          "Atur jarak tanam, pemeliharaan daun, dan kelembapan/air di lahan.",
+          "Konsultasikan ke petugas pertanian apabila bercak meluas."
+        ]
+      },
+      P003: {
+        code: "P003",
+        name: "Layu Fusarium",
+        agent: "Fusarium oxysporum",
+        rule: "R3: IF G21 AND G22 AND G23 THEN P003",
+        advice: [
+          "Cabut dan musnahkan tanaman yang sakit agar tidak menyebar ke tanaman sehat.",
+          "Gunakan benih sehat dan tahan penyakit pada penanaman berikutnya.",
+          "Perbaiki drainase lahan agar tanah tidak terlalu lembap atau tergenang.",
+          "Konsultasikan kondisi lahan dengan petugas pertanian setempat."
+        ]
+      },
+      P004: {
+        code: "P004",
+        name: "Virus Kuning",
+        agent: "Gemini virus (istilah rujukan sumber)",
+        rule: "R4: IF G1 AND G2 AND G3 THEN P004",
+        advice: [
+          "Kendalikan serangga vektor penular (seperti kutu kebul) di sekitar kebun.",
+          "Gunakan benih sehat sejak awal persemaian.",
+          "Lakukan sanitasi gulma dan lingkungan sekitar pertanaman.",
+          "Cabut tanaman yang terserang parah agar tidak menjadi sumber penularan."
+        ]
+      },
+      P005: {
+        code: "P005",
+        name: "Layu Bakteri Ralstonia",
+        agent: "Ralstonia solanacearum",
+        rule: "R5: IF G24 AND G25 AND G26 THEN P005",
+        advice: [
+          "Cabut tanaman yang sakit beserta akarnya secara hati-hati.",
+          "Lakukan sanitasi alat pertanian dan kebersihan kebun.",
+          "Gunakan benih sehat serta perbaiki sistem drainase lahan.",
+          "Konfirmasikan gejala pembuluh batang dengan petugas pertanian."
+        ]
+      }
+    };
+
+    const TEST_SCENARIOS = [
+      {
+        id: "TC-01",
+        title: "TC-01 • Antraknosa (R1)",
+        desc: "G9=Ya → G10=Ya → G11=Ya",
+        steps: [
+          { code: "G9", ans: true },
+          { code: "G10", ans: true },
+          { code: "G11", ans: true }
+        ]
+      },
+      {
+        id: "TC-02",
+        title: "TC-02 • Cercospora (R2)",
+        desc: "G9=Tidak → G13,G14,G15=Ya",
+        steps: [
+          { code: "G9", ans: false },
+          { code: "G13", ans: true },
+          { code: "G14", ans: true },
+          { code: "G15", ans: true }
+        ]
+      },
+      {
+        id: "TC-03",
+        title: "TC-03 • Virus Kuning (R4)",
+        desc: "G9,G13=Tidak → G1,G2,G3=Ya",
+        steps: [
+          { code: "G9", ans: false },
+          { code: "G13", ans: false },
+          { code: "G1", ans: true },
+          { code: "G2", ans: true },
+          { code: "G3", ans: true }
+        ]
+      },
+      {
+        id: "TC-04",
+        title: "TC-04 • Layu Fusarium (R3)",
+        desc: "G9,G13,G1=Tidak → G21–G23=Ya",
+        steps: [
+          { code: "G9", ans: false },
+          { code: "G13", ans: false },
+          { code: "G1", ans: false },
+          { code: "G21", ans: true },
+          { code: "G22", ans: true },
+          { code: "G23", ans: true }
+        ]
+      },
+      {
+        id: "TC-05",
+        title: "TC-05 • Layu Ralstonia (R5)",
+        desc: "G9,G13,G1,G21=Tidak → G24–G26=Ya",
+        steps: [
+          { code: "G9", ans: false },
+          { code: "G13", ans: false },
+          { code: "G1", ans: false },
+          { code: "G21", ans: false },
+          { code: "G24", ans: true },
+          { code: "G25", ans: true },
+          { code: "G26", ans: true }
+        ]
+      },
+      {
+        id: "TC-06",
+        title: "TC-06 • Fakta Belum Lengkap",
+        desc: "G9=Ya → G10=Ya → G11=Tidak",
+        steps: [
+          { code: "G9", ans: true },
+          { code: "G10", ans: true },
+          { code: "G11", ans: false }
+        ]
+      },
+      {
+        id: "TC-07",
+        title: "TC-07 • Semua Tidak",
+        desc: "G9,G13,G1,G21,G24=Tidak",
+        steps: [
+          { code: "G9", ans: false },
+          { code: "G13", ans: false },
+          { code: "G1", ans: false },
+          { code: "G21", ans: false },
+          { code: "G24", ans: false }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    const state = {
+      screen: "SCR-01",        // SCR-01 | SCR-02 | SCR-03A | SCR-03B | SCR-04
+      currentCode: "G9",
+      history: [],             // [{ code: "G9", ans: true|false }]
+      resultDiseaseId: null,
+      fallbackReason: null,
+      activeTestLabel: "Manual"
+    };
+
+    function getWorkingMemory() {
+      return state.history.filter(item => item.ans).map(item => item.code);
+    }
+
+    function getAnswerMap() {
+      const map = {};
+      for (const item of state.history) map[item.code] = item.ans;
+      return map;
+    }
+
+    function startConsultation() {
+      state.screen = "SCR-02";
+      state.currentCode = "G9";
+      state.history = [];
+      state.resultDiseaseId = null;
+      state.fallbackReason = null;
+      state.activeTestLabel = "Manual";
+      render();
+    }
+
+    function answerCurrent(ans) {
+      const sym = SYMPTOMS[state.currentCode];
+      state.history.push({ code: state.currentCode, ans });
+      const target = ans ? sym.yesNext : sym.noNext;
+
+      if (target.startsWith("RESULT:")) {
+        state.screen = "SCR-03A";
+        state.resultDiseaseId = target.split(":")[1];
+      } else if (target.startsWith("FALLBACK:")) {
+        state.screen = "SCR-03B";
+        state.fallbackReason = target.split(":")[1];
+      } else {
+        state.screen = "SCR-02";
+        state.currentCode = target;
+      }
+      render();
+    }
+
+    function goBack() {
+      if (state.history.length === 0) {
+        state.screen = "SCR-01";
+      } else {
+        const prev = state.history.pop();
+        state.screen = "SCR-02";
+        state.currentCode = prev.code;
+        state.resultDiseaseId = null;
+        state.fallbackReason = null;
+      }
+      render();
+    }
+
+    function runTestScenario(tc) {
+      state.history = [];
+      state.resultDiseaseId = null;
+      state.fallbackReason = null;
+      state.activeTestLabel = tc.id;
+
+      let nextTarget = "G9";
+      for (const step of tc.steps) {
+        const sym = SYMPTOMS[step.code];
+        state.history.push({ code: step.code, ans: step.ans });
+        nextTarget = step.ans ? sym.yesNext : sym.noNext;
+      }
+
+      if (nextTarget.startsWith("RESULT:")) {
+        state.screen = "SCR-03A";
+        state.resultDiseaseId = nextTarget.split(":")[1];
+      } else if (nextTarget.startsWith("FALLBACK:")) {
+        state.screen = "SCR-03B";
+        state.fallbackReason = nextTarget.split(":")[1];
+      } else {
+        state.screen = "SCR-02";
+        state.currentCode = nextTarget;
+      }
+      render();
+    }
+
+    // =========================================================================
+    // RENDERING LAYAR PROTOTIPE
+    // =========================================================================
+    function renderScreen01() {
+      return `
+        <div class="hero-card">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="8" y="8" width="104" height="104" rx="22" fill="#DCEADF"/>
+            <path d="M60 26V92" stroke="#174B32" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="42" cy="48" rx="18" ry="10" fill="#2D6A4F"/>
+            <ellipse cx="78" cy="42" rx="18" ry="10" fill="#2D6A4F"/>
+            <ellipse cx="75" cy="70" rx="17" ry="9" fill="#3B7D5E"/>
+            <path d="M46 58C40 58 37 67 41 78C44 85 49 87 51 82C54 74 52 58 46 58Z" fill="#C93B2B"/>
+            <path d="M68 48C63 48 61 58 64 68C66 74 71 76 73 71C76 63 74 48 68 48Z" fill="#D94B38"/>
+          </svg>
+          <h1 class="welcome-title">Kenali Gejala Tanaman Cabai Anda</h1>
+          <p class="muted" style="margin:0;">
+            Jawab pertanyaan singkat tentang kondisi buah, daun, batang, dan akar untuk memperoleh dugaan awal penyakit.
+          </p>
+        </div>
+
+        <div class="scope-chips">
+          <span class="chip">5 Klasifikasi Penyakit</span>
+          <span class="chip">15 Indikator Gejala</span>
+          <span class="chip">Forward Chaining</span>
+        </div>
+
+        <button class="btn btn-primary" type="button" onclick="startConsultation()">
+          Mulai Konsultasi
+        </button>
+
+        <div class="disclaimer-box" style="margin-top:14px;margin-bottom:0;">
+          <strong>Catatan:</strong> Aplikasi ini adalah alat bantu konsultasi awal berbasis aturan dan tidak menggantikan konfirmasi petugas pertanian.
+        </div>
+
+        <div class="nav-links">
+          <button class="btn btn-secondary" type="button" onclick="state.screen='SCR-04'; render();">
+            Daftar Penyakit
+          </button>
+          <button class="btn btn-secondary" type="button" onclick="runTestScenario(TEST_SCENARIOS[0])">
+            Contoh Kasus R1
+          </button>
+        </div>
+      `;
+    }
+
+    function renderScreen02() {
+      const sym = SYMPTOMS[state.currentCode];
+      const stepNum = state.history.length + 1;
+      const maxEstimatedSteps = 7;
+      const pct = Math.min(95, Math.round((stepNum / maxEstimatedSteps) * 100));
+      const wm = getWorkingMemory();
+
+      return `
+        <div class="wizard-nav">
+          <button class="btn btn-ghost" type="button" onclick="goBack()">← Kembali</button>
+          <button class="btn btn-ghost" type="button" onclick="startConsultation()">Ulangi</button>
+        </div>
+
+        <div class="meta-row">
+          <span class="part-badge">Bagian: ${sym.part}</span>
+          <span class="step-label">Langkah ke-${stepNum}</span>
+        </div>
+
+        <div class="progress-track" aria-label="Progres konsultasi">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+
+        <div class="question-card">
+          <span class="code-tag">GEJALA ${sym.code}</span>
+          <p class="question-text">${sym.question}</p>
+          <div class="helper-box">
+            <strong>Petunjuk Pengamatan:</strong> ${sym.helper}
+          </div>
+        </div>
+
+        <div class="answer-actions">
+          <button class="btn btn-yes" type="button" onclick="answerCurrent(true)">Ya, Ada</button>
+          <button class="btn btn-no" type="button" onclick="answerCurrent(false)">Tidak Ada</button>
+        </div>
+
+        <div class="wm-mini">
+          <strong>Working Memory (Fakta Terkumpul):</strong>
+          ${wm.length ? "F = { " + wm.join(", ") + " }" : "Belum ada gejala yang dijawab Ya."}
+        </div>
+      `;
+    }
+
+    function renderScreen03A() {
+      const disease = DISEASES[state.resultDiseaseId];
+      const wm = getWorkingMemory();
+
+      return `
+        <div class="result-banner success">
+          <div class="result-eyebrow">Hasil Dugaan Diagnosis Awal</div>
+          <h2 class="result-title">${disease.code} • ${disease.name}</h2>
+          <div class="muted">Agen penyebab (rujukan): <em>${disease.agent}</em></div>
+        </div>
+
+        <div class="section-block">
+          <h3>Gejala Pendukung yang Cocok</h3>
+          <ul class="fact-list">
+            ${wm.map(code => `
+              <li class="fact-item">
+                <span class="fact-badge yes">${code}: YA</span>
+                <span>${SYMPTOMS[code].short}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>Aturan Forward Chaining yang Aktif</h3>
+          <div class="rule-box">${disease.rule}</div>
+        </div>
+
+        <div class="section-block">
+          <h3>Saran Penanganan Awal</h3>
+          <ol class="advice-list">
+            ${disease.advice.map(a => `<li>${a}</li>`).join("")}
+          </ol>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Batasan:</strong> Hasil merupakan dugaan awal dari aturan simulasi. Konfirmasikan ke petugas pertanian jika gejala tidak khas atau meluas.
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-secondary" type="button" onclick="goBack()">← Ubah Jawaban</button>
+          <button class="btn btn-primary" type="button" onclick="startConsultation()">Konsultasi Ulang</button>
+        </div>
+      `;
+    }
+
+    function renderScreen03B() {
+      const wm = getWorkingMemory();
+      return `
+        <div class="result-banner warning">
+          <div class="result-eyebrow">Diagnosis Belum Dapat Ditentukan</div>
+          <h2 class="result-title">Fakta Belum Memenuhi Aturan</h2>
+          <div style="font-size:0.86rem;color:#7a5209;">
+            Gejala yang dipilih belum memenuhi aturan diagnosis (R1–R5). Sistem tidak memaksakan kesimpulan agar tidak keliru.
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>Riwayat Jawaban Pengguna (Working Memory)</h3>
+          <ul class="fact-list">
+            ${state.history.map(item => `
+              <li class="fact-item">
+                <span class="fact-badge ${item.ans ? "yes" : "no"}">${item.code}: ${item.ans ? "YA" : "TIDAK"}</span>
+                <span>${SYMPTOMS[item.code].short}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>Mengapa Tidak Muncul Dugaan Penyakit?</h3>
+          <p class="muted" style="margin:0;">
+            Pada metode <strong>Forward Chaining</strong> dengan operator <code>AND</code>, seluruh premis dalam satu aturan harus bernilai <strong>Ya</strong>.
+            Saat ini fakta bernilai Ya adalah <code>{ ${wm.join(", ") || "kosong"} }</code> sehingga belum memenuhi aturan mana pun.
+          </p>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Saran Lanjutan:</strong> Lanjutkan pemeriksaan fisik di kebun (buah, daun, batang, akar) atau konsultasikan kondisi tanaman dengan petugas pertanian.
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-secondary" type="button" onclick="goBack()">← Ubah Terakhir</button>
+          <button class="btn btn-primary" type="button" onclick="startConsultation()">Ulangi Konsultasi</button>
+        </div>
+      `;
+    }
+
+    function renderScreen04() {
+      return `
+        <div class="wizard-nav">
+          <button class="btn btn-ghost" type="button" onclick="state.screen='SCR-01'; render();">← Beranda</button>
+          <button class="btn btn-secondary" type="button" onclick="startConsultation()">Mulai Konsultasi</button>
+        </div>
+
+        <h2 style="font-size:1.1rem;margin-bottom:4px;">Basis Pengetahuan: 5 Penyakit Cabai</h2>
+        <p class="muted" style="margin:0;">Ringkasan penyakit dan aturan produksi IF–THEN yang digunakan PakarCabai.</p>
+
+        <div class="disease-list">
+          ${Object.values(DISEASES).map(d => `
+            <div class="disease-item">
+              <strong>${d.code} • ${d.name}</strong>
+              <span>Penyebab: <em>${d.agent}</em></span>
+              <span style="font-family:Consolas,monospace;color:#174b32;margin-top:3px;">${d.rule}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDERING PANEL SIMULASI & BRIEF UX (KANAN)
+    // =========================================================================
+    function renderInspector() {
+      document.getElementById("screenBadge").textContent = state.screen;
+      document.getElementById("activeTestBadge").textContent = state.activeTestLabel;
+
+      const wm = getWorkingMemory();
+      document.getElementById("wmTrace").textContent = wm.length ? `{ ${wm.join(", ")} }` : "{ }";
+
+      const ansMap = getAnswerMap();
+      const tbody = document.getElementById("rulesTableBody");
+      tbody.innerHTML = RULES.map(rule => {
+        const allYes = rule.premises.every(p => ansMap[p] === true);
+        const anyNo = rule.premises.some(p => ansMap[p] === false);
+        const someYes = rule.premises.some(p => ansMap[p] === true);
+
+        let statusHtml = `<span class="status-pill status-waiting">Menunggu</span>`;
+        let rowClass = "";
+        if (allYes) {
+          statusHtml = `<span class="status-pill status-fired">Terpenuhi (Aktif)</span>`;
+          rowClass = "active-rule";
+        } else if (anyNo) {
+          statusHtml = `<span class="status-pill status-failed">Gugur (Ada Tidak)</span>`;
+        } else if (someYes) {
+          statusHtml = `<span class="status-pill status-checking">Sedang Dicek</span>`;
+        }
+
+        return `
+          <tr class="${rowClass}">
+            <td><strong>${rule.id}</strong></td>
+            <td style="font-family:Consolas,monospace;">${rule.premises.join(" AND ")}</td>
+            <td>${rule.label}</td>
+            <td>${statusHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const notesByScreen = {
+        "SCR-01": [
+          "<strong>Target Desain UI (SCR-01):</strong> Halaman pembuka ramah petani dengan 1 tombol CTA utama (<em>Mulai Konsultasi</em>).",
+          "<strong>Perbaikan dari mock-up lama:</strong> Pastikan padding kiri-kanan aman agar teks <em>'Kenali Gejala Tanaman Cabai Anda'</em> tidak menabrak garis bingkai.",
+          "<strong>Info Cakupan:</strong> Tampilkan badge ringkas (5 Penyakit, 15 Gejala, Forward Chaining) dan disclaimer awal."
+        ],
+        "SCR-02": [
+          "<strong>Target Desain UI (SCR-02):</strong> Tampilkan <strong>1 pertanyaan gejala per layar</strong> (jangan ditumpuk 3 pertanyaan sekaligus).",
+          "<strong>Komponen Wajib:</strong> Tombol <em>Kembali</em>, badge bagian tanaman (Buah/Daun/Akar &amp; Batang), progress bar, kode gejala, petunjuk pengamatan, serta tombol <em>Ya</em> &amp; <em>Tidak</em>.",
+          "<strong>Label Langkah:</strong> Pakai <em>'Langkah ke-X'</em> agar tetap akurat saat alur melompat antar cabang pohon keputusan."
+        ],
+        "SCR-03A": [
+          "<strong>Target Desain UI (SCR-03A):</strong> Kartu hasil diagnosis menonjolkan nama penyakit, agen penyebab, dan warna hijau aman/jelas.",
+          "<strong>Transparansi AI:</strong> Tampilkan daftar gejala yang cocok (Working Memory) dan aturan <code>IF–THEN</code> yang aktif.",
+          "<strong>Aksi Lanjut:</strong> Sediakan daftar saran awal bernomor, kotak disclaimer, tombol <em>Ubah Jawaban</em>, dan <em>Konsultasi Ulang</em>."
+        ],
+        "SCR-03B": [
+          "<strong>Target Desain UI (SCR-03B):</strong> Gunakan nuansa kuning/amber (bukan hijau sukses) karena diagnosis belum dapat ditentukan.",
+          "<strong>Aturan UX Penting:</strong> Jangan memaksakan hasil diagnosis saat salah satu premis bernilai <em>Tidak</em>. Tampilkan riwayat jawaban dan tombol kembali/ulangi."
+        ],
+        "SCR-04": [
+          "<strong>Target Desain UI (SCR-04 Opsional):</strong> Daftar ringkas 5 penyakit, agen penyebab, dan rumus rule <code>R1–R5</code> sebagai referensi edukatif."
+        ]
+      };
+
+      document.getElementById("uxNotesList").innerHTML = (notesByScreen[state.screen] || [])
+        .map(item => `<li>${item}</li>`)
+        .join("");
+    }
+
+    function renderScenarioButtons() {
+      const grid = document.getElementById("scenarioGrid");
+      grid.innerHTML = TEST_SCENARIOS.map(tc => `
+        <button class="scenario-btn" type="button" data-tc="${tc.id}">
+          <strong>${tc.title}</strong>
+          <span>${tc.desc}</span>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".scenario-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const found = TEST_SCENARIOS.find(t => t.id === btn.dataset.tc);
+          if (found) runTestScenario(found);
+        });
+      });
+    }
+
+    function render() {
+      const body = document.getElementById("appBody");
+      if (state.screen === "SCR-01") body.innerHTML = renderScreen01();
+      else if (state.screen === "SCR-02") body.innerHTML = renderScreen02();
+      else if (state.screen === "SCR-03A") body.innerHTML = renderScreen03A();
+      else if (state.screen === "SCR-03B") body.innerHTML = renderScreen03B();
+      else if (state.screen === "SCR-04") body.innerHTML = renderScreen04();
+
+      renderInspector();
+    }
+
+    document.getElementById("togglePanelBtn").addEventListener("click", () => {
+      const ws = document.getElementById("workspace");
+      const btn = document.getElementById("togglePanelBtn");
+      const isSolo = ws.classList.toggle("solo");
+      btn.textContent = isSolo ? "Tampilkan Panel Simulasi" : "Sembunyikan Panel Simulasi";
+    });
+
+    renderScenarioButtons();
+    render();
+  </script>
+</body>
+</html>

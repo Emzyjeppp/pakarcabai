@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>PakarCabai - Sistem Pakar Penyakit Tanaman Cabai</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary-fixed-dim":"#93ccff","text-muted":"#627D98","secondary":"#006398","text-display":"#0B1A2C","sky-vibrant":"#0284C7","on-error-container":"#93000a","on-primary":"#ffffff","status-healthy":"#10B981","surface-container":"#e3efff","on-tertiary-fixed-variant":"#005236","on-surface-variant":"#43474d","on-error":"#ffffff","surface-container-lowest":"#ffffff","primary":"#00152a","secondary-fixed":"#cce5ff","inverse-primary":"#b0c9e8","surface-container-highest":"#cee5ff","on-secondary":"#ffffff","on-tertiary-container":"#00a472","error":"#ba1a1a","surface":"#f7f9ff","on-surface":"#001d32","on-tertiary":"#ffffff","tertiary":"#00190e","outline":"#74777e","status-warning":"#F59E0B","surface-variant":"#cee5ff","surface-dim":"#c1ddfb","primary-fixed":"#d1e4ff","surface-subtle":"#EFF3FA","inverse-on-surface":"#e8f2ff","on-background":"#001d32","primary-container":"#102a43","surface-white":"#FFFFFF","on-primary-fixed-variant":"#314863","surface-container-low":"#edf4ff","surface-container-high":"#d8eaff","navy-header":"#0D1B2A","on-secondary-fixed-variant":"#004b73","tertiary-container":"#00301e","tertiary-fixed-dim":"#4edea3","on-secondary-container":"#00476e","on-tertiary-fixed":"#002113","surface-tint":"#49607c","status-danger":"#EF4444","on-primary-container":"#7a92b0","inverse-surface":"#16334a","error-container":"#ffdad6","primary-fixed-dim":"#b0c9e8","canvas-bg":"#F4F7FC","background":"#f7f9ff","surface-bright":"#f7f9ff","on-primary-fixed":"#011d35","outline-variant":"#c3c6ce","navy-accent":"#1A237E","secondary-container":"#5bb8fe","on-secondary-fixed":"#001d31","tertiary-fixed":"#6ffbbe"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1.5rem","space-lg":"1.5rem","space-2xs":"0.25rem","space-sm":"0.75rem","margin-desktop":"3rem","space-2xl":"3rem","gutter-desktop":"2rem","space-3xl":"4rem","space-xs":"0.5rem","space-xl":"2rem","gutter":"1.5rem","space-md":"1rem"},"fontFamily":{"label-sm":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"code-sm":["Space Grotesk"],"title-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"]},"fontSize":{"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"headline-xl-mobile":["30px",{"lineHeight":"38px","letterSpacing":"-0.01em","fontWeight":"800"}],"headline-xl":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"code-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"700"}]}}}}</script></head><body class="bg-canvas-bg font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface-white/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-margin lg:px-margin-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm shrink-0"><div class="w-9 h-9 rounded-lg bg-navy-header flex items-center justify-center shadow-[0_2px_6px_rgba(16,42,67,0.12)]"><span class="material-symbols-outlined text-tertiary-fixed text-[20px]">eco</span></div><span class="font-title-lg text-title-lg text-primary tracking-tight">PakarCabai</span></div><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-secondary-fixed text-on-secondary-fixed font-bold rounded-lg"><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="beranda" href="#">Beranda</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="konsultasi" href="#">Konsultasi</a><a aria-current="page" class="px-space-sm py-space-xs transition-colors bg-secondary-fixed text-on-secondary-fixed font-bold rounded-lg" data-path="daftar-penyakit" href="#">Daftar Penyakit</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="riwayat" href="#">Riwayat</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors" data-path="tentang-&-metode" href="#">Tentang & Metode</a></nav><div class="flex items-center gap-space-sm shrink-0"><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-subtle"><span class="w-2 h-2 rounded-full bg-status-healthy"></span><span class="font-code-sm text-code-sm text-on-surface-variant">Forward Chaining AI</span></div><div class="flex items-center gap-space-xs pl-space-2xs pr-space-sm py-space-2xs rounded-full bg-surface-container-low"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="hidden md:inline font-label-md text-label-md text-on-surface">Agronomis</span></div></div></div></header><main class="w-full pt-16 bg-canvas-bg"><div class="flex flex-col w-full">
+<!-- Top Page Header & Search/Filter Controls -->
+<section class="w-full bg-surface-white shadow-[0_4px_20px_-2px_rgba(16,42,67,0.05)]">
+<div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop py-space-xl lg:py-space-2xl">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-secondary-fixed text-on-secondary-fixed mb-space-sm">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span class="font-label-sm text-label-sm uppercase">Basis Pengetahuan Agronomi</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-display tracking-tight">
+            Katalog Penyakit Tanaman Cabai
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs">
+            Referensi klinis 5 patogen utama tanaman cabai lengkap dengan kode gejala sistem pakar Forward Chaining dan protokol penanganan awal di lapangan.
+          </p>
+</div>
+<!-- Quick Stats Pill -->
+<div class="flex items-center gap-space-md bg-surface-subtle px-space-lg py-space-md rounded-xl shrink-0">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-muted uppercase">Total Patogen</span>
+<span class="font-headline-md text-headline-md text-primary">05</span>
+</div>
+<div class="w-px h-8 bg-outline-variant/40"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-muted uppercase">Aturan Aktif</span>
+<span class="font-headline-md text-headline-md text-sky-vibrant">15 Gejala</span>
+</div>
+</div>
+</div>
+<!-- Instant Search & Category Filter Bar -->
+<div class="mt-space-xl flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-xl">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted text-[20px]">search</span>
+<input class="w-full pl-12 pr-10 py-space-sm bg-surface-subtle rounded-xl font-body-md text-body-md text-on-surface placeholder:text-text-muted focus:outline-none focus:bg-surface-white focus:shadow-[0_0_0_2px_rgba(2,132,199,0.25)] transition-all" id="disease-search" placeholder="Cari nama penyakit, kode P001-P005, atau gejala..." type="text"/>
+<button aria-label="Hapus pencarian" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-on-surface p-1 rounded-full" id="clear-search" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Category Filter Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 lg:pb-0" id="category-filters">
+<button class="filter-btn active px-space-md py-space-xs rounded-full font-label-lg text-label-lg bg-primary-container text-on-primary shadow-sm transition-all whitespace-nowrap" data-category="Semua" type="button">
+            Semua
+          </button>
+<button class="filter-btn px-space-md py-space-xs rounded-full font-label-lg text-label-lg bg-surface-subtle text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all whitespace-nowrap" data-category="Penyakit Buah" type="button">
+            Penyakit Buah
+          </button>
+<button class="filter-btn px-space-md py-space-xs rounded-full font-label-lg text-label-lg bg-surface-subtle text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all whitespace-nowrap" data-category="Penyakit Daun" type="button">
+            Penyakit Daun
+          </button>
+<button class="filter-btn px-space-md py-space-xs rounded-full font-label-lg text-label-lg bg-surface-subtle text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all whitespace-nowrap" data-category="Layu" type="button">
+            Layu
+          </button>
+<button class="filter-btn px-space-md py-space-xs rounded-full font-label-lg text-label-lg bg-surface-subtle text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all whitespace-nowrap" data-category="Virus" type="button">
+            Virus
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Catalog Grid Section -->
+<section class="max-w-7xl w-full mx-auto px-margin lg:px-margin-desktop py-space-xl lg:py-space-2xl">
+<!-- Result Counter -->
+<div class="flex items-center justify-between mb-space-lg">
+<p class="font-body-md text-body-md text-text-muted">
+        Menampilkan <span class="font-label-lg text-label-lg text-on-surface" id="visible-count">5</span> dari 5 penyakit utama
+      </p>
+<div class="hidden sm:flex items-center gap-space-xs font-code-sm text-code-sm text-text-muted">
+<span class="w-2 h-2 rounded-full bg-sky-vibrant"></span>
+<span>Klik kartu untuk detail penanganan</span>
+</div>
+</div>
+<!-- 3-Column Responsive Catalog Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter lg:gap-gutter-desktop" id="disease-grid">
+<!-- Card P001: Busuk buah antraknosa -->
+<article class="disease-card group bg-surface-white rounded-xl shadow-[0_4px_20px_-2px_rgba(16,42,67,0.05),0_2px_6px_-1px_rgba(16,42,67,0.02)] hover:shadow-[0_12px_32px_-4px_rgba(16,42,67,0.08),0_4px_12px_-2px_rgba(16,42,67,0.03)] transition-all duration-300 flex flex-col overflow-hidden" data-category="Penyakit Buah" data-code="P001" data-search="p001 busuk buah antraknosa colletotrichum gloeosporium g9 g10 g11 bercak melingkar cekung spora jingga">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close-up clinical agricultural photograph of red chili peppers showing anthracnose fruit rot with sunken circular dark brown lesions and orange spore masses, soft natural daylight, crisp botanical detail, cool slate background tone matching modern agronomy interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlKJMZZoRWkOX8H0i5gsOwq8Z4u0Q7XEcc9lprRy6sd32utaH7lm6sRGrGNqv6qsliYvUILQN1FjcTSLd9TZ928DnuyvW5cPAWNwVyCpVcBfbjtazR00wel4K-K8zVUGAcpn2w8HKld_FYcLSZF4sQa2QkHRFFta61CrE5PlPIsQKh-kkJch_MWsj3DuZySQaFNzRVn0v1oi0qZq6tIPzwsabRQsY2XVd8tfoa7ag"/>
+<div class="absolute inset-0 bg-gradient-to-t from-navy-header/70 via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 flex items-center gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-navy-header/90 backdrop-blur-md text-on-primary font-code-sm text-code-sm">
+              P001
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-white/90 backdrop-blur-md text-primary font-label-sm text-label-sm">
+              Penyakit Buah
+            </span>
+</div>
+<div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-on-primary">
+<span class="font-code-sm text-code-sm opacity-90">Rule R1: G9 • G10 • G11</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-text-display">
+            Busuk Buah Antraknosa
+          </h2>
+<p class="font-body-sm text-body-sm italic text-text-muted mt-space-2xs">
+            Colletotrichum spp. & Gloeosporium spp.
+          </p>
+<!-- Symptom Chips -->
+<div class="mt-space-md flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G9: Bercak melingkar cekung
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G10: Massa spora jingga/hitam
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G11: Buah keriput & mengering
+            </span>
+</div>
+<!-- Accordion for Early Treatment -->
+<div class="mt-auto pt-space-lg">
+<button aria-expanded="false" class="accordion-toggle w-full flex items-center justify-between px-space-md py-space-sm rounded-lg bg-surface-subtle hover:bg-surface-container-low text-primary font-label-lg text-label-lg transition-colors" type="button">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-sky-vibrant">medical_services</span>
+                Saran Penanganan Awal
+              </span>
+<span class="material-symbols-outlined accordion-icon text-[20px] transition-transform duration-200">expand_more</span>
+</button>
+<div class="accordion-content hidden mt-space-xs p-space-md rounded-lg bg-surface-container-low/70 text-on-surface-variant font-body-sm text-body-sm space-y-space-xs">
+<p>• Petik dan musnahkan (bakar/kubur) buah yang terinfeksi agar spora tidak menyebar.</p>
+<p>• Kurangi kelembaban tajuk dengan memangkas gulma dan mengatur jarak tanam.</p>
+<p>• Aplikasikan fungisida berbahan aktif mankozeb, propineb, atau azoksistrobin sesuai dosis.</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Card P002: Bercak daun Cercospora -->
+<article class="disease-card group bg-surface-white rounded-xl shadow-[0_4px_20px_-2px_rgba(16,42,67,0.05),0_2px_6px_-1px_rgba(16,42,67,0.02)] hover:shadow-[0_12px_32px_-4px_rgba(16,42,67,0.08),0_4px_12px_-2px_rgba(16,42,67,0.03)] transition-all duration-300 flex flex-col overflow-hidden" data-category="Penyakit Daun" data-code="P002" data-search="p002 bercak daun cercospora capsici g13 g14 g15 mata katak frogeye daun rontok">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Macro botanical photograph of green chili pepper leaves infected with Cercospora leaf spot showing circular frogeye lesions with light gray centers and dark brown margins, clean clinical lighting, soft neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLz43tlQiZ75yakI6b4ky6DEueoxl_WvfF_iAbBZKvBTtF4Ar5_e8hX2-0ZtpUZ4VhgHPksjn42yaSMpQ0jd2NNi-QIxZofFfumuC2XUWa5hFjZlmaj4vrCeuhVaxVedxgAkIkms0qgZLZpMQ6c6mSVqQZ_KYbeQuEm2vAraB9ovsNE_QKB8WTj82Y7bIfQ_n3qnQXlwv7fSnS_TIxqIrGW7CUwnRqoBC6_yTTjzs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-navy-header/70 via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 flex items-center gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-navy-header/90 backdrop-blur-md text-on-primary font-code-sm text-code-sm">
+              P002
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-white/90 backdrop-blur-md text-primary font-label-sm text-label-sm">
+              Penyakit Daun
+            </span>
+</div>
+<div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-on-primary">
+<span class="font-code-sm text-code-sm opacity-90">Rule R2: G13 • G14 • G15</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-text-display">
+            Bercak Daun Cercospora
+          </h2>
+<p class="font-body-sm text-body-sm italic text-text-muted mt-space-2xs">
+            Cercospora sp. / Cercospora capsici
+          </p>
+<div class="mt-space-md flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G13: Bercak bulat pusat kelabu
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G14: Tepi bercak cokelat tua
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G15: Daun menguning & gugur
+            </span>
+</div>
+<div class="mt-auto pt-space-lg">
+<button aria-expanded="false" class="accordion-toggle w-full flex items-center justify-between px-space-md py-space-sm rounded-lg bg-surface-subtle hover:bg-surface-container-low text-primary font-label-lg text-label-lg transition-colors" type="button">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-sky-vibrant">medical_services</span>
+                Saran Penanganan Awal
+              </span>
+<span class="material-symbols-outlined accordion-icon text-[20px] transition-transform duration-200">expand_more</span>
+</button>
+<div class="accordion-content hidden mt-space-xs p-space-md rounded-lg bg-surface-container-low/70 text-on-surface-variant font-body-sm text-body-sm space-y-space-xs">
+<p>• Sanitasi lahan dengan membuang daun tua yang berbercak di bagian bawah tanaman.</p>
+<p>• Hindari penyiraman dari atas (sprinkler) pada sore hari untuk menekan kelembaban daun.</p>
+<p>• Semprotkan fungisida tembaga hidroksida atau difenokonazol secara bergilir.</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Card P003: Layu Fusarium -->
+<article class="disease-card group bg-surface-white rounded-xl shadow-[0_4px_20px_-2px_rgba(16,42,67,0.05),0_2px_6px_-1px_rgba(16,42,67,0.02)] hover:shadow-[0_12px_32px_-4px_rgba(16,42,67,0.08),0_4px_12px_-2px_rgba(16,42,67,0.03)] transition-all duration-300 flex flex-col overflow-hidden" data-category="Layu" data-code="P003" data-search="p003 layu fusarium oxysporum g21 g22 g23 daun menguning hifa putih pangkal batang">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Agricultural field photograph of a chili pepper plant suffering from Fusarium wilt, showing yellowing lower leaves drooping and white fungal mycelium at the stem base, crisp daylight, scientific documentation style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATEbf3r0-LS15KjRaMc0X0bl3JbWw5I4sKUoVIgOcldzlXkOakRrJ9xkzz9w8oHo0wQpwGIPIRyIkmlimL6e0r7xA93mSKTHZQOPsg5ai9buRxguSNfxwfmUg27UmPB2nZc22VOFnIqhZ7Vq8YYRpGdNjXtkUpA1_d5hVT4Ejqhjnz8nf7XJqZizoQ6xEHHYrnSxhhqS9FtsrWg53h5uQiYb5ohyQDgZKsV8n2hWk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-navy-header/70 via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 flex items-center gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-navy-header/90 backdrop-blur-md text-on-primary font-code-sm text-code-sm">
+              P003
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-white/90 backdrop-blur-md text-primary font-label-sm text-label-sm">
+              Layu
+            </span>
+</div>
+<div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-on-primary">
+<span class="font-code-sm text-code-sm opacity-90">Rule R3: G21 • G22 • G23</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-text-display">
+            Layu Fusarium
+          </h2>
+<p class="font-body-sm text-body-sm italic text-text-muted mt-space-2xs">
+            Fusarium oxysporum
+          </p>
+<div class="mt-space-md flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G21: Daun bawah menguning
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G22: Layu permanen siang hari
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G23: Hifa putih di pangkal batang
+            </span>
+</div>
+<div class="mt-auto pt-space-lg">
+<button aria-expanded="false" class="accordion-toggle w-full flex items-center justify-between px-space-md py-space-sm rounded-lg bg-surface-subtle hover:bg-surface-container-low text-primary font-label-lg text-label-lg transition-colors" type="button">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-sky-vibrant">medical_services</span>
+                Saran Penanganan Awal
+              </span>
+<span class="material-symbols-outlined accordion-icon text-[20px] transition-transform duration-200">expand_more</span>
+</button>
+<div class="accordion-content hidden mt-space-xs p-space-md rounded-lg bg-surface-container-low/70 text-on-surface-variant font-body-sm text-body-sm space-y-space-xs">
+<p>• Cabut tanaman yang terserang parah beserta tanah perakarannya agar tidak menular.</p>
+<p>• Kocor pangkal batang tanaman sehat dengan agens hayati <em>Trichoderma harzianum</em>.</p>
+<p>• Perbaiki drainase bedengan dan naikkan pH tanah dengan dolomit jika tanah terlalu masam.</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Card P004: Virus kuning -->
+<article class="disease-card group bg-surface-white rounded-xl shadow-[0_4px_20px_-2px_rgba(16,42,67,0.05),0_2px_6px_-1px_rgba(16,42,67,0.02)] hover:shadow-[0_12px_32px_-4px_rgba(16,42,67,0.08),0_4px_12px_-2px_rgba(16,42,67,0.03)] transition-all duration-300 flex flex-col overflow-hidden" data-category="Virus" data-code="P004" data-search="p004 virus kuning gemini virus g1 g2 g3 keriting mosaik kuning kutu kebul">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Detailed botanical photograph of chili pepper plant top shoots infected with Gemini yellow leaf curl virus, showing bright yellow mosaic mottling and upward leaf curling, natural sunlight, clean agronomy reference style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV8Phrb0kEVwjE6CB3f5Dv-A6qdXHmVX9wY90XYG5GL_fhwuw48kPAM3WZHGSPOHnxz8RFq9m3paftH9c9IyOOsFu3frvO4zTrOVCX43s5XAhWo4YAcTfYKxa24dPcdULI_1psm0OLyGFeAAG99Q_H4zAaXIJhDXQgGCIByyl7PniZdoB9tbWRKWuT553jW3U4GLW7LJ1NDB0DKSsB94RFnnpHoZtZa46CiCHw2Cs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-navy-header/70 via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 flex items-center gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-navy-header/90 backdrop-blur-md text-on-primary font-code-sm text-code-sm">
+              P004
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-white/90 backdrop-blur-md text-primary font-label-sm text-label-sm">
+              Virus
+            </span>
+</div>
+<div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-on-primary">
+<span class="font-code-sm text-code-sm opacity-90">Rule R4: G1 • G2 • G3</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-text-display">
+            Virus Kuning (Gemini)
+          </h2>
+<p class="font-body-sm text-body-sm italic text-text-muted mt-space-2xs">
+            Gemini virus (Begomovirus)
+          </p>
+<div class="mt-space-md flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G1: Daun muda kuning cerah
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G2: Daun keriting & menggulung
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G3: Pertumbuhan kerdil
+            </span>
+</div>
+<div class="mt-auto pt-space-lg">
+<button aria-expanded="false" class="accordion-toggle w-full flex items-center justify-between px-space-md py-space-sm rounded-lg bg-surface-subtle hover:bg-surface-container-low text-primary font-label-lg text-label-lg transition-colors" type="button">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-sky-vibrant">medical_services</span>
+                Saran Penanganan Awal
+              </span>
+<span class="material-symbols-outlined accordion-icon text-[20px] transition-transform duration-200">expand_more</span>
+</button>
+<div class="accordion-content hidden mt-space-xs p-space-md rounded-lg bg-surface-container-low/70 text-on-surface-variant font-body-sm text-body-sm space-y-space-xs">
+<p>• Kendalikan vektor kutu kebul (<em>Bemisia tabaci</em>) menggunakan perangkap kuning (yellow sticky trap).</p>
+<p>• Semprotkan insektisida berbahan aktif imidakloprid atau abamektin pada sore hari.</p>
+<p>• Cabut tanaman muda yang terinfeksi berat agar tidak menjadi sumber inokulum.</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Card P005: Layu bakteri Ralstonia -->
+<article class="disease-card group bg-surface-white rounded-xl shadow-[0_4px_20px_-2px_rgba(16,42,67,0.05),0_2px_6px_-1px_rgba(16,42,67,0.02)] hover:shadow-[0_12px_32px_-4px_rgba(16,42,67,0.08),0_4px_12px_-2px_rgba(16,42,67,0.03)] transition-all duration-300 flex flex-col overflow-hidden" data-category="Layu" data-code="P005" data-search="p005 layu bakteri ralstonia solanacearum g24 g25 g26 daun tetap hijau pembuluh batang kecokelatan ooze">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Clinical agronomy photograph of a chili pepper plant with Ralstonia bacterial wilt showing sudden wilting while leaves remain green, alongside a cross-section of lower stem showing brown vascular discoloration, crisp daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnEz_RxHWTd7m3_UhJNCaGExYVFtlA0tX-pjmfzx8Sx6Kio1rnyCCN6E1H9hKUMtGudGztDBKw8mg5C5CDKdP-e6gdHYYSY7ZQ77RT50EJFlKPuZczygesO84HAxGFbjLC_7YEFxCVMqx5TF_zXu-4geECVs2z0APfkoHnjB8jxm2jXvgA2C3Q9YYFOHufOmus2okJQFIDlMSu9JZJ5jxr6-Ia86sNk1hfyABzHF0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-navy-header/70 via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 flex items-center gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-navy-header/90 backdrop-blur-md text-on-primary font-code-sm text-code-sm">
+              P005
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-white/90 backdrop-blur-md text-primary font-label-sm text-label-sm">
+              Layu
+            </span>
+</div>
+<div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-on-primary">
+<span class="font-code-sm text-code-sm opacity-90">Rule R5: G24 • G25 • G26</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-text-display">
+            Layu Bakteri Ralstonia
+          </h2>
+<p class="font-body-sm text-body-sm italic text-text-muted mt-space-2xs">
+            Ralstonia solanacearum
+          </p>
+<div class="mt-space-md flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G24: Layu mendadak, daun tetap hijau
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G25: Pembuluh batang kecokelatan
+            </span>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-subtle text-on-surface-variant font-code-sm text-code-sm">
+              G26: Keluar lendir bakteri (ooze)
+            </span>
+</div>
+<div class="mt-auto pt-space-lg">
+<button aria-expanded="false" class="accordion-toggle w-full flex items-center justify-between px-space-md py-space-sm rounded-lg bg-surface-subtle hover:bg-surface-container-low text-primary font-label-lg text-label-lg transition-colors" type="button">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-sky-vibrant">medical_services</span>
+                Saran Penanganan Awal
+              </span>
+<span class="material-symbols-outlined accordion-icon text-[20px] transition-transform duration-200">expand_more</span>
+</button>
+<div class="accordion-content hidden mt-space-xs p-space-md rounded-lg bg-surface-container-low/70 text-on-surface-variant font-body-sm text-body-sm space-y-space-xs">
+<p>• Segera cabut tanaman terinfeksi dan hindari pengaliran air irigasi melewati area terinfeksi.</p>
+<p>• Aplikasikan bakterisida berbahan aktif streptomisin sulfat atau agens hayati <em>Pseudomonas fluorescens</em>.</p>
+<p>• Lakukan rotasi tanaman dengan famili non-Solanaceae (seperti jagung atau padi) pada musim berikutnya.</p>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Empty State (hidden by default) -->
+<div class="hidden bg-surface-white rounded-xl p-space-2xl text-center shadow-sm mt-space-lg" id="empty-state">
+<div class="w-14 h-14 rounded-full bg-surface-subtle flex items-center justify-center mx-auto mb-space-md">
+<span class="material-symbols-outlined text-text-muted text-[28px]">search_off</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-text-display">Penyakit tidak ditemukan</h3>
+<p class="font-body-md text-body-md text-text-muted mt-space-xs max-w-md mx-auto">
+        Coba gunakan kata kunci lain seperti kode penyakit (P001-P005), nama patogen, atau pilih kategori "Semua".
+      </p>
+<button class="mt-space-lg px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-sky-vibrant transition-colors" id="reset-filters-btn" type="button">
+        Reset Pencarian & Filter
+      </button>
+</div>
+</section>
+<!-- Panel Perbandingan Kritis di Lapangan: P003 vs P005 -->
+<section class="max-w-7xl w-full mx-auto px-margin lg:px-margin-desktop pb-space-2xl">
+<div class="bg-primary-container rounded-xl shadow-[0_12px_32px_-4px_rgba(16,42,67,0.16)] overflow-hidden text-on-primary">
+<!-- Header Banner -->
+<div class="px-space-lg lg:px-space-xl py-space-lg bg-navy-header flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-status-warning/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-status-warning text-[24px]">compare</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary-fixed uppercase">Panduan Diagnostik Lapangan</span>
+<h2 class="font-headline-sm text-headline-sm text-on-primary">
+              Panel Perbandingan Kritis: Layu Fusarium (P003) vs Layu Bakteri Ralstonia (P005)
+            </h2>
+</div>
+</div>
+<span class="px-space-sm py-space-2xs rounded-full bg-surface-white/10 font-code-sm text-code-sm text-secondary-fixed self-start md:self-center">
+          Sering Tertukar di Lapangan
+        </span>
+</div>
+<!-- Comparison Split Cards -->
+<div class="p-space-lg lg:p-space-xl grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Left: P003 Layu Fusarium -->
+<div class="bg-surface-white rounded-xl p-space-lg text-on-surface flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-status-warning/15 text-on-surface font-code-sm text-code-sm font-bold">
+                  P003
+                </span>
+<h3 class="font-title-lg text-title-lg text-text-display">Layu Fusarium</h3>
+</div>
+<span class="font-body-sm text-body-sm italic text-text-muted">Jamur (Fusarium oxysporum)</span>
+</div>
+<div class="space-y-space-sm">
+<div class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-subtle">
+<span class="material-symbols-outlined text-status-warning text-[20px] shrink-0 mt-0.5">eco</span>
+<div>
+<p class="font-label-lg text-label-lg text-text-display">Warna Daun Menguning</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Daun bagian bawah menguning terlebih dahulu secara bertahap sebelum akhirnya layu permanen.
+                  </p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-subtle">
+<span class="material-symbols-outlined text-status-warning text-[20px] shrink-0 mt-0.5">texture</span>
+<div>
+<p class="font-label-lg text-label-lg text-text-display">Hifa Putih di Pangkal Batang</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Tampak lapisan benang jamur (miselium/hifa) berwarna putih pada pangkal batang yang lembab.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-text-muted font-code-sm text-code-sm">
+<span>Uji Air: Tidak keluar lendir keruh</span>
+<span class="text-sky-vibrant font-label-md text-label-md">Penanganan: Fungisida & Trichoderma</span>
+</div>
+</div>
+<!-- Right: P005 Layu Bakteri Ralstonia -->
+<div class="bg-surface-white rounded-xl p-space-lg text-on-surface flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-space-2xs rounded-full bg-status-danger/15 text-error font-code-sm text-code-sm font-bold">
+                  P005
+                </span>
+<h3 class="font-title-lg text-title-lg text-text-display">Layu Bakteri Ralstonia</h3>
+</div>
+<span class="font-body-sm text-body-sm italic text-text-muted">Bakteri (Ralstonia solanacearum)</span>
+</div>
+<div class="space-y-space-sm">
+<div class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-subtle">
+<span class="material-symbols-outlined text-status-healthy text-[20px] shrink-0 mt-0.5">psychiatry</span>
+<div>
+<p class="font-label-lg text-label-lg text-text-display">Daun Tetap Hijau Saat Layu</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Tanaman layu mendadak (terutama pucuk) namun warna daun tetap hijau segar tanpa menguning terlebih dahulu.
+                  </p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-subtle">
+<span class="material-symbols-outlined text-status-danger text-[20px] shrink-0 mt-0.5">water_drop</span>
+<div>
+<p class="font-label-lg text-label-lg text-text-display">Pembuluh Batang Bawah Kecokelatan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Jika batang bawah dibelah, jaringan pembuluh tampak cokelat kehitaman dan mengeluarkan lendir bakteri (ooze).
+                  </p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-text-muted font-code-sm text-code-sm">
+<span>Uji Air: Keluar benang lendir putih keruh</span>
+<span class="text-sky-vibrant font-label-md text-label-md">Penanganan: Bakterisida & Sanitasi</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function () {
+    const searchInput = document.getElementById('disease-search');
+    const clearBtn = document.getElementById('clear-search');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.disease-card');
+    const visibleCountEl = document.getElementById('visible-count');
+    const emptyState = document.getElementById('empty-state');
+    const resetBtn = document.getElementById('reset-filters-btn');
+    const accordionToggles = document.querySelectorAll('.accordion-toggle');
+
+    let activeCategory = 'Semua';
+
+    function filterCards() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      cards.forEach((card) => {
+        const category = card.getAttribute('data-category');
+        const searchText = card.getAttribute('data-search') || '';
+        const matchesCategory = activeCategory === 'Semua' || category === activeCategory;
+        const matchesSearch = query === '' || searchText.includes(query);
+
+        if (matchesCategory && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      visibleCountEl.textContent = visibleCount;
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    searchInput.addEventListener('input', filterCards);
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      filterCards();
+      searchInput.focus();
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-category');
+        filterBtns.forEach((b) => {
+          b.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          b.classList.add('bg-surface-subtle', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-subtle', 'text-on-surface-variant');
+        btn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        filterCards();
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeCategory = 'Semua';
+        filterBtns[0].click();
+      });
+    }
+
+    accordionToggles.forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('.accordion-icon');
+        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+
+        toggle.setAttribute('aria-expanded', !isExpanded);
+        content.classList.toggle('hidden');
+        icon.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    });
+  })();
+</script></main><footer class="w-full bg-surface-container-low py-space-xl mt-space-2xl"><div class="max-w-7xl mx-auto px-margin lg:px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span><span class="font-label-md text-label-md text-on-surface">PakarCabai</span><span class="font-body-sm text-body-sm text-text-muted">© 2025 Sistem Pakar Penyakit Tanaman Cabai</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">Alat bantu konsultasi awal, bukan pengganti validasi pakar atau pemeriksaan laboratorium.</p></div></footer></body></html>
