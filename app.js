@@ -968,7 +968,6 @@ function renderCameraLeftContent() {
       <div class="h-44 bg-surface-muted flex flex-col items-center justify-center text-center px-5 gap-2">
         <span class="material-symbols-outlined text-[32px] text-ink-muted">photo_camera</span>
         <div class="text-xs font-semibold text-ink">Arahkan kamera ke buah, daun, atau batang cabai</div>
-        <div class="text-[11px] text-ink-muted">Berjalan 100% di peramban (HTTPS GitHub Pages) tanpa mengunggah foto ke server.</div>
       </div>
     `;
   }
