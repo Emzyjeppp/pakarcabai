@@ -12,12 +12,22 @@ const IMAGES = {
   agronomist: "https://lh3.googleusercontent.com/aida-public/AB6AXuAuMoZQJdtNQ36kGIUBj5tpGP8IyUkZWVBAeJaGCw9V1YWjKPVnwX1U10fgkNGdFTf8hqcnqx-0gFRCSE9wraq1Jq3TTShxLba9AYVVhYTwxn18-KhUASUSUsA2OK5HFBXGBDdqc9y9CX3jLytmjdTeDlBh_QTh4OZv4VNBuxLa5VZ5IXLcJ8Hr7dVGOrpE83ddAcjYwUEbQgj_W1FKIOpOJU_WuEnaR6_lqcyDd7g"
 };
 
+function escapeHtml(val) {
+  return String(val == null ? "" : val)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function makeFallbackSvgDataUri(title, accent = "#15803D") {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220"><rect width="400" height="220" fill="#EEF2F7"/><path d="M200 48v92" stroke="#0B2545" stroke-width="6" stroke-linecap="round"/><ellipse cx="165" cy="90" rx="32" ry="15" fill="${accent}" opacity="0.85"/><ellipse cx="235" cy="82" rx="32" ry="15" fill="${accent}" opacity="0.65"/><text x="200" y="182" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F172A">${title}</text></svg>`;
+  const safeTitle = escapeHtml(title);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220"><rect width="400" height="220" fill="#EEF2F7"/><path d="M200 48v92" stroke="#0B2545" stroke-width="6" stroke-linecap="round"/><ellipse cx="165" cy="90" rx="32" ry="15" fill="${accent}" opacity="0.85"/><ellipse cx="235" cy="82" rx="32" ry="15" fill="${accent}" opacity="0.65"/><text x="200" y="182" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F172A">${safeTitle}</text></svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-const SYMPTOMS = {
+const DEFAULT_SYMPTOMS = {
   G9: {
     code: "G9",
     part: "Buah",
@@ -200,7 +210,7 @@ const SYMPTOMS = {
   }
 };
 
-const RULES = [
+const DEFAULT_RULES = [
   { id: "R1", premises: ["G9", "G10", "G11"], diseaseId: "P001", label: "Busuk buah antraknosa" },
   { id: "R2", premises: ["G13", "G14", "G15"], diseaseId: "P002", label: "Bercak daun Cercospora" },
   { id: "R3", premises: ["G21", "G22", "G23"], diseaseId: "P003", label: "Layu Fusarium" },
@@ -208,7 +218,7 @@ const RULES = [
   { id: "R5", premises: ["G24", "G25", "G26"], diseaseId: "P005", label: "Layu bakteri Ralstonia" }
 ];
 
-const DISEASES = {
+const DEFAULT_DISEASES = {
   P001: {
     code: "P001",
     name: "Busuk Buah Antraknosa",
@@ -290,6 +300,99 @@ const DISEASES = {
     ]
   }
 };
+
+const KB_STORAGE_KEY = "pakarcabai_kb_v1";
+const SESSION_KEY = "pakarcabai_admin_session_v1";
+const DEMO_ADMIN = { username: "admin", password: "pakarcabai2026", role: "Knowledge Engineer (Demo)" };
+let memoryAdminSession = null;
+
+let SYMPTOMS = JSON.parse(JSON.stringify(DEFAULT_SYMPTOMS));
+let RULES = JSON.parse(JSON.stringify(DEFAULT_RULES));
+let DISEASES = JSON.parse(JSON.stringify(DEFAULT_DISEASES));
+let isCustomRules = false;
+
+function loadKnowledgeBase() {
+  try {
+    const raw = localStorage.getItem(KB_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed.symptoms) SYMPTOMS = parsed.symptoms;
+    if (parsed.rules) RULES = parsed.rules;
+    if (parsed.diseases) DISEASES = parsed.diseases;
+    isCustomRules = Boolean(parsed.isCustomRules);
+  } catch {
+    // Fallback to defaults if storage is corrupt or unavailable
+  }
+}
+
+function saveKnowledgeBase(customRulesFlag) {
+  if (typeof customRulesFlag === "boolean") isCustomRules = customRulesFlag;
+  try {
+    localStorage.setItem(KB_STORAGE_KEY, JSON.stringify({
+      symptoms: SYMPTOMS,
+      rules: RULES,
+      diseases: DISEASES,
+      isCustomRules
+    }));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function resetKnowledgeBase() {
+  SYMPTOMS = JSON.parse(JSON.stringify(DEFAULT_SYMPTOMS));
+  RULES = JSON.parse(JSON.stringify(DEFAULT_RULES));
+  DISEASES = JSON.parse(JSON.stringify(DEFAULT_DISEASES));
+  isCustomRules = false;
+  try {
+    localStorage.removeItem(KB_STORAGE_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
+function getAdminSession() {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    return raw ? JSON.parse(raw) : memoryAdminSession;
+  } catch {
+    return memoryAdminSession;
+  }
+}
+
+function isAdminLoggedIn() {
+  const s = getAdminSession();
+  return Boolean(s && s.username === DEMO_ADMIN.username);
+}
+
+function loginAdmin(username, password) {
+  const u = String(username || "").trim();
+  const p = String(password || "");
+  if (u === DEMO_ADMIN.username && p === DEMO_ADMIN.password) {
+    const session = { username: u, role: DEMO_ADMIN.role, loginAt: formatNowIndonesian() };
+    memoryAdminSession = session;
+    try {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    } catch {
+      // Ignore
+    }
+    return true;
+  }
+  return false;
+}
+
+function logoutAdmin() {
+  memoryAdminSession = null;
+  try {
+    sessionStorage.removeItem(SESSION_KEY);
+  } catch {
+    // Ignore
+  }
+  if (appState.route === "admin") appState.route = "beranda";
+  renderApp();
+}
+
+loadKnowledgeBase();
 
 const TEST_SCENARIOS = [
   { id: "TC-01", label: "TC-01: Antraknosa (R1)", steps: [{ code: "G9", ans: true }, { code: "G10", ans: true }, { code: "G11", ans: true }] },
@@ -390,6 +493,7 @@ const appState = {
   currentCode: "G9",
   consultHistory: [],
   resultDiseaseId: null,
+  resultRuleId: null,
   activeTestLabel: "Manual",
   leftPanelTab: "camera", // camera | reference
   diseaseFilter: "Semua",
@@ -398,7 +502,12 @@ const appState = {
   historyFilter: "all",
   historySearch: "",
   selectedHistoryId: null,
-  activeMethodStep: 1
+  activeMethodStep: 1,
+  loginError: "",
+  adminTab: "overview", // overview | diseases | symptoms | rules
+  adminDiseaseCode: "P001",
+  adminSymptomCode: "G9",
+  adminNotice: ""
 };
 
 const cameraState = {
@@ -641,9 +750,40 @@ function startCameraConsultation() {
   renderApp();
 }
 
+function getInitialSymptomCode() {
+  if (isCustomRules && RULES.length && RULES[0].premises.length) {
+    return RULES[0].premises[0];
+  }
+  return "G9";
+}
+
+function evaluateCustomRuleTransition(history) {
+  const ansMap = {};
+  for (const item of history) ansMap[item.code] = item.ans;
+
+  for (const r of RULES) {
+    if (r.premises.length && r.premises.every(p => ansMap[p] === true)) {
+      return `RESULT:${r.diseaseId}:${r.id}`;
+    }
+  }
+  for (const r of RULES) {
+    const failed = r.premises.some(p => ansMap[p] === false);
+    if (!failed) {
+      const nextCode = r.premises.find(p => ansMap[p] === undefined && SYMPTOMS[p]);
+      if (nextCode) return nextCode;
+    }
+  }
+  return "FALLBACK:CUSTOM";
+}
+
 function navigateTo(route) {
   if (route !== "konsultasi") stopCameraStream();
-  appState.route = route;
+  if (route === "admin" && !isAdminLoggedIn()) {
+    appState.route = "login";
+    appState.loginError = "Silakan masuk sebagai Admin terlebih dahulu.";
+  } else {
+    appState.route = route;
+  }
   const mobileNav = document.getElementById("mobile-nav");
   if (mobileNav) mobileNav.classList.add("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -654,22 +794,24 @@ function startNewConsultation() {
   stopCameraStream();
   appState.route = "konsultasi";
   appState.consultPhase = "question";
-  appState.currentCode = "G9";
+  appState.currentCode = getInitialSymptomCode();
   appState.consultHistory = [];
   appState.resultDiseaseId = null;
+  appState.resultRuleId = null;
   appState.activeTestLabel = "Manual";
   renderApp();
 }
 
-function recordSessionToHistory(status, diseaseId) {
+function recordSessionToHistory(status, diseaseId, ruleId) {
   const list = loadHistory();
   const factsYes = appState.consultHistory.filter(x => x.ans).map(x => x.code);
+  const disObj = diseaseId ? DISEASES[diseaseId] : null;
   const newItem = {
     id: "SES-" + String(Date.now()).slice(-5),
     timestamp: formatNowIndonesian(),
     status,
     diseaseId: diseaseId || null,
-    ruleId: diseaseId ? DISEASES[diseaseId].ruleId : null,
+    ruleId: ruleId || (disObj ? disObj.ruleId : null),
     factsYes,
     answers: [...appState.consultHistory],
     specimenImage: cameraState.capturedImage || null
@@ -683,17 +825,23 @@ function recordSessionToHistory(status, diseaseId) {
 function answerQuestion(ans) {
   const sym = SYMPTOMS[appState.currentCode];
   appState.consultHistory.push({ code: appState.currentCode, ans });
-  const target = ans ? sym.yesNext : sym.noNext;
+  const target = isCustomRules
+    ? evaluateCustomRuleTransition(appState.consultHistory)
+    : (ans ? sym.yesNext : sym.noNext);
 
   if (target.startsWith("RESULT:")) {
-    const disId = target.split(":")[1];
+    const parts = target.split(":");
+    const disId = parts[1];
+    const rId = parts[2] || (DISEASES[disId] ? DISEASES[disId].ruleId : null);
     appState.consultPhase = "result";
     appState.resultDiseaseId = disId;
-    recordSessionToHistory("identified", disId);
+    appState.resultRuleId = rId;
+    recordSessionToHistory("identified", disId, rId);
   } else if (target.startsWith("FALLBACK:")) {
     appState.consultPhase = "fallback";
     appState.resultDiseaseId = null;
-    recordSessionToHistory("incomplete", null);
+    appState.resultRuleId = null;
+    recordSessionToHistory("incomplete", null, null);
   } else {
     appState.consultPhase = "question";
     appState.currentCode = target;
@@ -1634,8 +1782,533 @@ function renderTentangMetode() {
 }
 
 // ============================================================================
+// HALAMAN 6: LOGIN ADMIN (MODE DEMO LOKAL GITHUB PAGES)
+// ============================================================================
+function handleLoginSubmit(event) {
+  if (event) event.preventDefault();
+  const uEl = document.getElementById("login-username");
+  const pEl = document.getElementById("login-password");
+  const u = uEl ? uEl.value : "";
+  const p = pEl ? pEl.value : "";
+  if (loginAdmin(u, p)) {
+    appState.loginError = "";
+    appState.adminNotice = "";
+    appState.route = "admin";
+    renderApp();
+  } else {
+    appState.loginError = "Username atau kata sandi salah. Gunakan akun demo di bawah.";
+    renderApp();
+  }
+}
+
+function fillDemoCredentials() {
+  const uEl = document.getElementById("login-username");
+  const pEl = document.getElementById("login-password");
+  if (uEl) uEl.value = DEMO_ADMIN.username;
+  if (pEl) pEl.value = DEMO_ADMIN.password;
+}
+
+function renderLogin() {
+  return `
+    <section class="max-w-md mx-auto px-4 sm:px-6 py-14">
+      <div class="bg-surface rounded-xl border border-line overflow-hidden">
+        <div class="px-6 py-5 border-b border-line space-y-1">
+          <div class="font-mono text-xs font-bold text-accent uppercase">Akses Knowledge Engineer</div>
+          <h1 class="text-2xl font-extrabold text-ink">Masuk Panel Admin</h1>
+          <p class="text-xs text-ink-secondary">Kelola basis pengetahuan penyakit, pertanyaan gejala, aturan Forward Chaining, dan log riwayat.</p>
+        </div>
+
+        <form onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
+          ${appState.loginError ? `
+            <div class="border-l-2 border-warn-line bg-warn-tint px-3 py-2 text-xs text-warn">${escapeHtml(appState.loginError)}</div>
+          ` : ""}
+
+          <div class="space-y-1.5">
+            <label for="login-username" class="block text-xs font-bold text-ink">Username</label>
+            <input id="login-username" type="text" required autocomplete="username" placeholder="Masukkan username" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-line text-sm text-ink" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="login-password" class="block text-xs font-bold text-ink">Kata Sandi</label>
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-line text-sm text-ink" />
+          </div>
+
+          <button type="submit" class="ui-transition w-full py-2.5 px-4 rounded-lg bg-brand text-white text-sm font-bold hover:bg-brand-hover">
+            Masuk sebagai Admin
+          </button>
+
+          <div class="pt-3 border-t border-line space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-ink-secondary">Akun Demo Lokal:</span>
+              <button type="button" onclick="fillDemoCredentials()" class="font-bold text-accent hover:underline">Isi Otomatis</button>
+            </div>
+            <div class="font-mono text-xs bg-surface-muted px-3 py-2 rounded-lg text-ink">
+              User: <strong>${DEMO_ADMIN.username}</strong> | Sandi: <strong>${DEMO_ADMIN.password}</strong>
+            </div>
+            <p class="text-[11px] text-ink-muted leading-relaxed">
+              Mode Demo GitHub Pages: sesi disimpan secara lokal di peramban (sessionStorage) tanpa server backend.
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+  `;
+}
+
+// ============================================================================
+// HALAMAN 7: PANEL ADMIN (KNOWLEDGE ENGINEER & LOG KONSULTASI)
+// ============================================================================
+function adminSaveDisease(event) {
+  if (event) event.preventDefault();
+  const code = appState.adminDiseaseCode;
+  const dis = DISEASES[code];
+  if (!dis) return;
+  const nameEl = document.getElementById("adm-dis-name");
+  const catEl = document.getElementById("adm-dis-cat");
+  const agentEl = document.getElementById("adm-dis-agent");
+  const adviceEl = document.getElementById("adm-dis-advice");
+
+  if (nameEl && nameEl.value.trim()) dis.name = nameEl.value.trim();
+  if (catEl && catEl.value.trim()) dis.category = catEl.value.trim();
+  if (agentEl && agentEl.value.trim()) dis.agent = agentEl.value.trim();
+  if (adviceEl) {
+    const lines = adviceEl.value.split("\n").map(s => s.trim()).filter(Boolean);
+    if (lines.length) dis.advice = lines;
+  }
+  saveKnowledgeBase();
+  appState.adminNotice = `Data penyakit ${code} berhasil diperbarui.`;
+  renderApp();
+}
+
+function adminSaveSymptom(event) {
+  if (event) event.preventDefault();
+  const code = appState.adminSymptomCode;
+  const sym = SYMPTOMS[code];
+  if (!sym) return;
+  const partEl = document.getElementById("adm-sym-part");
+  const qEl = document.getElementById("adm-sym-q");
+  const hEl = document.getElementById("adm-sym-h");
+  const sEl = document.getElementById("adm-sym-s");
+
+  if (partEl && partEl.value.trim()) sym.part = partEl.value.trim();
+  if (qEl && qEl.value.trim()) sym.question = qEl.value.trim();
+  if (hEl && hEl.value.trim()) sym.helper = hEl.value.trim();
+  if (sEl && sEl.value.trim()) sym.short = sEl.value.trim();
+  saveKnowledgeBase();
+  appState.adminNotice = `Pertanyaan gejala ${code} berhasil diperbarui.`;
+  renderApp();
+}
+
+function adminUpdateRule(ruleId) {
+  const rule = RULES.find(r => r.id === ruleId);
+  if (!rule) return;
+  const premEl = document.getElementById(`adm-rule-prem-${ruleId}`);
+  const disEl = document.getElementById(`adm-rule-dis-${ruleId}`);
+  if (!premEl || !disEl) return;
+
+  const parsed = premEl.value.split(",").map(s => s.trim().toUpperCase()).filter(c => Boolean(SYMPTOMS[c]));
+  if (!parsed.length) {
+    appState.adminNotice = `Gagal memperbarui ${ruleId}: masukkan minimal 1 kode gejala yang valid (misal G9, G10, G11).`;
+    renderApp();
+    return;
+  }
+  rule.premises = parsed;
+  rule.diseaseId = disEl.value;
+  if (DISEASES[rule.diseaseId]) {
+    rule.label = DISEASES[rule.diseaseId].name;
+    DISEASES[rule.diseaseId].ruleText = `${rule.id}: IF ${parsed.join(" AND ")} THEN ${rule.diseaseId}`;
+    DISEASES[rule.diseaseId].symptoms = [...parsed];
+  }
+  saveKnowledgeBase(true);
+  appState.adminNotice = `Aturan ${ruleId} diperbarui dan aktif pada mesin inferensi.`;
+  renderApp();
+}
+
+function adminAddRule(event) {
+  if (event) event.preventDefault();
+  const idEl = document.getElementById("adm-new-rule-id");
+  const premEl = document.getElementById("adm-new-rule-prem");
+  const disEl = document.getElementById("adm-new-rule-dis");
+  if (!idEl || !premEl || !disEl) return;
+
+  const newId = idEl.value.trim().toUpperCase() || `R${RULES.length + 1}`;
+  if (RULES.some(r => r.id === newId)) {
+    appState.adminNotice = `Kode rule ${newId} sudah ada.`;
+    renderApp();
+    return;
+  }
+  const parsed = premEl.value.split(",").map(s => s.trim().toUpperCase()).filter(c => Boolean(SYMPTOMS[c]));
+  if (!parsed.length) {
+    appState.adminNotice = "Masukkan minimal 1 kode gejala valid (G1-G26).";
+    renderApp();
+    return;
+  }
+  const diseaseId = disEl.value;
+  RULES.push({
+    id: newId,
+    premises: parsed,
+    diseaseId,
+    label: DISEASES[diseaseId] ? DISEASES[diseaseId].name : diseaseId
+  });
+  saveKnowledgeBase(true);
+  appState.adminNotice = `Aturan baru ${newId} berhasil ditambahkan.`;
+  renderApp();
+}
+
+function adminDeleteRule(ruleId) {
+  if (RULES.length <= 1) {
+    appState.adminNotice = "Minimal harus tersisa 1 aturan aktif.";
+    renderApp();
+    return;
+  }
+  RULES = RULES.filter(r => r.id !== ruleId);
+  saveKnowledgeBase(true);
+  appState.adminNotice = `Aturan ${ruleId} dihapus.`;
+  renderApp();
+}
+
+function adminResetKb() {
+  resetKnowledgeBase();
+  appState.adminNotice = "Basis pengetahuan dikembalikan ke konfigurasi default laporan.";
+  renderApp();
+}
+
+function buildHistoryCsvString(list) {
+  const header = ["ID", "Waktu", "Status", "Kode_Penyakit", "Rule", "Fakta_Ya"];
+  const rows = list.map(item => [
+    item.id,
+    `"${String(item.timestamp || "").replace(/"/g, '""')}"`,
+    item.status,
+    item.diseaseId || "-",
+    item.ruleId || "-",
+    `"${(item.factsYes || []).join(" ")}"`
+  ].join(","));
+  return [header.join(","), ...rows].join("\n");
+}
+
+function triggerDownload(filename, content, mimeType) {
+  if (typeof Blob === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return;
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function exportHistoryJson() {
+  const list = loadHistory().map(({ specimenImage, ...rest }) => rest);
+  triggerDownload("pakarcabai-riwayat.json", JSON.stringify(list, null, 2), "application/json");
+}
+
+function exportHistoryCsv() {
+  const csv = buildHistoryCsvString(loadHistory());
+  triggerDownload("pakarcabai-riwayat.csv", csv, "text/csv;charset=utf-8");
+}
+
+function renderAdmin() {
+  if (!isAdminLoggedIn()) return renderLogin();
+  const session = getAdminSession();
+  const historyList = loadHistory();
+  const totalSessions = historyList.length;
+  const identifiedList = historyList.filter(x => x.status === "identified");
+  const incompleteCount = historyList.filter(x => x.status === "incomplete").length;
+
+  const counts = {};
+  Object.keys(DISEASES).forEach(code => { counts[code] = 0; });
+  identifiedList.forEach(item => {
+    if (item.diseaseId) counts[item.diseaseId] = (counts[item.diseaseId] || 0) + 1;
+  });
+  let topDisease = "-";
+  let topCount = 0;
+  Object.entries(counts).forEach(([code, cnt]) => {
+    if (cnt > topCount) {
+      topCount = cnt;
+      topDisease = `${code} (${cnt})`;
+    }
+  });
+
+  const tabs = [
+    { id: "overview", label: "Ringkasan & Log" },
+    { id: "diseases", label: "Penyakit & Saran" },
+    { id: "symptoms", label: "15 Pertanyaan Gejala" },
+    { id: "rules", label: "Aturan Forward Chaining" }
+  ];
+
+  let tabBody = "";
+  if (appState.adminTab === "overview") {
+    tabBody = `
+      <div class="space-y-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line bg-surface rounded-xl border border-line py-4 text-center">
+          <div class="px-3 py-1">
+            <div class="text-2xl font-extrabold text-ink">${totalSessions}</div>
+            <div class="text-xs text-ink-muted">Total Sesi</div>
+          </div>
+          <div class="px-3 py-1">
+            <div class="text-2xl font-extrabold text-leaf">${identifiedList.length}</div>
+            <div class="text-xs text-ink-muted">Rule Terpenuhi</div>
+          </div>
+          <div class="px-3 py-1">
+            <div class="text-2xl font-extrabold text-warn">${incompleteCount}</div>
+            <div class="text-xs text-ink-muted">Belum Lengkap</div>
+          </div>
+          <div class="px-3 py-1">
+            <div class="text-xl font-extrabold text-accent">${escapeHtml(topDisease)}</div>
+            <div class="text-xs text-ink-muted">Dugaan Terbanyak</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-surface rounded-xl border border-line p-5 space-y-3">
+            <div class="font-bold text-sm text-ink">Distribusi Dugaan Penyakit</div>
+            <div class="space-y-2.5 text-xs">
+              ${Object.values(DISEASES).map(d => {
+                const c = counts[d.code] || 0;
+                const pct = totalSessions ? Math.round((c / totalSessions) * 100) : 0;
+                return `
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span class="text-ink-secondary">${escapeHtml(d.code)}: ${escapeHtml(d.name)}</span>
+                      <span class="font-mono font-bold text-ink">${c} (${pct}%)</span>
+                    </div>
+                    <div class="h-1.5 bg-surface-muted rounded-full overflow-hidden"><div class="h-full bg-brand" style="width:${pct}%"></div></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface rounded-xl border border-line overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-line flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-sm text-ink">Log Konsultasi Tersimpan</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="exportHistoryCsv()" class="ui-transition px-3 py-1.5 rounded-lg bg-surface border border-line text-xs font-bold text-ink hover:bg-surface-muted">Export CSV</button>
+                <button type="button" onclick="exportHistoryJson()" class="ui-transition px-3 py-1.5 rounded-lg bg-surface border border-line text-xs font-bold text-ink hover:bg-surface-muted">Export JSON</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-surface-muted text-ink-secondary">
+                  <tr>
+                    <th class="px-4 py-2.5">ID / Waktu</th>
+                    <th class="px-4 py-2.5">Hasil</th>
+                    <th class="px-4 py-2.5">Fakta Ya</th>
+                    <th class="px-4 py-2.5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-line">
+                  ${historyList.map(item => `
+                    <tr>
+                      <td class="px-4 py-2.5">
+                        <div class="font-mono font-bold text-ink">${escapeHtml(item.id)}</div>
+                        <div class="text-[11px] text-ink-muted">${escapeHtml(item.timestamp)}</div>
+                      </td>
+                      <td class="px-4 py-2.5 font-semibold ${item.diseaseId ? "text-leaf" : "text-warn"}">
+                        ${item.diseaseId ? escapeHtml(item.diseaseId + " (" + (item.ruleId || "-") + ")") : "Belum Lengkap"}
+                      </td>
+                      <td class="px-4 py-2.5 font-mono text-ink-secondary">${escapeHtml((item.factsYes || []).join(", ") || "-")}</td>
+                      <td class="px-4 py-2.5 text-right">
+                        <button type="button" onclick="const next=loadHistory().filter(x=>x.id!=='${item.id}'); saveHistory(next); renderApp();" class="text-warn font-semibold hover:underline">Hapus</button>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (appState.adminTab === "diseases") {
+    const dis = DISEASES[appState.adminDiseaseCode] || Object.values(DISEASES)[0];
+    tabBody = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-4 bg-surface rounded-xl border border-line divide-y divide-line">
+          ${Object.values(DISEASES).map(d => `
+            <button type="button" onclick="appState.adminDiseaseCode='${d.code}'; appState.adminNotice=''; renderApp();" class="ui-transition w-full text-left px-4 py-3 ${dis.code === d.code ? "bg-surface-muted font-bold text-ink" : "text-ink-secondary hover:bg-surface-muted/50"}">
+              <div class="font-mono text-xs text-accent">${escapeHtml(d.code)}</div>
+              <div class="text-sm">${escapeHtml(d.name)}</div>
+            </button>
+          `).join("")}
+        </div>
+
+        <form onsubmit="adminSaveDisease(event)" class="lg:col-span-8 bg-surface rounded-xl border border-line p-6 space-y-4">
+          <div class="font-mono text-xs font-bold text-accent uppercase">Edit Data Penyakit ${escapeHtml(dis.code)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label for="adm-dis-name" class="block text-xs font-bold text-ink">Nama Penyakit</label>
+              <input id="adm-dis-name" type="text" value="${escapeHtml(dis.name)}" class="w-full px-3 py-2 rounded-lg bg-surface border border-line text-sm text-ink" />
+            </div>
+            <div class="space-y-1">
+              <label for="adm-dis-cat" class="block text-xs font-bold text-ink">Kategori</label>
+              <input id="adm-dis-cat" type="text" value="${escapeHtml(dis.category)}" class="w-full px-3 py-2 rounded-lg bg-surface border border-line text-sm text-ink" />
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label for="adm-dis-agent" class="block text-xs font-bold text-ink">Agen Penyebab (Rujukan)</label>
+            <input id="adm-dis-agent" type="text" value="${escapeHtml(dis.agent)}" class="w-full px-3 py-2 rounded-lg bg-surface border border-line text-sm text-ink" />
+          </div>
+          <div class="space-y-1">
+            <label for="adm-dis-advice" class="block text-xs font-bold text-ink">Saran Penanganan Awal (1 baris per poin)</label>
+            <textarea id="adm-dis-advice" rows="4" class="w-full px-3 py-2 rounded-lg bg-surface border border-line text-xs text-ink">${escapeHtml(dis.advice.join("\n"))}</textarea>
+          </div>
+          <button type="submit" class="ui-transition px-5 py-2.5 rounded-lg bg-brand text-white text-xs font-bold hover:bg-brand-hover">Simpan Perubahan Penyakit</button>
+        </form>
+      </div>
+    `;
+  } else if (appState.adminTab === "symptoms") {
+    const sym = SYMPTOMS[appState.adminSymptomCode] || Object.values(SYMPTOMS)[0];
+    tabBody = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-4 bg-surface rounded-xl border border-line divide-y divide-line max-h-[480px] overflow-y-auto">
+          ${Object.values(SYMPTOMS).map(s => `
+            <button type="button" onclick="appState.adminSymptomCode='${s.code}'; appState.adminNotice=''; renderApp();" class="ui-transition w-full text-left px-4 py-2.5 ${sym.code === s.code ? "bg-surface-muted font-bold text-ink" : "text-ink-secondary hover:bg-surface-muted/50"}">
+              <div class="flex justify-between text-xs font-mono"><span class="text-accent">${escapeHtml(s.code)}</span><span class="text-ink-muted">${escapeHtml(s.part)}</span></div>
+              <div class="text-xs truncate">${escapeHtml(s.short)}</div>
+            </button>
+          `).join("")}
+        </div>
+
+        <form onsubmit="adminSaveSymptom(event)" class="lg:col-span-8 bg-surface rounded-xl border border-line p-6 space-y-4">
+          <div class="font-mono text-xs font-bold text-accent uppercase">Edit Indikator Gejala ${escapeHtml(sym.code)}</div>
+          <div class="space-y-1">
+            <label for="adm-sym-part" class="block text-xs font-bold text-ink">Bagian Tanaman yang Diamati</label>
+            <input id="adm-sym-part" type="text" value="${escapeHtml(sym.part)}" class="w-full px-3 py-2 rounded-lg bg-surface border border-line text-sm text-ink" />
+          </div>
+          <div class="space-y-1">
+            <label for="adm-sym-q" class="block text-xs font-bold text-ink">Kalimat Pertanyaan di Layar Konsultasi</label>
+            <textarea id="adm-sym-q" rows="2" class="w-full px-3 py-2 rounded-lg bg-surface border border-line text-sm text-ink">${escapeHtml(sym.question)}</textarea>
+          </div>
+          <div class="space-y-1">
+            <label for="adm-sym-h" class="block text-xs font-bold text-ink">Panduan Pengamatan (Helper Text)</label>
+            <textarea id="adm-sym-h" rows="2" class="w-full px-3 py-2 rounded-lg bg-surface border border-line text-xs text-ink">${escapeHtml(sym.helper)}</textarea>
+          </div>
+          <div class="space-y-1">
+            <label for="adm-sym-s" class="block text-xs font-bold text-ink">Ringkasan Gejala (Untuk Daftar &amp; Hasil)</label>
+            <input id="adm-sym-s" type="text" value="${escapeHtml(sym.short)}" class="w-full px-3 py-2 rounded-lg bg-surface border border-line text-xs text-ink" />
+          </div>
+          <button type="submit" class="ui-transition px-5 py-2.5 rounded-lg bg-brand text-white text-xs font-bold hover:bg-brand-hover">Simpan Perubahan Gejala</button>
+        </form>
+      </div>
+    `;
+  } else {
+    tabBody = `
+      <div class="space-y-6">
+        <div class="bg-surface rounded-xl border border-line overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-brand text-white">
+              <tr>
+                <th class="px-4 py-3">Rule</th>
+                <th class="px-4 py-3">Premis Kode Gejala (pisahkan koma)</th>
+                <th class="px-4 py-3">Target Penyakit (THEN)</th>
+                <th class="px-4 py-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              ${RULES.map(r => `
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold text-ink">${escapeHtml(r.id)}</td>
+                  <td class="px-4 py-3">
+                    <input id="adm-rule-prem-${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.premises.join(", "))}" class="w-full min-w-[180px] px-2.5 py-1.5 rounded bg-surface border border-line font-mono text-xs text-ink" />
+                  </td>
+                  <td class="px-4 py-3">
+                    <select id="adm-rule-dis-${escapeHtml(r.id)}" class="px-2.5 py-1.5 rounded bg-surface border border-line text-xs text-ink">
+                      ${Object.values(DISEASES).map(d => `<option value="${escapeHtml(d.code)}" ${r.diseaseId === d.code ? "selected" : ""}>${escapeHtml(d.code)}: ${escapeHtml(d.name)}</option>`).join("")}
+                    </select>
+                  </td>
+                  <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+                    <button type="button" onclick="adminUpdateRule('${escapeHtml(r.id)}')" class="px-3 py-1.5 rounded bg-brand text-white font-bold">Simpan</button>
+                    <button type="button" onclick="adminDeleteRule('${escapeHtml(r.id)}')" class="px-2.5 py-1.5 rounded border border-line text-warn font-semibold hover:bg-warn-tint">Hapus</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <form onsubmit="adminAddRule(event)" class="bg-surface rounded-xl border border-line p-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-2 space-y-1">
+            <label for="adm-new-rule-id" class="block text-xs font-bold text-ink">Kode Rule</label>
+            <input id="adm-new-rule-id" type="text" value="R${RULES.length + 1}" class="w-full px-3 py-2 rounded-lg bg-surface border border-line font-mono text-xs text-ink" />
+          </div>
+          <div class="md:col-span-5 space-y-1">
+            <label for="adm-new-rule-prem" class="block text-xs font-bold text-ink">Premis Gejala (misal: G9, G10)</label>
+            <input id="adm-new-rule-prem" type="text" placeholder="G9, G10, G11" class="w-full px-3 py-2 rounded-lg bg-surface border border-line font-mono text-xs text-ink" />
+          </div>
+          <div class="md:col-span-3 space-y-1">
+            <label for="adm-new-rule-dis" class="block text-xs font-bold text-ink">Target Penyakit</label>
+            <select id="adm-new-rule-dis" class="w-full px-3 py-2 rounded-lg bg-surface border border-line text-xs text-ink">
+              ${Object.values(DISEASES).map(d => `<option value="${escapeHtml(d.code)}">${escapeHtml(d.code)}: ${escapeHtml(d.name)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="ui-transition w-full py-2 px-3 rounded-lg bg-brand text-white text-xs font-bold hover:bg-brand-hover">Tambah Rule</button>
+          </div>
+        </form>
+      </div>
+    `;
+  }
+
+  return `
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-line">
+        <div>
+          <div class="font-mono text-xs font-semibold text-accent uppercase">Panel Admin • ${escapeHtml(session.role)}</div>
+          <h1 class="text-3xl font-extrabold text-ink mt-1">Manajemen Basis Pengetahuan &amp; Log</h1>
+          <p class="text-xs text-ink-secondary mt-1">Perubahan tersimpan secara lokal di peramban dan langsung diterapkan ke halaman Konsultasi serta Daftar Penyakit.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="adminResetKb()" class="ui-transition px-3.5 py-2 rounded-lg bg-surface border border-line text-xs font-bold text-warn hover:bg-warn-tint">Reset Default Laporan</button>
+          <button type="button" onclick="logoutAdmin()" class="ui-transition px-3.5 py-2 rounded-lg bg-brand text-white text-xs font-bold hover:bg-brand-hover">Keluar Admin</button>
+        </div>
+      </div>
+
+      ${appState.adminNotice ? `
+        <div class="border-l-4 border-leaf bg-leaf-tint px-4 py-3 text-xs font-semibold text-ink">${escapeHtml(appState.adminNotice)}</div>
+      ` : ""}
+
+      <div class="flex flex-wrap gap-1.5 border-b border-line pb-3">
+        ${tabs.map(t => `
+          <button type="button" onclick="appState.adminTab='${t.id}'; appState.adminNotice=''; renderApp();" class="ui-transition px-3.5 py-2 rounded-lg text-xs font-bold ${appState.adminTab === t.id ? "bg-brand text-white" : "bg-surface border border-line text-ink-secondary hover:bg-surface-muted"}">${t.label}</button>
+        `).join("")}
+      </div>
+
+      ${tabBody}
+    </section>
+  `;
+}
+
+// ============================================================================
 // MAIN RENDER & EVENT BINDINGS
 // ============================================================================
+function renderAuthHeader() {
+  const slot = document.getElementById("auth-header-slot");
+  const admDesk = document.getElementById("nav-admin-desktop");
+  const admMob = document.getElementById("nav-admin-mobile");
+  const loggedIn = isAdminLoggedIn();
+
+  if (admDesk) admDesk.classList.toggle("hidden", !loggedIn);
+  if (admMob) admMob.classList.toggle("hidden", !loggedIn);
+
+  if (!slot) return;
+  if (loggedIn) {
+    slot.innerHTML = `
+      <span class="hidden sm:inline-block font-mono text-xs font-semibold text-leaf">Admin (Demo)</span>
+      <button type="button" onclick="logoutAdmin()" class="ui-transition px-3 py-1.5 rounded-lg border border-line bg-surface text-xs font-bold text-ink hover:bg-surface-muted">Keluar</button>
+    `;
+  } else {
+    slot.innerHTML = `
+      <button type="button" onclick="navigateTo('login')" class="ui-transition inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line bg-surface text-xs font-bold text-ink hover:bg-surface-muted">
+        <span class="material-symbols-outlined text-[16px]">login</span>
+        <span>Masuk Admin</span>
+      </button>
+    `;
+  }
+}
+
 function updateActiveNavStyles() {
   document.querySelectorAll("[data-nav]").forEach(btn => {
     const target = btn.getAttribute("data-nav");
@@ -1658,7 +2331,10 @@ function renderApp() {
   else if (appState.route === "daftar-penyakit") root.innerHTML = renderDaftarPenyakit();
   else if (appState.route === "riwayat") root.innerHTML = renderRiwayat();
   else if (appState.route === "tentang-metode") root.innerHTML = renderTentangMetode();
+  else if (appState.route === "login") root.innerHTML = renderLogin();
+  else if (appState.route === "admin") root.innerHTML = renderAdmin();
 
+  renderAuthHeader();
   updateActiveNavStyles();
   attachVideoStreamIfReady();
 

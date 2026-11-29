@@ -14,6 +14,16 @@ Aplikasi memadukan alur pengalaman pengguna (UX) konsultasi bertahap dengan anta
 - **Daftar Penyakit**: Katalog 5 penyakit tanaman cabai lengkap dengan filter kategori, pencarian, saran penanganan awal, serta panel perbandingan pembeda antara Layu Fusarium (`P003`) dan Layu Bakteri Ralstonia (`P005`).
 - **Riwayat Konsultasi**: Penyimpanan riwayat sesi di peramban (`localStorage`), filter status, pratinjau bukti inferensi, dan opsi cetak atau simpan PDF.
 - **Tentang dan Metode**: Penjelasan alur Forward Chaining dalam 4 langkah interaktif, tabel aturan produksi `R1-R5`, dan sumber literatur.
+- **Login & Panel Admin (Mode Demo Lokal)**: Simulasi akses *Knowledge Engineer* untuk melihat ringkasan statistik, mengekspor log konsultasi (CSV/JSON), serta mengubah data penyakit, pertanyaan gejala, dan aturan Forward Chaining secara lokal (`localStorage` dan `sessionStorage`).
+
+## Akun Demo Admin
+
+Untuk mencoba fitur manajemen basis pengetahuan di halaman **Masuk Admin**:
+
+- **Username**: `admin`
+- **Kata Sandi**: `pakarcabai2026`
+
+Autentikasi dan perubahan data Admin berjalan secara lokal di peramban untuk keperluan simulasi GitHub Pages (tanpa server backend). Gunakan tombol **Reset Default Laporan** di Panel Admin untuk mengembalikan aturan ke konfigurasi awal.
 
 ## Basis Pengetahuan dan Aturan Produksi
 

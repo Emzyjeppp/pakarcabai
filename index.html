@@ -54,7 +54,7 @@
                   border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
                   color 160ms cubic-bezier(0.16, 1, 0.3, 1);
     }
-    button:focus-visible, a:focus-visible, input:focus-visible {
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 2px solid #0E7490;
       outline-offset: 2px;
     }
@@ -86,10 +86,11 @@
         <button type="button" data-nav="daftar-penyakit" class="nav-link ui-transition px-3 py-2 rounded-lg text-sm font-semibold">Daftar Penyakit</button>
         <button type="button" data-nav="riwayat" class="nav-link ui-transition px-3 py-2 rounded-lg text-sm font-semibold">Riwayat</button>
         <button type="button" data-nav="tentang-metode" class="nav-link ui-transition px-3 py-2 rounded-lg text-sm font-semibold">Tentang &amp; Metode</button>
+        <button id="nav-admin-desktop" type="button" data-nav="admin" class="hidden nav-link ui-transition px-3 py-2 rounded-lg text-sm font-semibold">Panel Admin</button>
       </nav>
 
-      <div class="flex items-center gap-3 shrink-0">
-        <span class="hidden sm:inline-block font-mono text-xs font-medium text-ink-muted">Forward Chaining • 5 Rule</span>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div id="auth-header-slot" class="flex items-center gap-2"></div>
         <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg border border-line bg-surface text-ink" aria-label="Buka menu navigasi">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
@@ -102,6 +103,7 @@
       <button type="button" data-nav="daftar-penyakit" class="mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Daftar Penyakit</button>
       <button type="button" data-nav="riwayat" class="mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Riwayat</button>
       <button type="button" data-nav="tentang-metode" class="mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Tentang &amp; Metode</button>
+      <button id="nav-admin-mobile" type="button" data-nav="admin" class="hidden mobile-nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Panel Admin</button>
     </div>
   </header>
 
