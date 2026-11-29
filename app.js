@@ -1,6 +1,6 @@
 // ============================================================================
 // PakarCabai: Aplikasi Web Sistem Pakar Penyakit Tanaman Cabai (Forward Chaining)
-// Integrasi Desain UI (AgroClinical Precision) + Logika UX & Simulasi
+// Refactored for intentional AgroClinical UI hierarchy without AI-slop tropes
 // ============================================================================
 
 const IMAGES = {
@@ -9,12 +9,11 @@ const IMAGES = {
   P002: "https://lh3.googleusercontent.com/aida-public/AB6AXuCLz43tlQiZ75yakI6b4ky6DEueoxl_WvfF_iAbBZKvBTtF4Ar5_e8hX2-0ZtpUZ4VhgHPksjn42yaSMpQ0jd2NNi-QIxZofFfumuC2XUWa5hFjZlmaj4vrCeuhVaxVedxgAkIkms0qgZLZpMQ6c6mSVqQZ_KYbeQuEm2vAraB9ovsNE_QKB8WTj82Y7bIfQ_n3qnQXlwv7fSnS_TIxqIrGW7CUwnRqoBC6_yTTjzs",
   P003: "https://lh3.googleusercontent.com/aida-public/AB6AXuATEbf3r0-LS15KjRaMc0X0bl3JbWw5I4sKUoVIgOcldzlXkOakRrJ9xkzz9w8oHo0wQpwGIPIRyIkmlimL6e0r7xA93mSKTHZQOPsg5ai9buRxguSNfxwfmUg27UmPB2nZc22VOFnIqhZ7Vq8YYRpGdNjXtkUpA1_d5hVT4Ejqhjnz8nf7XJqZizoQ6xEHHYrnSxhhqS9FtsrWg53h5uQiYb5ohyQDgZKsV8n2hWk",
   P004: "https://lh3.googleusercontent.com/aida-public/AB6AXuDV8Phrb0kEVwjE6CB3f5Dv-A6qdXHmVX9wY90XYG5GL_fhwuw48kPAM3WZHGSPOHnxz8RFq9m3paftH9c9IyOOsFu3frvO4zTrOVCX43s5XAhWo4YAcTfYKxa24dPcdULI_1psm0OLyGFeAAG99Q_H4zAaXIJhDXQgGCIByyl7PniZdoB9tbWRKWuT553jW3U4GLW7LJ1NDB0DKSsB94RFnnpHoZtZa46CiCHw2Cs",
-  agronomist: "https://lh3.googleusercontent.com/aida-public/AB6AXuAuMoZQJdtNQ36kGIUBj5tpGP8IyUkZWVBAeJaGCw9V1YWjKPVnwX1U10fgkNGdFTf8hqcnqx-0gFRCSE9wraq1Jq3TTShxLba9AYVVhYTwxn18-KhUASUSUsA2OK5HFBXGBDdqc9y9CX3jLytmjdTeDlBh_QTh4OZv4VNBuxLa5VZ5IXLcJ8Hr7dVGOrpE83ddAcjYwUEbQgj_W1FKIOpOJU_WuEnaR6_lqcyDd7g",
-  leafMacro: "https://lh3.googleusercontent.com/aida-public/AB6AXuDCyatpZgsT_Esh-CBvnaXK10cJxcg18WIdS-KPDC1v4BCaTmQYJUR4AtP1sdNePY6MtBSu9ef0m_YzOFBIwCtR2FqBJM7ggf0AWnzS1sH4e4ZOA9O-ka2EZjgSMW_oo058FMid-yZrw66YZw4s6PtIdzsEd3ee5eOaaBCNhKllbS1FfWOO5OL_1_zGioYxYlql6w2iwFC6mZ5j1lh7zpI5t5KewiIsb_ff4sGiKaw"
+  agronomist: "https://lh3.googleusercontent.com/aida-public/AB6AXuAuMoZQJdtNQ36kGIUBj5tpGP8IyUkZWVBAeJaGCw9V1YWjKPVnwX1U10fgkNGdFTf8hqcnqx-0gFRCSE9wraq1Jq3TTShxLba9AYVVhYTwxn18-KhUASUSUsA2OK5HFBXGBDdqc9y9CX3jLytmjdTeDlBh_QTh4OZv4VNBuxLa5VZ5IXLcJ8Hr7dVGOrpE83ddAcjYwUEbQgj_W1FKIOpOJU_WuEnaR6_lqcyDd7g"
 };
 
-function makeFallbackSvgDataUri(title, accent = "#10B981") {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220"><rect width="400" height="220" fill="#EDF4FF"/><circle cx="200" cy="95" r="52" fill="#0D1B2A" opacity="0.08"/><path d="M200 50v90" stroke="#0D1B2A" stroke-width="6" stroke-linecap="round"/><ellipse cx="165" cy="92" rx="32" ry="16" fill="${accent}" opacity="0.85"/><ellipse cx="235" cy="84" rx="32" ry="16" fill="${accent}" opacity="0.65"/><text x="200" y="185" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#001D32">${title}</text></svg>`;
+function makeFallbackSvgDataUri(title, accent = "#15803D") {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220"><rect width="400" height="220" fill="#EEF2F7"/><path d="M200 48v92" stroke="#0B2545" stroke-width="6" stroke-linecap="round"/><ellipse cx="165" cy="90" rx="32" ry="15" fill="${accent}" opacity="0.85"/><ellipse cx="235" cy="82" rx="32" ry="15" fill="${accent}" opacity="0.65"/><text x="200" y="182" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F172A">${title}</text></svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
@@ -22,7 +21,7 @@ const SYMPTOMS = {
   G9: {
     code: "G9",
     part: "Buah",
-    branchLabel: "Cabang 1 • Pemeriksaan Buah",
+    branchLabel: "Cabang 1: Pemeriksaan Buah",
     question: "Apakah buah cabai memiliki bercak cokelat kehitaman yang kemudian menjadi lunak?",
     helper: "Periksa permukaan buah cabai yang matang maupun muda.",
     short: "Bercak cokelat kehitaman pada permukaan buah, kemudian menjadi busuk lunak.",
@@ -34,7 +33,7 @@ const SYMPTOMS = {
   G10: {
     code: "G10",
     part: "Buah",
-    branchLabel: "Cabang 1 • Pemeriksaan Buah",
+    branchLabel: "Cabang 1: Pemeriksaan Buah",
     question: "Apakah terdapat kumpulan titik hitam di bagian tengah bercak?",
     helper: "Amati bagian tengah bercak lunak pada kulit buah (kelompok spora).",
     short: "Pada bagian tengah bercak terdapat kumpulan titik hitam (kelompok spora).",
@@ -46,7 +45,7 @@ const SYMPTOMS = {
   G11: {
     code: "G11",
     part: "Buah",
-    branchLabel: "Cabang 1 • Pemeriksaan Buah",
+    branchLabel: "Cabang 1: Pemeriksaan Buah",
     question: "Apakah buah cabai terlihat keriput dan mengering?",
     helper: "Bandingkan bentuk buah dengan buah sehat pada tanaman yang sama.",
     short: "Buah keriput dan mengering.",
@@ -58,7 +57,7 @@ const SYMPTOMS = {
   G13: {
     code: "G13",
     part: "Daun",
-    branchLabel: "Cabang 2 • Pemeriksaan Bercak Daun",
+    branchLabel: "Cabang 2: Pemeriksaan Bercak Daun",
     question: "Apakah pada daun terdapat bercak kecil berbentuk bulat dan kering?",
     helper: "Lihat permukaan atas dan bawah daun secara merata.",
     short: "Bercak kecil berbentuk bulat dan kering.",
@@ -70,7 +69,7 @@ const SYMPTOMS = {
   G14: {
     code: "G14",
     part: "Daun",
-    branchLabel: "Cabang 2 • Pemeriksaan Bercak Daun",
+    branchLabel: "Cabang 2: Pemeriksaan Bercak Daun",
     question: "Apakah bercak pada daun meluas hingga berdiameter sekitar 0,5 cm?",
     helper: "Ukuran 0,5 cm kira-kira sebesar ujung penghapus pensil.",
     short: "Bercak meluas sampai diameter sekitar 0,5 cm.",
@@ -82,7 +81,7 @@ const SYMPTOMS = {
   G15: {
     code: "G15",
     part: "Daun",
-    branchLabel: "Cabang 2 • Pemeriksaan Bercak Daun",
+    branchLabel: "Cabang 2: Pemeriksaan Bercak Daun",
     question: "Apakah pusat bercak berwarna pucat sampai putih dengan warna tepi lebih tua?",
     helper: "Perhatikan kontras warna di tengah bercak dan pinggirannya.",
     short: "Pusat bercak berwarna pucat sampai putih dengan warna tepi lebih tua.",
@@ -94,7 +93,7 @@ const SYMPTOMS = {
   G1: {
     code: "G1",
     part: "Daun",
-    branchLabel: "Cabang 3 • Pemeriksaan Daun Menguning",
+    branchLabel: "Cabang 3: Pemeriksaan Daun Menguning",
     question: "Apakah sekitar tulang daun menebal berwarna hijau tua dan daun berwarna kuning?",
     helper: "Periksa daun muda di pucuk maupun daun bagian tengah.",
     short: "Sekitar tulang daun menebal berwarna hijau tua dan daun berwarna kuning.",
@@ -106,7 +105,7 @@ const SYMPTOMS = {
   G2: {
     code: "G2",
     part: "Daun",
-    branchLabel: "Cabang 3 • Pemeriksaan Daun Menguning",
+    branchLabel: "Cabang 3: Pemeriksaan Daun Menguning",
     question: "Apakah tulang daun menebal dan daun menggulung ke atas?",
     helper: "Lihat apakah tepi helai daun melengkung ke arah atas.",
     short: "Tulang daun menebal dan daun menggulung ke atas.",
@@ -118,7 +117,7 @@ const SYMPTOMS = {
   G3: {
     code: "G3",
     part: "Daun",
-    branchLabel: "Cabang 3 • Pemeriksaan Daun Menguning",
+    branchLabel: "Cabang 3: Pemeriksaan Daun Menguning",
     question: "Apakah daun mengecil dan berwarna kuning terang?",
     helper: "Bandingkan ukuran daun baru dengan daun sehat.",
     short: "Daun mengecil dan berwarna kuning terang.",
@@ -130,7 +129,7 @@ const SYMPTOMS = {
   G21: {
     code: "G21",
     part: "Daun & Batang",
-    branchLabel: "Cabang 4 • Pemeriksaan Layu Fusarium",
+    branchLabel: "Cabang 4: Pemeriksaan Layu Fusarium",
     question: "Apakah tanaman layu mulai dari daun bagian bawah dan anak tulang daun menguning?",
     helper: "Ciri pembeda Fusarium (P003): daun bawah menguning sebelum layu menyeluruh.",
     short: "Tanaman layu mulai dari daun bagian bawah dan anak tulang daun menguning.",
@@ -142,7 +141,7 @@ const SYMPTOMS = {
   G22: {
     code: "G22",
     part: "Akar & Batang",
-    branchLabel: "Cabang 4 • Pemeriksaan Layu Fusarium",
+    branchLabel: "Cabang 4: Pemeriksaan Layu Fusarium",
     question: "Apakah warna jaringan akar dan batang berubah menjadi cokelat?",
     helper: "Amati pangkal batang atau akar jika tanaman dicabut.",
     short: "Warna jaringan akar dan batang menjadi cokelat.",
@@ -154,7 +153,7 @@ const SYMPTOMS = {
   G23: {
     code: "G23",
     part: "Akar & Batang",
-    branchLabel: "Cabang 4 • Pemeriksaan Layu Fusarium",
+    branchLabel: "Cabang 4: Pemeriksaan Layu Fusarium",
     question: "Apakah tempat luka infeksi tertutup hifa berwarna putih seperti kapas?",
     helper: "Cek permukaan luka di pangkal batang atau akar yang lembap.",
     short: "Tempat luka infeksi tertutup hifa berwarna putih seperti kapas.",
@@ -166,11 +165,11 @@ const SYMPTOMS = {
   G24: {
     code: "G24",
     part: "Daun",
-    branchLabel: "Cabang 5 • Pemeriksaan Layu Ralstonia",
+    branchLabel: "Cabang 5: Pemeriksaan Layu Ralstonia",
     question: "Apakah warna daun tetap hijau tetapi tanaman tampak layu?",
     helper: "Ciri pembeda Ralstonia (P005): tanaman layu mendadak meski daun tetap hijau.",
     short: "Warna daun tetap hijau tetapi tanaman layu.",
-    refImage: makeFallbackSvgDataUri("P005 • Layu Bakteri Ralstonia", "#0284C7"),
+    refImage: makeFallbackSvgDataUri("P005: Layu Bakteri Ralstonia", "#0E7490"),
     refCaption: "Ilustrasi Pembeda (P005 Layu Bakteri Ralstonia)",
     yesNext: "G25",
     noNext: "FALLBACK:NONE"
@@ -178,11 +177,11 @@ const SYMPTOMS = {
   G25: {
     code: "G25",
     part: "Daun",
-    branchLabel: "Cabang 5 • Pemeriksaan Layu Ralstonia",
+    branchLabel: "Cabang 5: Pemeriksaan Layu Ralstonia",
     question: "Apakah gejala layu tampak pada daun-daun yang terletak di bagian bawah?",
     helper: "Amati kelayuan pada lapisan daun bagian bawah tanaman.",
     short: "Gejala layu tampak pada daun-daun yang terletak di bagian bawah.",
-    refImage: makeFallbackSvgDataUri("P005 • Layu Daun Bagian Bawah", "#0284C7"),
+    refImage: makeFallbackSvgDataUri("P005: Layu Daun Bagian Bawah", "#0E7490"),
     refCaption: "Ilustrasi Pembeda (P005 Layu Bakteri Ralstonia)",
     yesNext: "G26",
     noNext: "FALLBACK:R5"
@@ -190,11 +189,11 @@ const SYMPTOMS = {
   G26: {
     code: "G26",
     part: "Batang & Akar",
-    branchLabel: "Cabang 5 • Pemeriksaan Layu Ralstonia",
+    branchLabel: "Cabang 5: Pemeriksaan Layu Ralstonia",
     question: "Apakah jaringan vaskuler (pembuluh) batang bagian bawah dan akar menjadi kecokelatan?",
     helper: "Sayat tipis pangkal batang bawah untuk melihat warna jaringan pembuluh.",
     short: "Jaringan vaskuler batang bagian bawah dan akar menjadi kecokelatan.",
-    refImage: makeFallbackSvgDataUri("P005 • Vaskuler Batang Kecokelatan", "#EF4444"),
+    refImage: makeFallbackSvgDataUri("P005: Vaskuler Batang Kecokelatan", "#B91C1C"),
     refCaption: "Ilustrasi Jaringan Vaskuler (P005 Ralstonia)",
     yesNext: "RESULT:P005",
     noNext: "FALLBACK:R5"
@@ -282,7 +281,7 @@ const DISEASES = {
     ruleId: "R5",
     ruleText: "R5: IF G24 AND G25 AND G26 THEN P005",
     symptoms: ["G24", "G25", "G26"],
-    image: makeFallbackSvgDataUri("P005 • Layu Bakteri Ralstonia", "#0284C7"),
+    image: makeFallbackSvgDataUri("P005: Layu Bakteri Ralstonia", "#0E7490"),
     advice: [
       "Cabut tanaman sakit beserta akarnya secara hati-hati.",
       "Lakukan sanitasi alat pertanian dan kebersihan kebun.",
@@ -293,13 +292,13 @@ const DISEASES = {
 };
 
 const TEST_SCENARIOS = [
-  { id: "TC-01", label: "TC-01 • Antraknosa (R1)", steps: [{ code: "G9", ans: true }, { code: "G10", ans: true }, { code: "G11", ans: true }] },
-  { id: "TC-02", label: "TC-02 • Cercospora (R2)", steps: [{ code: "G9", ans: false }, { code: "G13", ans: true }, { code: "G14", ans: true }, { code: "G15", ans: true }] },
-  { id: "TC-03", label: "TC-03 • Virus Kuning (R4)", steps: [{ code: "G9", ans: false }, { code: "G13", ans: false }, { code: "G1", ans: true }, { code: "G2", ans: true }, { code: "G3", ans: true }] },
-  { id: "TC-04", label: "TC-04 • Layu Fusarium (R3)", steps: [{ code: "G9", ans: false }, { code: "G13", ans: false }, { code: "G1", ans: false }, { code: "G21", ans: true }, { code: "G22", ans: true }, { code: "G23", ans: true }] },
-  { id: "TC-05", label: "TC-05 • Layu Ralstonia (R5)", steps: [{ code: "G9", ans: false }, { code: "G13", ans: false }, { code: "G1", ans: false }, { code: "G21", ans: false }, { code: "G24", ans: true }, { code: "G25", ans: true }, { code: "G26", ans: true }] },
-  { id: "TC-06", label: "TC-06 • Fakta Belum Lengkap", steps: [{ code: "G9", ans: true }, { code: "G10", ans: true }, { code: "G11", ans: false }] },
-  { id: "TC-07", label: "TC-07 • Semua Tidak", steps: [{ code: "G9", ans: false }, { code: "G13", ans: false }, { code: "G1", ans: false }, { code: "G21", ans: false }, { code: "G24", ans: false }] }
+  { id: "TC-01", label: "TC-01: Antraknosa (R1)", steps: [{ code: "G9", ans: true }, { code: "G10", ans: true }, { code: "G11", ans: true }] },
+  { id: "TC-02", label: "TC-02: Cercospora (R2)", steps: [{ code: "G9", ans: false }, { code: "G13", ans: true }, { code: "G14", ans: true }, { code: "G15", ans: true }] },
+  { id: "TC-03", label: "TC-03: Virus Kuning (R4)", steps: [{ code: "G9", ans: false }, { code: "G13", ans: false }, { code: "G1", ans: true }, { code: "G2", ans: true }, { code: "G3", ans: true }] },
+  { id: "TC-04", label: "TC-04: Layu Fusarium (R3)", steps: [{ code: "G9", ans: false }, { code: "G13", ans: false }, { code: "G1", ans: false }, { code: "G21", ans: true }, { code: "G22", ans: true }, { code: "G23", ans: true }] },
+  { id: "TC-05", label: "TC-05: Layu Ralstonia (R5)", steps: [{ code: "G9", ans: false }, { code: "G13", ans: false }, { code: "G1", ans: false }, { code: "G21", ans: false }, { code: "G24", ans: true }, { code: "G25", ans: true }, { code: "G26", ans: true }] },
+  { id: "TC-06", label: "TC-06: Fakta Belum Lengkap", steps: [{ code: "G9", ans: true }, { code: "G10", ans: true }, { code: "G11", ans: false }] },
+  { id: "TC-07", label: "TC-07: Semua Tidak", steps: [{ code: "G9", ans: false }, { code: "G13", ans: false }, { code: "G1", ans: false }, { code: "G21", ans: false }, { code: "G24", ans: false }] }
 ];
 
 const STORAGE_KEY = "pakarcabai_history_v1";
@@ -308,7 +307,7 @@ function getInitialHistory() {
   return [
     {
       id: "SIM-001",
-      timestamp: "Simulasi R1 • Contoh Laporan 4.7.1",
+      timestamp: "Simulasi R1 (Contoh Laporan 4.7.1)",
       status: "identified",
       diseaseId: "P001",
       ruleId: "R1",
@@ -321,7 +320,7 @@ function getInitialHistory() {
     },
     {
       id: "SIM-002",
-      timestamp: "Simulasi R2 • Contoh Kasus Daun",
+      timestamp: "Simulasi R2 (Contoh Kasus Daun)",
       status: "identified",
       diseaseId: "P002",
       ruleId: "R2",
@@ -335,7 +334,7 @@ function getInitialHistory() {
     },
     {
       id: "SIM-003",
-      timestamp: "Simulasi Parsial • Contoh Laporan 4.7.2",
+      timestamp: "Simulasi Parsial (Contoh Laporan 4.7.2)",
       status: "incomplete",
       diseaseId: null,
       ruleId: null,
@@ -386,8 +385,8 @@ function formatNowIndonesian() {
 // STATE APLIKASI
 // ============================================================================
 const appState = {
-  route: "beranda", // beranda | konsultasi | daftar-penyakit | riwayat | tentang-metode
-  consultPhase: "question", // question | result | fallback
+  route: "beranda",
+  consultPhase: "question",
   currentCode: "G9",
   consultHistory: [],
   resultDiseaseId: null,
@@ -395,7 +394,7 @@ const appState = {
   diseaseFilter: "Semua",
   diseaseSearch: "",
   openAdviceId: null,
-  historyFilter: "all", // all | identified | incomplete
+  historyFilter: "all",
   historySearch: "",
   selectedHistoryId: null,
   activeMethodStep: 1
@@ -501,7 +500,7 @@ function runScenario(tcId) {
 }
 
 // ============================================================================
-// RENDER HALAMAN 1: BERANDA
+// HALAMAN 1: BERANDA (Open Editorial Layout, No Blobs, No Nested Card Hell)
 // ============================================================================
 function renderBeranda() {
   const historyList = loadHistory();
@@ -509,189 +508,140 @@ function renderBeranda() {
   const latestDisease = latest && latest.diseaseId ? DISEASES[latest.diseaseId] : null;
 
   return `
-    <section class="relative w-full overflow-hidden py-10 lg:py-16">
-      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-secondary-fixed/40 blur-3xl"></div>
-      <div class="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-tertiary-fixed/25 blur-3xl"></div>
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div class="lg:col-span-7 flex flex-col items-start gap-5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-white shadow-sm border border-outline-variant/30">
-              <span class="w-2 h-2 rounded-full bg-status-healthy"></span>
-              <span class="font-mono text-xs font-semibold text-secondary uppercase">Sistem Pakar Berbasis Aturan • Forward Chaining</span>
-            </div>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-text-display tracking-tight leading-tight max-w-2xl">
-              Deteksi Awal Penyakit Tanaman Cabai
-            </h1>
-            <p class="text-base sm:text-lg text-on-surface-variant max-w-xl leading-relaxed">
-              Sistem pakar berbasis <strong class="text-primary">Forward Chaining</strong> (data-driven) yang memandu pengguna menjawab pertanyaan gejala pada buah, daun, batang, dan akar untuk menghasilkan dugaan awal penyakit secara transparan.
-            </p>
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button type="button" onclick="startNewConsultation()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary-container text-on-primary font-semibold text-sm shadow-md hover:bg-sky-vibrant transition-all">
-                <span class="material-symbols-outlined text-[20px]">clinical_notes</span>
-                <span>Mulai Konsultasi</span>
-              </button>
-              <button type="button" onclick="navigateTo('daftar-penyakit')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-white text-primary font-semibold text-sm shadow-sm border border-outline-variant/40 hover:bg-surface-container-low transition-all">
-                <span class="material-symbols-outlined text-[20px] text-secondary">menu_book</span>
-                <span>Lihat Daftar Penyakit</span>
-              </button>
-            </div>
-            <div class="flex flex-wrap items-center gap-5 pt-2 text-xs font-semibold text-on-surface-variant">
-              <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-status-healthy">check_circle</span> Penalaran Berbasis Fakta</span>
-              <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">account_tree</span> Pohon Keputusan Terstruktur</span>
-              <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-status-healthy">rule</span> Jejak Aturan Transparan</span>
-            </div>
+    <section class="bg-surface border-b border-line py-12 lg:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="font-mono text-xs font-semibold text-accent uppercase tracking-wider">
+            Sistem Pakar Berbasis Aturan • Forward Chaining
           </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight leading-[1.12]">
+            Deteksi Awal Penyakit Tanaman Cabai
+          </h1>
+          <p class="text-base text-ink-secondary max-w-xl leading-relaxed">
+            Panduan tanya-jawab gejala pada buah, daun, batang, dan akar untuk mengidentifikasi dugaan awal penyakit tanaman cabai beserta alasan aturan yang memenuhinya.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="startNewConsultation()" class="ui-transition inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-brand text-white font-semibold text-sm hover:bg-brand-hover">
+              <span class="material-symbols-outlined text-[18px]">clinical_notes</span>
+              <span>Mulai Konsultasi</span>
+            </button>
+            <button type="button" onclick="navigateTo('daftar-penyakit')" class="ui-transition inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface text-ink border border-line font-semibold text-sm hover:bg-surface-muted">
+              <span>Lihat Daftar Penyakit</span>
+            </button>
+          </div>
+        </div>
 
-          <div class="lg:col-span-5">
-            <div class="bg-surface-white rounded-2xl p-5 shadow-[0_8px_28px_rgba(0,21,42,0.07)] border border-outline-variant/30 space-y-4">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
-                    <span class="material-symbols-outlined text-[20px]">hub</span>
-                  </div>
-                  <div>
-                    <div class="font-bold text-sm text-primary">Status Mesin Inferensi</div>
-                    <div class="text-xs text-text-muted">Forward Chaining Engine</div>
-                  </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[11px] font-bold">SIAP UJI</span>
-              </div>
-
-              <div class="relative rounded-xl overflow-hidden h-40 bg-surface-container-low">
-                <img src="${IMAGES.heroChili}" onerror="this.src='${makeFallbackSvgDataUri("PakarCabai • Tanaman Cabai")}'" alt="Tanaman cabai merah sehat" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-navy-header/80 via-transparent to-transparent flex items-end justify-between p-3.5 text-white">
-                  <span class="text-xs font-semibold">Basis Pengetahuan Simulasi</span>
-                  <span class="font-mono text-xs text-tertiary-fixed font-bold">5 Rule Aktif</span>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-3 gap-2.5">
-                <div class="bg-surface-subtle rounded-xl p-3">
-                  <div class="text-xl font-extrabold text-primary">5</div>
-                  <div class="text-xs font-semibold text-on-surface">Penyakit</div>
-                  <div class="font-mono text-[11px] text-secondary">P001–P005</div>
-                </div>
-                <div class="bg-surface-subtle rounded-xl p-3">
-                  <div class="text-xl font-extrabold text-primary">15</div>
-                  <div class="text-xs font-semibold text-on-surface">Gejala</div>
-                  <div class="font-mono text-[11px] text-secondary">G1–G26</div>
-                </div>
-                <div class="bg-surface-subtle rounded-xl p-3">
-                  <div class="text-xl font-extrabold text-primary">5</div>
-                  <div class="text-xs font-semibold text-on-surface">Aturan</div>
-                  <div class="font-mono text-[11px] text-secondary">R1–R5</div>
-                </div>
-              </div>
+        <div class="lg:col-span-5 bg-canvas rounded-xl border border-line overflow-hidden">
+          <div class="h-44 bg-surface-muted">
+            <img src="${IMAGES.heroChili}" onerror="this.src='${makeFallbackSvgDataUri("PakarCabai: Tanaman Cabai")}'" alt="Tanaman cabai merah" class="w-full h-full object-cover" />
+          </div>
+          <div class="grid grid-cols-3 divide-x divide-line text-center py-4 bg-surface">
+            <div class="px-2">
+              <div class="text-2xl font-extrabold text-ink">5</div>
+              <div class="text-xs font-semibold text-ink-secondary">Penyakit</div>
+              <div class="font-mono text-[11px] text-ink-muted">P001-P005</div>
+            </div>
+            <div class="px-2">
+              <div class="text-2xl font-extrabold text-ink">15</div>
+              <div class="text-xs font-semibold text-ink-secondary">Gejala</div>
+              <div class="font-mono text-[11px] text-ink-muted">G1-G26</div>
+            </div>
+            <div class="px-2">
+              <div class="text-2xl font-extrabold text-ink">5</div>
+              <div class="text-xs font-semibold text-ink-secondary">Aturan</div>
+              <div class="font-mono text-[11px] text-ink-muted">R1-R5</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 space-y-6">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       <div>
-        <div class="font-mono text-xs font-bold text-secondary uppercase tracking-wider">Akses Cepat Fitur</div>
-        <h2 class="text-2xl font-bold text-text-display mt-1">Mulai Langkah Diagnosa Anda</h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <button type="button" onclick="startNewConsultation()" class="text-left bg-surface-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm hover:shadow-md hover:border-secondary/50 transition-all flex flex-col gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-            <span class="material-symbols-outlined">fact_check</span>
-          </div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-line">
           <div>
-            <h3 class="font-bold text-base text-primary">Tanya-Jawab Gejala</h3>
-            <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Jawab pertanyaan gejala (Ya/Tidak) satu per satu mengikuti pohon keputusan.</p>
+            <div class="font-mono text-xs font-semibold text-accent uppercase tracking-wider">Alur Fitur</div>
+            <h2 class="text-2xl font-bold text-ink mt-1">Navigasi Utama Sistem</h2>
           </div>
-          <span class="mt-auto font-mono text-xs font-semibold text-secondary">Mulai Wizard</span>
-        </button>
+          <span class="text-xs text-ink-muted">Pilih fitur sesuai kebutuhan konsultasi atau referensi</span>
+        </div>
 
-        <button type="button" onclick="navigateTo('daftar-penyakit')" class="text-left bg-surface-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm hover:shadow-md hover:border-secondary/50 transition-all flex flex-col gap-3">
-          <div class="w-10 h-10 rounded-xl bg-surface-container-low text-secondary flex items-center justify-center">
-            <span class="material-symbols-outlined">menu_book</span>
-          </div>
-          <div>
-            <h3 class="font-bold text-base text-primary">Daftar Penyakit (P001–P005)</h3>
-            <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Pelajari agen penyebab, 15 indikator gejala, dan saran penanganan awal.</p>
-          </div>
-          <span class="mt-auto font-mono text-xs font-semibold text-secondary">5 Katalog</span>
-        </button>
-
-        <button type="button" onclick="navigateTo('riwayat')" class="text-left bg-surface-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm hover:shadow-md hover:border-secondary/50 transition-all flex flex-col gap-3">
-          <div class="w-10 h-10 rounded-xl bg-surface-subtle text-primary flex items-center justify-center">
-            <span class="material-symbols-outlined">history</span>
-          </div>
-          <div>
-            <h3 class="font-bold text-base text-primary">Riwayat Konsultasi</h3>
-            <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Tinjau hasil simulasi dan sesi konsultasi sebelumnya beserta jejak fakta.</p>
-          </div>
-          <span class="mt-auto font-mono text-xs font-semibold text-secondary">${historyList.length} Sesi Tersimpan</span>
-        </button>
-
-        <button type="button" onclick="navigateTo('tentang-metode')" class="text-left bg-surface-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm hover:shadow-md hover:border-secondary/50 transition-all flex flex-col gap-3">
-          <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-vibrant flex items-center justify-center">
-            <span class="material-symbols-outlined">schema</span>
-          </div>
-          <div>
-            <h3 class="font-bold text-base text-primary">Knowledge &amp; Metode</h3>
-            <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Lihat sumber pengetahuan (2022–2025), aturan produksi, dan alur Forward Chaining.</p>
-          </div>
-          <span class="mt-auto font-mono text-xs font-semibold text-secondary">Pelajari Metode</span>
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
-        <div class="lg:col-span-7 bg-surface-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm flex flex-col justify-between gap-4">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 font-bold text-primary text-sm">
-              <span class="material-symbols-outlined text-secondary text-[20px]">assignment</span>
-              <span>Ringkasan Sesi Terakhir</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-line bg-surface rounded-xl border border-line mt-5">
+          <button type="button" onclick="startNewConsultation()" class="ui-transition text-left p-5 hover:bg-surface-muted/60 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <span class="font-mono text-xs font-bold text-accent">01</span>
+              <h3 class="font-bold text-base text-ink">Tanya-Jawab Gejala</h3>
+              <p class="text-xs text-ink-secondary leading-relaxed">Pertanyaan biner Ya atau Tidak satu per satu mengikuti pohon keputusan.</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${latestDisease ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}">
-              ${latestDisease ? `Teridentifikasi • ${latestDisease.code}` : "Belum Memenuhi Rule"}
+            <span class="font-mono text-xs font-semibold text-brand">Mulai Wizard</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('daftar-penyakit')" class="ui-transition text-left p-5 hover:bg-surface-muted/60 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <span class="font-mono text-xs font-bold text-accent">02</span>
+              <h3 class="font-bold text-base text-ink">Daftar Penyakit</h3>
+              <p class="text-xs text-ink-secondary leading-relaxed">Katalog 5 penyakit cabai, agen penyebab, 15 indikator gejala, dan saran awal.</p>
+            </div>
+            <span class="font-mono text-xs font-semibold text-brand">5 Katalog</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('riwayat')" class="ui-transition text-left p-5 hover:bg-surface-muted/60 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <span class="font-mono text-xs font-bold text-accent">03</span>
+              <h3 class="font-bold text-base text-ink">Riwayat Konsultasi</h3>
+              <p class="text-xs text-ink-secondary leading-relaxed">Tinjau kembali hasil sesi sebelumnya beserta bukti fakta dan aturan aktif.</p>
+            </div>
+            <span class="font-mono text-xs font-semibold text-brand">${historyList.length} Sesi Tersimpan</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('tentang-metode')" class="ui-transition text-left p-5 hover:bg-surface-muted/60 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <span class="font-mono text-xs font-bold text-accent">04</span>
+              <h3 class="font-bold text-base text-ink">Knowledge &amp; Metode</h3>
+              <p class="text-xs text-ink-secondary leading-relaxed">Pelajari rujukan literatur 2022-2025, tabel aturan R1-R5, dan mesin inferensi.</p>
+            </div>
+            <span class="font-mono text-xs font-semibold text-brand">Detail Metode</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2 border-t border-line">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-ink">Ringkasan Sesi Terakhir</h2>
+            <span class="font-mono text-xs font-semibold ${latestDisease ? "text-leaf" : "text-warn"}">
+              ${latestDisease ? `Teridentifikasi: ${latestDisease.code}` : "Belum Memenuhi Rule"}
             </span>
           </div>
 
           ${latestDisease ? `
-            <div class="flex flex-col sm:flex-row gap-4 bg-surface-subtle/70 rounded-xl p-4 items-start sm:items-center">
-              <img src="${latestDisease.image}" onerror="this.src='${makeFallbackSvgDataUri(latestDisease.name)}'" alt="${latestDisease.name}" class="w-24 h-20 rounded-lg object-cover shrink-0 bg-surface-white" />
+            <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center py-2">
+              <img src="${latestDisease.image}" onerror="this.src='${makeFallbackSvgDataUri(latestDisease.name)}'" alt="${latestDisease.name}" class="w-28 h-20 rounded-lg object-cover shrink-0 bg-surface-muted border border-line" />
               <div class="space-y-1">
-                <div class="font-mono text-xs text-text-muted">${latest.ruleId} • ${latest.timestamp}</div>
-                <div class="font-bold text-base text-primary">${latestDisease.name} (${latestDisease.agent})</div>
-                <p class="text-xs text-on-surface-variant">Fakta terpenuhi: ${latest.factsYes.map(c => c).join(", ")}.</p>
+                <div class="font-mono text-xs text-ink-muted">${latest.ruleId} • ${latest.timestamp}</div>
+                <div class="font-bold text-base text-ink">${latestDisease.name} (${latestDisease.agent})</div>
+                <p class="text-xs text-ink-secondary">Fakta terpenuhi: ${latest.factsYes.join(", ")}</p>
               </div>
             </div>
           ` : `
-            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-xs text-amber-900">
+            <p class="text-sm text-ink-secondary">
               Sesi terakhir (${latest ? latest.timestamp : "-"}) belum memenuhi aturan diagnosis. Fakta Ya: ${(latest && latest.factsYes.length) ? latest.factsYes.join(", ") : "kosong"}.
-            </div>
+            </p>
           `}
 
-          <div class="flex items-center justify-between">
-            <div class="flex flex-wrap gap-1.5">
-              ${(latest ? latest.factsYes : []).map(c => `<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 font-mono text-xs font-semibold">${c}</span>`).join("")}
-            </div>
-            <button type="button" onclick="navigateTo('riwayat')" class="text-xs font-bold text-secondary hover:underline">Lihat Detail di Riwayat</button>
+          <div>
+            <button type="button" onclick="navigateTo('riwayat')" class="text-xs font-bold text-accent hover:underline">Buka Detail di Riwayat</button>
           </div>
         </div>
 
-        <div class="lg:col-span-5 bg-amber-50/80 rounded-2xl p-5 border border-amber-200/80 space-y-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
-              <span class="material-symbols-outlined text-[18px]">info</span>
-            </div>
-            <div>
-              <div class="font-mono text-[11px] font-bold text-amber-800 uppercase">Batasan Sistem</div>
-              <div class="font-bold text-sm text-primary">Peringatan &amp; Disclaimer</div>
-            </div>
-          </div>
-          <p class="text-xs text-on-surface-variant leading-relaxed">
+        <div class="lg:col-span-5 border-l-4 border-warn-line bg-warn-tint px-5 py-4 rounded-r-xl space-y-2">
+          <div class="font-mono text-xs font-bold text-warn uppercase">Batasan Sistem</div>
+          <p class="text-xs text-ink-secondary leading-relaxed">
             <strong>PakarCabai</strong> adalah rancangan alat bantu konsultasi awal berbasis aturan simulasi (5 penyakit dan 15 indikator gejala). Sistem ini belum diuji terhadap sampel lapangan atau divalidasi langsung oleh pakar.
           </p>
-          <div class="bg-surface-white/90 rounded-xl p-3 text-xs text-on-surface flex items-start gap-2 border border-amber-200/60">
-            <span class="material-symbols-outlined text-secondary text-[18px] shrink-0">verified_user</span>
-            <span>Selalu konfirmasikan kondisi tanaman dan tindakan pengendalian dengan petugas pertanian (PPL) setempat.</span>
-          </div>
+          <p class="text-xs text-ink font-medium">
+            Konfirmasikan hasil dengan petugas pertanian lapangan (PPL) sebelum melakukan tindakan pengendalian.
+          </p>
         </div>
       </div>
     </section>
@@ -699,7 +649,7 @@ function renderBeranda() {
 }
 
 // ============================================================================
-// RENDER HALAMAN 2: KONSULTASI (WIZARD + HASIL SCR-03A & SCR-03B)
+// HALAMAN 2: KONSULTASI (WIZARD + HASIL SCR-03A & SCR-03B)
 // ============================================================================
 function getCurrentWorkingMemory() {
   return appState.consultHistory.filter(x => x.ans).map(x => x.code);
@@ -711,32 +661,32 @@ function getCurrentAnswerMap() {
   return m;
 }
 
-function renderRulesStatusBox() {
+function renderRulesStatusRows() {
   const ansMap = getCurrentAnswerMap();
   return RULES.map(r => {
     const allYes = r.premises.every(p => ansMap[p] === true);
     const anyNo = r.premises.some(p => ansMap[p] === false);
     const someYes = r.premises.some(p => ansMap[p] === true);
 
-    let badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-surface-subtle text-text-muted">Menunggu</span>`;
-    let rowBg = "";
+    let statusText = "Menunggu";
+    let statusClass = "text-ink-muted";
     if (allYes) {
-      badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">Terpenuhi</span>`;
-      rowBg = "bg-emerald-50/80";
+      statusText = "Terpenuhi";
+      statusClass = "text-leaf font-bold";
     } else if (anyNo) {
-      badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 text-red-700">Gugur</span>`;
+      statusText = "Gugur";
+      statusClass = "text-warn";
     } else if (someYes) {
-      badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800">Sedang Dicek</span>`;
+      statusText = "Sedang Dicek";
+      statusClass = "text-accent font-semibold";
     }
 
     return `
-      <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-outline-variant/30 ${rowBg} text-xs">
-        <div>
-          <span class="font-mono font-bold text-primary">${r.id}</span>
-          <span class="font-mono text-on-surface-variant ml-1.5">${r.premises.join(" AND ")}</span>
-        </div>
-        ${badge}
-      </div>
+      <tr class="${allYes ? "bg-leaf-tint" : ""}">
+        <td class="py-2 pr-3 font-mono font-bold text-ink">${r.id}</td>
+        <td class="py-2 pr-3 font-mono text-ink-secondary">${r.premises.join(" AND ")}</td>
+        <td class="py-2 text-right text-xs ${statusClass}">${statusText}</td>
+      </tr>
     `;
   }).join("");
 }
@@ -748,231 +698,196 @@ function renderKonsultasi() {
   const stepNum = appState.consultHistory.length + 1;
   const pct = isResult ? 100 : Math.min(92, Math.round((stepNum / 7) * 100));
 
-  // Left Reference Visual Context
   let leftImage = sym ? sym.refImage : IMAGES.heroChili;
   let leftCaption = sym ? sym.refCaption : "Referensi Tanaman Cabai";
   if (appState.consultPhase === "result" && appState.resultDiseaseId) {
     const dis = DISEASES[appState.resultDiseaseId];
     leftImage = dis.image;
-    leftCaption = `${dis.code} • ${dis.name}`;
+    leftCaption = `${dis.code}: ${dis.name}`;
   }
 
-  let rightMainCard = "";
+  let rightMainBlock = "";
   if (appState.consultPhase === "question") {
-    rightMainCard = `
-      <div class="bg-surface-white rounded-2xl p-6 shadow-sm border border-outline-variant/40 space-y-5">
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-xs font-bold text-secondary">${sym.branchLabel}</span>
-          <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-primary font-mono text-xs font-bold">${sym.code} • Langkah ke-${stepNum}</span>
+    rightMainBlock = `
+      <div class="bg-surface rounded-xl border border-line p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-accent">${sym.branchLabel}</span>
+          <span class="font-mono text-xs font-semibold text-ink-muted">${sym.code} • Langkah ke-${stepNum}</span>
         </div>
 
-        <div class="w-full h-2 bg-surface-subtle rounded-full overflow-hidden">
-          <div class="h-full bg-secondary rounded-full transition-all duration-300" style="width:${pct}%"></div>
+        <div class="w-full h-1.5 bg-surface-muted rounded-full overflow-hidden">
+          <div class="h-full bg-accent rounded-full ui-transition" style="width:${pct}%"></div>
         </div>
 
         <div class="space-y-3">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-subtle text-primary text-xs font-bold uppercase tracking-wide">
-            <span class="material-symbols-outlined text-[15px] text-secondary">visibility</span>
+          <div class="font-mono text-xs font-bold text-ink-muted uppercase tracking-wide">
             Bagian Diamati: ${sym.part}
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-text-display leading-snug">${sym.question}</h2>
-          <div class="bg-surface-container-low/70 border-l-4 border-secondary rounded-r-xl p-3.5 text-xs text-on-surface-variant flex items-start gap-2.5">
-            <span class="material-symbols-outlined text-secondary text-[18px] shrink-0">info</span>
-            <div><strong class="text-primary">Panduan Pengamatan:</strong> ${sym.helper}</div>
-          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-ink leading-snug">${sym.question}</h2>
+          <p class="border-l-2 border-accent pl-3.5 py-0.5 text-xs text-ink-secondary">
+            <strong class="text-ink">Panduan pengamatan:</strong> ${sym.helper}
+          </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <button type="button" onclick="answerQuestion(true)" class="py-3.5 px-4 rounded-xl bg-primary-container text-on-primary font-bold text-sm shadow-sm hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2">
-            <span class="material-symbols-outlined text-[20px]">check_circle</span>
+          <button type="button" onclick="answerQuestion(true)" class="ui-transition py-3.5 px-4 rounded-lg bg-brand text-white font-bold text-sm hover:bg-leaf flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">check</span>
             <span>YA, Sesuai Gejala</span>
           </button>
-          <button type="button" onclick="answerQuestion(false)" class="py-3.5 px-4 rounded-xl bg-surface-subtle text-primary border border-outline-variant/60 font-bold text-sm hover:bg-red-50 hover:text-red-700 hover:border-red-300 transition-colors flex items-center justify-center gap-2">
-            <span class="material-symbols-outlined text-[20px]">cancel</span>
+          <button type="button" onclick="answerQuestion(false)" class="ui-transition py-3.5 px-4 rounded-lg bg-surface text-ink border border-line font-bold text-sm hover:bg-warn-tint hover:text-warn hover:border-warn-line flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">close</span>
             <span>TIDAK</span>
           </button>
         </div>
 
-        <div class="flex items-center justify-between pt-3 border-t border-outline-variant/30 text-xs">
-          <button type="button" onclick="goBackQuestion()" class="inline-flex items-center gap-1 font-semibold text-on-surface-variant hover:text-primary">
-            <span class="material-symbols-outlined text-[16px]">arrow_back</span> Kembali
-          </button>
-          <button type="button" onclick="startNewConsultation()" class="inline-flex items-center gap-1 font-semibold text-on-surface-variant hover:text-primary">
-            <span class="material-symbols-outlined text-[16px]">refresh</span> Reset Konsultasi
-          </button>
+        <div class="flex items-center justify-between pt-3 border-t border-line text-xs">
+          <button type="button" onclick="goBackQuestion()" class="font-semibold text-ink-secondary hover:text-ink">Kembali</button>
+          <button type="button" onclick="startNewConsultation()" class="font-semibold text-ink-secondary hover:text-ink">Reset Konsultasi</button>
         </div>
       </div>
     `;
   } else if (appState.consultPhase === "result") {
     const dis = DISEASES[appState.resultDiseaseId];
-    rightMainCard = `
-      <div class="bg-surface-white rounded-2xl p-6 shadow-sm border-2 border-emerald-500/40 space-y-5">
-        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex flex-col gap-1">
-          <span class="font-mono text-[11px] font-bold text-emerald-800 uppercase tracking-wider">SCR-03A • Hasil Dugaan Diagnosis Awal</span>
-          <h2 class="text-2xl font-extrabold text-primary">${dis.code} • ${dis.name}</h2>
-          <p class="text-xs text-on-surface-variant">Agen penyebab (rujukan): <em>${dis.agent}</em></p>
+    rightMainBlock = `
+      <div class="bg-surface rounded-xl border border-line overflow-hidden">
+        <div class="bg-leaf-tint border-b border-line px-6 py-4 space-y-1">
+          <span class="font-mono text-xs font-bold text-leaf uppercase">SCR-03A • Hasil Dugaan Diagnosis Awal</span>
+          <h2 class="text-2xl font-extrabold text-ink">${dis.code}: ${dis.name}</h2>
+          <p class="text-xs text-ink-secondary">Agen penyebab (rujukan): <em>${dis.agent}</em></p>
         </div>
 
-        <div class="space-y-2">
-          <h3 class="text-sm font-bold text-primary">Gejala Pendukung yang Cocok (Working Memory)</h3>
-          <ul class="space-y-1.5">
-            ${wm.map(code => `
-              <li class="flex items-start gap-2.5 text-xs bg-surface-subtle/70 rounded-lg p-2.5 border border-outline-variant/30">
-                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono font-bold shrink-0">${code}: YA</span>
-                <span class="text-on-surface">${SYMPTOMS[code].short}</span>
-              </li>
-            `).join("")}
-          </ul>
-        </div>
+        <div class="p-6 space-y-5">
+          <div>
+            <h3 class="text-sm font-bold text-ink mb-2">Gejala Pendukung yang Cocok (Working Memory)</h3>
+            <ul class="divide-y divide-line border-t border-b border-line">
+              ${wm.map(code => `
+                <li class="py-2.5 flex items-start gap-3 text-xs">
+                  <span class="font-mono font-bold text-leaf shrink-0">${code}: YA</span>
+                  <span class="text-ink-secondary">${SYMPTOMS[code].short}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
 
-        <div class="space-y-1.5">
-          <h3 class="text-sm font-bold text-primary">Aturan Forward Chaining yang Aktif</h3>
-          <div class="bg-navy-header text-tertiary-fixed font-mono text-xs px-3.5 py-2.5 rounded-xl">${dis.ruleText}</div>
-        </div>
+          <div>
+            <h3 class="text-sm font-bold text-ink mb-1.5">Aturan Forward Chaining yang Aktif</h3>
+            <div class="bg-brand text-white font-mono text-xs px-3.5 py-2.5 rounded-lg">${dis.ruleText}</div>
+          </div>
 
-        <div class="space-y-2">
-          <h3 class="text-sm font-bold text-primary">Saran Penanganan Awal</h3>
-          <ol class="list-decimal pl-5 space-y-1 text-xs text-on-surface-variant">
-            ${dis.advice.map(a => `<li>${a}</li>`).join("")}
-          </ol>
-        </div>
+          <div>
+            <h3 class="text-sm font-bold text-ink mb-1.5">Saran Penanganan Awal</h3>
+            <ol class="list-decimal pl-5 space-y-1 text-xs text-ink-secondary">
+              ${dis.advice.map(a => `<li>${a}</li>`).join("")}
+            </ol>
+          </div>
 
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
-          <strong>Batasan:</strong> Hasil merupakan dugaan awal dari aturan simulasi dan perlu dikonfirmasi kepada petugas pertanian apabila gejala tidak khas atau kondisi memburuk.
-        </div>
+          <div class="border-l-4 border-warn-line bg-warn-tint px-4 py-3 text-xs text-warn">
+            <strong>Batasan:</strong> Hasil merupakan dugaan awal dari aturan simulasi dan perlu dikonfirmasi kepada petugas pertanian apabila gejala tidak khas atau kondisi memburuk.
+          </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <button type="button" onclick="goBackQuestion()" class="py-3 px-4 rounded-xl bg-surface-subtle text-primary font-bold text-xs hover:bg-surface-container transition-colors">Ubah Jawaban Terakhir</button>
-          <button type="button" onclick="startNewConsultation()" class="py-3 px-4 rounded-xl bg-primary-container text-on-primary font-bold text-xs hover:bg-sky-vibrant transition-colors">Konsultasi Ulang</button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button type="button" onclick="goBackQuestion()" class="ui-transition py-2.5 px-4 rounded-lg bg-surface border border-line text-ink font-bold text-xs hover:bg-surface-muted">Ubah Jawaban Terakhir</button>
+            <button type="button" onclick="startNewConsultation()" class="ui-transition py-2.5 px-4 rounded-lg bg-brand text-white font-bold text-xs hover:bg-brand-hover">Konsultasi Ulang</button>
+          </div>
         </div>
       </div>
     `;
   } else {
-    rightMainCard = `
-      <div class="bg-surface-white rounded-2xl p-6 shadow-sm border-2 border-amber-400/60 space-y-5">
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-1">
-          <span class="font-mono text-[11px] font-bold text-amber-800 uppercase tracking-wider">SCR-03B • Diagnosis Belum Dapat Ditentukan</span>
-          <h2 class="text-xl font-extrabold text-amber-950">Gejala Belum Memenuhi Aturan Diagnosis</h2>
-          <p class="text-xs text-amber-900">Sistem tidak memaksakan kesimpulan karena tidak ada aturan (R1–R5) yang seluruh premisnya bernilai Ya.</p>
+    rightMainBlock = `
+      <div class="bg-surface rounded-xl border border-line overflow-hidden">
+        <div class="bg-warn-tint border-b border-warn-line px-6 py-4 space-y-1">
+          <span class="font-mono text-xs font-bold text-warn uppercase">SCR-03B • Diagnosis Belum Dapat Ditentukan</span>
+          <h2 class="text-xl font-extrabold text-ink">Gejala Belum Memenuhi Aturan Diagnosis</h2>
+          <p class="text-xs text-ink-secondary">Sistem tidak memaksakan kesimpulan karena tidak ada aturan (R1-R5) yang seluruh premisnya bernilai Ya.</p>
         </div>
 
-        <div class="space-y-2">
-          <h3 class="text-sm font-bold text-primary">Riwayat Jawaban Sesi Ini</h3>
-          <ul class="space-y-1.5">
-            ${appState.consultHistory.map(item => `
-              <li class="flex items-start gap-2.5 text-xs bg-surface-subtle/70 rounded-lg p-2.5 border border-outline-variant/30">
-                <span class="px-2 py-0.5 rounded font-mono font-bold shrink-0 ${item.ans ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"}">${item.code}: ${item.ans ? "YA" : "TIDAK"}</span>
-                <span class="text-on-surface">${SYMPTOMS[item.code].short}</span>
-              </li>
-            `).join("")}
-          </ul>
-        </div>
+        <div class="p-6 space-y-5">
+          <div>
+            <h3 class="text-sm font-bold text-ink mb-2">Riwayat Jawaban Sesi Ini</h3>
+            <ul class="divide-y divide-line border-t border-b border-line">
+              ${appState.consultHistory.map(item => `
+                <li class="py-2.5 flex items-start gap-3 text-xs">
+                  <span class="font-mono font-bold shrink-0 ${item.ans ? "text-leaf" : "text-warn"}">${item.code}: ${item.ans ? "YA" : "TIDAK"}</span>
+                  <span class="text-ink-secondary">${SYMPTOMS[item.code].short}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
 
-        <div class="bg-surface-container-low rounded-xl p-3.5 text-xs text-on-surface-variant">
-          <strong class="text-primary">Saran Langkah Lanjutan:</strong> Lanjutkan pemeriksaan fisik pada buah, daun, batang, serta akar, atau konsultasikan kondisi tanaman dengan petugas pertanian (PPL).
-        </div>
+          <p class="text-xs text-ink-secondary leading-relaxed">
+            <strong class="text-ink">Saran langkah lanjutan:</strong> Lanjutkan pemeriksaan fisik pada buah, daun, batang, serta akar, atau konsultasikan kondisi tanaman dengan petugas pertanian (PPL).
+          </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <button type="button" onclick="goBackQuestion()" class="py-3 px-4 rounded-xl bg-surface-subtle text-primary font-bold text-xs hover:bg-surface-container transition-colors">Ubah Jawaban Terakhir</button>
-          <button type="button" onclick="startNewConsultation()" class="py-3 px-4 rounded-xl bg-primary-container text-on-primary font-bold text-xs hover:bg-sky-vibrant transition-colors">Ulangi Konsultasi</button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button type="button" onclick="goBackQuestion()" class="ui-transition py-2.5 px-4 rounded-lg bg-surface border border-line text-ink font-bold text-xs hover:bg-surface-muted">Ubah Jawaban Terakhir</button>
+            <button type="button" onclick="startNewConsultation()" class="ui-transition py-2.5 px-4 rounded-lg bg-brand text-white font-bold text-xs hover:bg-brand-hover">Ulangi Konsultasi</button>
+          </div>
         </div>
       </div>
     `;
   }
 
   return `
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
-      <!-- Stepper 2 Tahap Konsultasi -->
-      <div class="bg-surface-white rounded-2xl p-4 border border-outline-variant/30 shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-4 sm:gap-8">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${!isResult ? "bg-primary text-white" : "bg-emerald-100 text-emerald-800"}">
-              ${!isResult ? "1" : "Ya"}
-            </div>
-            <div>
-              <div class="font-mono text-[10px] font-bold text-secondary uppercase">Tahap 1</div>
-              <div class="text-xs sm:text-sm font-bold text-primary">Tanya-Jawab Gejala</div>
-            </div>
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <!-- Stepper + Quick Test Selector -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-line">
+        <div class="flex items-center gap-6 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center font-bold ${!isResult ? "bg-brand text-white" : "bg-leaf text-white"}">1</span>
+            <span class="${!isResult ? "font-bold text-ink" : "font-semibold text-ink-secondary"}">Tanya-Jawab Gejala</span>
           </div>
-          <div class="h-0.5 w-8 sm:w-16 ${isResult ? "bg-emerald-500" : "bg-outline-variant/40"}"></div>
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${isResult ? "bg-primary text-white" : "bg-surface-subtle text-text-muted"}">2</div>
-            <div>
-              <div class="font-mono text-[10px] font-bold ${isResult ? "text-secondary" : "text-text-muted"} uppercase">Tahap 2</div>
-              <div class="text-xs sm:text-sm font-bold ${isResult ? "text-primary" : "text-text-muted"}">Hasil Diagnosis</div>
-            </div>
+          <span class="text-line">/</span>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center font-bold ${isResult ? "bg-brand text-white" : "bg-surface-muted text-ink-muted"}">2</span>
+            <span class="${isResult ? "font-bold text-ink" : "font-medium text-ink-muted"}">Hasil Diagnosis</span>
           </div>
         </div>
-        <span class="px-3 py-1 rounded-full bg-surface-subtle font-mono text-xs font-semibold text-primary">Skenario: ${appState.activeTestLabel}</span>
+        <div class="font-mono text-xs text-ink-muted">Skenario aktif: <strong class="text-ink">${appState.activeTestLabel}</strong></div>
       </div>
 
-      <!-- Quick Demo Scenario Selector -->
-      <div class="bg-surface-white rounded-2xl p-4 border border-outline-variant/30 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <span class="text-xs font-bold text-primary">Simulasi Cepat Skenario Uji (TC-01 s.d. TC-07):</span>
-          <span class="text-[11px] text-text-muted">Klik tombol di bawah untuk menguji langsung tiap rule atau kasus fakta belum lengkap</span>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          ${TEST_SCENARIOS.map(tc => `
-            <button type="button" onclick="runScenario('${tc.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${appState.activeTestLabel === tc.id ? "bg-secondary-fixed text-on-secondary-fixed border-secondary/40" : "bg-surface-subtle text-on-surface-variant border-outline-variant/40 hover:bg-surface-container-low hover:text-primary"}">
-              ${tc.label}
-            </button>
-          `).join("")}
-        </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-ink-muted mr-1">Uji cepat:</span>
+        ${TEST_SCENARIOS.map(tc => `
+          <button type="button" onclick="runScenario('${tc.id}')" class="ui-transition px-2.5 py-1 rounded-md text-xs font-semibold border ${appState.activeTestLabel === tc.id ? "bg-brand text-white border-brand" : "bg-surface text-ink-secondary border-line hover:bg-surface-muted"}">
+            ${tc.label}
+          </button>
+        `).join("")}
       </div>
 
-      <!-- Main 2-Column Consultation Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left Column: Referensi Visual Pengamatan & Catatan Pembeda -->
-        <div class="lg:col-span-5 space-y-5">
-          <div class="bg-surface-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-sm text-primary flex items-center gap-2">
-                <span class="material-symbols-outlined text-secondary text-[18px]">image_search</span>
-                Referensi Visual Pengamatan
-              </span>
-              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-subtle text-text-muted">PANDUAN LAPANGAN</span>
-            </div>
-            <div class="rounded-xl overflow-hidden bg-surface-subtle border border-outline-variant/30 h-52">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-surface rounded-xl border border-line overflow-hidden">
+            <div class="h-52 bg-surface-muted">
               <img src="${leftImage}" onerror="this.src='${makeFallbackSvgDataUri(leftCaption)}'" alt="${leftCaption}" class="w-full h-full object-cover" />
             </div>
-            <p class="text-xs text-on-surface-variant">
-              <strong class="text-primary">${leftCaption}.</strong> Gunakan gambar ini sebagai pembanding visual saat mengamati tanaman cabai (sistem memproses jawaban Ya/Tidak, bukan pemindaian kamera otomatis).
-            </p>
+            <div class="p-4 space-y-1">
+              <div class="font-mono text-[11px] font-semibold text-accent uppercase">Referensi Pengamatan</div>
+              <div class="font-bold text-sm text-ink">${leftCaption}</div>
+              <p class="text-xs text-ink-secondary">Pembanding visual saat mengamati tanaman. Mesin inferensi memproses jawaban Ya/Tidak, bukan pemindaian kamera otomatis.</p>
+            </div>
           </div>
 
-          <div class="bg-surface-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm space-y-3">
-            <div class="flex items-center gap-2 font-bold text-sm text-primary">
-              <span class="material-symbols-outlined text-amber-600 text-[18px]">compare_arrows</span>
-              <span>Catatan Pembeda Penyakit Layu</span>
-            </div>
-            <p class="text-xs text-on-surface-variant leading-relaxed">
-              Berdasarkan rujukan Supriatin et al. (2022), keluaran <strong>Layu Fusarium (P003)</strong> dan <strong>Layu Bakteri Ralstonia (P005)</strong> perlu dibedakan secara cermat:
+          <div class="space-y-2 border-t border-line pt-4">
+            <div class="font-bold text-xs text-ink uppercase tracking-wide">Pembeda Penyakit Layu</div>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Rujukan Supriatin et al. (2022) mencatat <strong>Layu Fusarium (P003)</strong> dan <strong>Layu Ralstonia (P005)</strong> perlu dibedakan pada daun bawah menguning + hifa putih kapas (P003) versus daun tetap hijau saat layu + vaskuler cokelat (P005).
             </p>
-            <ul class="text-xs text-on-surface-variant space-y-1.5 list-disc pl-4">
-              <li><strong class="text-primary">P003 (Fusarium):</strong> Daun bawah layu disertai anak tulang daun menguning (G21) dan ada hifa putih kapas (G23).</li>
-              <li><strong class="text-primary">P005 (Ralstonia):</strong> Daun tetap hijau saat tanaman layu (G24) dan vaskuler batang bawah kecokelatan (G26).</li>
-            </ul>
           </div>
         </div>
 
-        <!-- Right Column: Wizard Pertanyaan / Hasil + Working Memory -->
-        <div class="lg:col-span-7 space-y-5">
-          ${rightMainCard}
+        <div class="lg:col-span-7 space-y-6">
+          ${rightMainBlock}
 
-          <div class="bg-surface-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 font-bold text-sm text-primary">
-                <span class="material-symbols-outlined text-secondary text-[18px]">memory</span>
-                <span>Working Memory &amp; Evaluasi Aturan (Live)</span>
-              </div>
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-surface-container-low text-primary">
-                F = { ${wm.join(", ")} }
-              </span>
+          <div class="bg-surface rounded-xl border border-line p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-sm text-ink">Working Memory &amp; Evaluasi Aturan</span>
+              <span class="font-mono text-xs font-bold text-accent">F = { ${wm.join(", ")} }</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${renderRulesStatusBox()}
-            </div>
+            <table class="w-full text-xs">
+              <tbody class="divide-y divide-line">
+                ${renderRulesStatusRows()}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -981,7 +896,7 @@ function renderKonsultasi() {
 }
 
 // ============================================================================
-// RENDER HALAMAN 3: DAFTAR PENYAKIT (P001–P005 SESUAI LAPORAN)
+// HALAMAN 3: DAFTAR PENYAKIT (P001-P005 SESUAI LAPORAN)
 // ============================================================================
 function renderDaftarPenyakit() {
   const categories = ["Semua", "Penyakit Buah", "Penyakit Daun", "Layu", "Virus"];
@@ -994,73 +909,57 @@ function renderDaftarPenyakit() {
   });
 
   return `
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div class="space-y-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-secondary font-mono text-xs font-bold uppercase">Basis Pengetahuan Agronomi</span>
-          <h1 class="text-3xl font-extrabold text-text-display">Katalog Penyakit Tanaman Cabai</h1>
-          <p class="text-sm text-on-surface-variant max-w-2xl">Referensi 5 klasifikasi penyakit (Alindi et al., 2023) lengkap dengan 15 indikator gejala terpilih (Nazelliana et al., 2025) dan aturan produksi Forward Chaining.</p>
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-line">
+        <div class="space-y-1.5">
+          <div class="font-mono text-xs font-semibold text-accent uppercase tracking-wider">Basis Pengetahuan Agronomi</div>
+          <h1 class="text-3xl font-extrabold text-ink">Katalog Penyakit Tanaman Cabai</h1>
+          <p class="text-sm text-ink-secondary max-w-2xl">Referensi 5 klasifikasi penyakit (Alindi et al., 2023) dan 15 indikator gejala terpilih (Nazelliana et al., 2025).</p>
         </div>
-        <div class="flex gap-3 bg-surface-white rounded-2xl p-3.5 border border-outline-variant/30 shadow-sm shrink-0">
-          <div class="px-3">
-            <div class="font-mono text-[10px] font-bold text-text-muted uppercase">Total Penyakit</div>
-            <div class="text-xl font-extrabold text-primary">05</div>
-          </div>
-          <div class="w-px bg-outline-variant/40"></div>
-          <div class="px-3">
-            <div class="font-mono text-[10px] font-bold text-text-muted uppercase">Indikator Gejala</div>
-            <div class="text-xl font-extrabold text-secondary">15 Gejala</div>
-          </div>
-        </div>
+        <div class="font-mono text-xs font-semibold text-ink-muted shrink-0">5 Penyakit • 15 Indikator Gejala</div>
       </div>
 
-      <!-- Search & Filter Bar -->
       <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div class="relative flex-1 max-w-md">
-          <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted text-[20px]">search</span>
-          <input id="disease-search-input" type="text" value="${appState.diseaseSearch}" placeholder="Cari nama penyakit, kode P001–P005, atau gejala..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-white border border-outline-variant/50 text-sm focus:outline-none focus:border-secondary" />
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted text-[18px]">search</span>
+          <input id="disease-search-input" type="text" value="${appState.diseaseSearch}" placeholder="Cari nama penyakit, kode P001-P005, atau gejala..." class="w-full pl-9 pr-4 py-2 rounded-lg bg-surface border border-line text-sm text-ink" />
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-1.5">
           ${categories.map(cat => `
-            <button type="button" onclick="appState.diseaseFilter='${cat}'; renderApp();" class="px-3.5 py-2 rounded-full text-xs font-bold transition-colors ${appState.diseaseFilter === cat ? "bg-primary text-white" : "bg-surface-white text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-low"}">${cat}</button>
+            <button type="button" onclick="appState.diseaseFilter='${cat}'; renderApp();" class="ui-transition px-3.5 py-2 rounded-lg text-xs font-semibold ${appState.diseaseFilter === cat ? "bg-brand text-white" : "bg-surface text-ink-secondary border border-line hover:bg-surface-muted"}">${cat}</button>
           `).join("")}
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         ${filtered.map(d => {
           const isOpen = appState.openAdviceId === d.code;
           return `
-            <article class="bg-surface-white rounded-2xl border border-outline-variant/40 shadow-sm overflow-hidden flex flex-col">
-              <div class="relative h-44 bg-surface-subtle">
-                <img src="${d.image}" onerror="this.src='${makeFallbackSvgDataUri(d.code + " • " + d.name)}'" alt="${d.name}" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-navy-header/85 via-transparent to-transparent flex flex-col justify-between p-3.5">
-                  <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-navy-header/90 text-white font-mono text-[11px] font-bold">${d.code}</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-surface-white/95 text-primary text-[11px] font-bold">${d.category}</span>
-                  </div>
-                  <div class="font-mono text-[11px] text-white/95 font-semibold">Rule ${d.ruleId}: ${d.symptoms.join(" • ")}</div>
-                </div>
+            <article class="bg-surface rounded-xl border border-line overflow-hidden flex flex-col">
+              <div class="h-44 bg-surface-muted relative">
+                <img src="${d.image}" onerror="this.src='${makeFallbackSvgDataUri(d.code + ": " + d.name)}'" alt="${d.name}" class="w-full h-full object-cover" />
               </div>
               <div class="p-5 flex-1 flex flex-col gap-3">
+                <div class="flex items-center justify-between text-xs font-mono">
+                  <span class="font-bold text-accent">${d.code} • ${d.ruleId}</span>
+                  <span class="text-ink-muted">${d.category}</span>
+                </div>
                 <div>
-                  <h2 class="text-lg font-bold text-primary">${d.name}</h2>
-                  <p class="text-xs text-text-muted italic">${d.agent}</p>
+                  <h2 class="text-lg font-bold text-ink">${d.name}</h2>
+                  <p class="text-xs text-ink-muted italic">${d.agent}</p>
                 </div>
-                <div class="space-y-1.5">
+                <ul class="divide-y divide-line border-t border-b border-line text-xs text-ink-secondary">
                   ${d.symptoms.map(code => `
-                    <div class="bg-surface-subtle/80 rounded-lg px-2.5 py-1.5 text-xs text-on-surface">
-                      <span class="font-mono font-bold text-secondary">${code}:</span> ${SYMPTOMS[code].short}
-                    </div>
+                    <li class="py-2"><strong class="font-mono text-ink">${code}:</strong> ${SYMPTOMS[code].short}</li>
                   `).join("")}
-                </div>
-                <div class="mt-auto pt-2 border-t border-outline-variant/30">
-                  <button type="button" onclick="appState.openAdviceId = (appState.openAdviceId === '${d.code}' ? null : '${d.code}'); renderApp();" class="w-full flex items-center justify-between py-2 px-3 rounded-xl bg-surface-container-low/70 text-primary text-xs font-bold hover:bg-surface-container transition-colors">
+                </ul>
+                <div class="mt-auto pt-1">
+                  <button type="button" onclick="appState.openAdviceId = (appState.openAdviceId === '${d.code}' ? null : '${d.code}'); renderApp();" class="ui-transition w-full flex items-center justify-between py-2 text-xs font-bold text-brand hover:text-accent">
                     <span>Saran Penanganan Awal</span>
                     <span class="material-symbols-outlined text-[18px]">${isOpen ? "expand_less" : "expand_more"}</span>
                   </button>
                   ${isOpen ? `
-                    <ol class="mt-2.5 pl-4 list-decimal space-y-1 text-xs text-on-surface-variant">
+                    <ol class="mt-2 pl-4 list-decimal space-y-1 text-xs text-ink-secondary border-t border-line pt-2.5">
                       ${d.advice.map(a => `<li>${a}</li>`).join("")}
                     </ol>
                   ` : ""}
@@ -1071,31 +970,37 @@ function renderDaftarPenyakit() {
         }).join("")}
       </div>
 
-      <!-- Panel Perbandingan Kritis P003 vs P005 -->
-      <div class="bg-navy-header text-white rounded-2xl p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- Panel Perbandingan Kritis P003 vs P005 (Flat 2-Column Band) -->
+      <div class="bg-brand text-white rounded-xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/15 pb-4">
           <div>
-            <div class="font-mono text-xs text-tertiary-fixed uppercase font-bold">Panduan Diagnostik Lapangan</div>
-            <h2 class="text-xl font-bold mt-0.5">Panel Perbandingan Kritis: Layu Fusarium (P003) vs Layu Bakteri Ralstonia (P005)</h2>
+            <div class="font-mono text-xs text-accent-tint uppercase font-semibold">Panduan Diagnostik Lapangan</div>
+            <h2 class="text-xl font-bold mt-1">Perbandingan Kritis: Layu Fusarium (P003) vs Layu Bakteri Ralstonia (P005)</h2>
           </div>
-          <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold">Sering Tertukar di Lapangan</span>
+          <span class="font-mono text-xs text-white/75">Rujukan: Supriatin et al. (2022)</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-surface-white text-on-surface rounded-xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-primary">P003 • Layu Fusarium</span>
-              <span class="text-xs italic text-text-muted">Fusarium oxysporum</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 divide-y md:divide-y-0 md:divide-x divide-white/15">
+          <div class="space-y-2.5">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-bold text-base">P003: Layu Fusarium</h3>
+              <span class="text-xs italic text-white/75">Fusarium oxysporum</span>
             </div>
-            <div class="bg-surface-subtle rounded-lg p-2.5 text-xs"><strong>G21:</strong> Tanaman layu mulai dari daun bagian bawah dan anak tulang daun menguning.</div>
-            <div class="bg-surface-subtle rounded-lg p-2.5 text-xs"><strong>G22 &amp; G23:</strong> Jaringan akar/batang cokelat dan luka infeksi tertutup hifa putih seperti kapas.</div>
+            <ul class="space-y-1.5 text-xs text-white/90">
+              <li><strong>G21:</strong> Tanaman layu mulai dari daun bagian bawah dan anak tulang daun menguning.</li>
+              <li><strong>G22:</strong> Warna jaringan akar dan batang menjadi cokelat.</li>
+              <li><strong>G23:</strong> Tempat luka infeksi tertutup hifa berwarna putih seperti kapas.</li>
+            </ul>
           </div>
-          <div class="bg-surface-white text-on-surface rounded-xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-primary">P005 • Layu Bakteri Ralstonia</span>
-              <span class="text-xs italic text-text-muted">Ralstonia solanacearum</span>
+          <div class="pt-5 md:pt-0 md:pl-8 space-y-2.5">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-bold text-base">P005: Layu Bakteri Ralstonia</h3>
+              <span class="text-xs italic text-white/75">Ralstonia solanacearum</span>
             </div>
-            <div class="bg-surface-subtle rounded-lg p-2.5 text-xs"><strong>G24:</strong> Warna daun tetap hijau tetapi tanaman layu.</div>
-            <div class="bg-surface-subtle rounded-lg p-2.5 text-xs"><strong>G25 &amp; G26:</strong> Layu pada daun bagian bawah serta jaringan vaskuler batang bawah &amp; akar kecokelatan.</div>
+            <ul class="space-y-1.5 text-xs text-white/90">
+              <li><strong>G24:</strong> Warna daun tetap hijau tetapi tanaman layu.</li>
+              <li><strong>G25:</strong> Gejala layu tampak pada daun-daun yang terletak di bagian bawah.</li>
+              <li><strong>G26:</strong> Jaringan vaskuler batang bagian bawah dan akar menjadi kecokelatan.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -1104,7 +1009,7 @@ function renderDaftarPenyakit() {
 }
 
 // ============================================================================
-// RENDER HALAMAN 4: RIWAYAT
+// HALAMAN 4: RIWAYAT
 // ============================================================================
 function renderRiwayat() {
   const list = loadHistory();
@@ -1123,69 +1028,66 @@ function renderRiwayat() {
   const selDis = selected && selected.diseaseId ? DISEASES[selected.diseaseId] : null;
 
   return `
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-line">
         <div>
-          <div class="font-mono text-xs font-bold text-secondary uppercase">Arsip Konsultasi</div>
-          <h1 class="text-3xl font-extrabold text-text-display mt-1">Riwayat Simulasi &amp; Konsultasi</h1>
-          <p class="text-sm text-on-surface-variant mt-1">Tinjau hasil sesi Forward Chaining yang tersimpan di peramban beserta fakta pendukungnya.</p>
+          <div class="font-mono text-xs font-semibold text-accent uppercase">Arsip Konsultasi</div>
+          <h1 class="text-3xl font-extrabold text-ink mt-1">Riwayat Simulasi &amp; Konsultasi</h1>
+          <p class="text-sm text-ink-secondary mt-1">Tinjau hasil sesi Forward Chaining yang tersimpan di peramban beserta bukti faktanya.</p>
         </div>
-        <div class="flex flex-wrap gap-2.5 no-print">
-          <button type="button" onclick="localStorage.removeItem('${STORAGE_KEY}'); appState.selectedHistoryId=null; renderApp();" class="px-4 py-2.5 rounded-xl bg-surface-white border border-red-200 text-red-700 text-xs font-bold hover:bg-red-50 transition-colors">Reset ke Data Contoh</button>
-          <button type="button" onclick="startNewConsultation()" class="px-4 py-2.5 rounded-xl bg-secondary text-white text-xs font-bold hover:bg-sky-vibrant transition-colors">+ Mulai Konsultasi Baru</button>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button type="button" onclick="localStorage.removeItem('${STORAGE_KEY}'); appState.selectedHistoryId=null; renderApp();" class="ui-transition px-3.5 py-2 rounded-lg bg-surface border border-line text-warn text-xs font-bold hover:bg-warn-tint">Reset Data Contoh</button>
+          <button type="button" onclick="startNewConsultation()" class="ui-transition px-4 py-2 rounded-lg bg-brand text-white text-xs font-bold hover:bg-brand-hover">Konsultasi Baru</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-surface-white rounded-2xl p-4 border border-outline-variant/30 shadow-sm">
-          <div class="text-xs text-text-muted font-semibold">Total Sesi Tersimpan</div>
-          <div class="text-2xl font-extrabold text-primary mt-1">${list.length}</div>
+      <div class="grid grid-cols-3 divide-x divide-line bg-surface rounded-xl border border-line py-3.5 text-center">
+        <div>
+          <div class="text-xl font-extrabold text-ink">${list.length}</div>
+          <div class="text-xs text-ink-muted">Total Sesi</div>
         </div>
-        <div class="bg-surface-white rounded-2xl p-4 border border-outline-variant/30 shadow-sm">
-          <div class="text-xs text-text-muted font-semibold">Rule Terpenuhi (Simulasi)</div>
-          <div class="text-2xl font-extrabold text-emerald-700 mt-1">${identifiedCount}</div>
+        <div>
+          <div class="text-xl font-extrabold text-leaf">${identifiedCount}</div>
+          <div class="text-xs text-ink-muted">Rule Terpenuhi</div>
         </div>
-        <div class="bg-surface-white rounded-2xl p-4 border border-outline-variant/30 shadow-sm">
-          <div class="text-xs text-text-muted font-semibold">Fakta Belum Lengkap</div>
-          <div class="text-2xl font-extrabold text-amber-600 mt-1">${incompleteCount}</div>
+        <div>
+          <div class="text-xl font-extrabold text-warn">${incompleteCount}</div>
+          <div class="text-xs text-ink-muted">Belum Lengkap</div>
         </div>
       </div>
 
       <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between no-print">
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="appState.historyFilter='all'; renderApp();" class="px-3.5 py-2 rounded-full text-xs font-bold ${appState.historyFilter === "all" ? "bg-primary text-white" : "bg-surface-white border border-outline-variant/40 text-on-surface-variant"}">Semua Status</button>
-          <button type="button" onclick="appState.historyFilter='identified'; renderApp();" class="px-3.5 py-2 rounded-full text-xs font-bold ${appState.historyFilter === "identified" ? "bg-primary text-white" : "bg-surface-white border border-outline-variant/40 text-on-surface-variant"}">Rule Terpenuhi</button>
-          <button type="button" onclick="appState.historyFilter='incomplete'; renderApp();" class="px-3.5 py-2 rounded-full text-xs font-bold ${appState.historyFilter === "incomplete" ? "bg-primary text-white" : "bg-surface-white border border-outline-variant/40 text-on-surface-variant"}">Belum Lengkap</button>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="appState.historyFilter='all'; renderApp();" class="ui-transition px-3.5 py-1.5 rounded-lg text-xs font-semibold ${appState.historyFilter === "all" ? "bg-brand text-white" : "bg-surface border border-line text-ink-secondary"}">Semua Status</button>
+          <button type="button" onclick="appState.historyFilter='identified'; renderApp();" class="ui-transition px-3.5 py-1.5 rounded-lg text-xs font-semibold ${appState.historyFilter === "identified" ? "bg-brand text-white" : "bg-surface border border-line text-ink-secondary"}">Rule Terpenuhi</button>
+          <button type="button" onclick="appState.historyFilter='incomplete'; renderApp();" class="ui-transition px-3.5 py-1.5 rounded-lg text-xs font-semibold ${appState.historyFilter === "incomplete" ? "bg-brand text-white" : "bg-surface border border-line text-ink-secondary"}">Belum Lengkap</button>
         </div>
-        <input id="history-search-input" type="text" value="${appState.historySearch}" placeholder="Cari kode penyakit atau gejala..." class="px-3.5 py-2 rounded-xl bg-surface-white border border-outline-variant/50 text-xs w-full md:w-72" />
+        <input id="history-search-input" type="text" value="${appState.historySearch}" placeholder="Cari kode penyakit atau gejala..." class="px-3.5 py-2 rounded-lg bg-surface border border-line text-xs text-ink w-full md:w-72" />
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-7 space-y-3">
+        <div class="lg:col-span-7 bg-surface rounded-xl border border-line divide-y divide-line">
           ${filtered.length === 0 ? `
-            <div class="bg-surface-white rounded-2xl p-6 text-center text-sm text-text-muted border border-outline-variant/30">Tidak ada riwayat yang cocok dengan filter.</div>
+            <div class="p-6 text-center text-sm text-ink-muted">Tidak ada riwayat yang cocok dengan filter.</div>
           ` : filtered.map(item => {
             const dis = item.diseaseId ? DISEASES[item.diseaseId] : null;
-            const imgSrc = dis ? dis.image : makeFallbackSvgDataUri("Fakta Belum Lengkap", "#F59E0B");
+            const imgSrc = dis ? dis.image : makeFallbackSvgDataUri("Fakta Belum Lengkap", "#9A3412");
             const isSel = selected && selected.id === item.id;
             return `
-              <div class="bg-surface-white rounded-2xl p-4 border-2 transition-all ${isSel ? "border-secondary shadow-md" : "border-outline-variant/30"} flex flex-col sm:flex-row gap-4 items-start">
-                <img src="${imgSrc}" onerror="this.src='${makeFallbackSvgDataUri(dis ? dis.name : "Parsial")}'" alt="${dis ? dis.name : "Belum lengkap"}" class="w-full sm:w-28 h-24 rounded-xl object-cover shrink-0 bg-surface-subtle" />
-                <div class="flex-1 w-full space-y-2">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-[11px] text-text-muted font-mono">${item.timestamp}</span>
-                    <div class="flex gap-1.5">
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${dis ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}">${dis ? dis.code : "PARSIAL"}</span>
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-surface-subtle text-primary">${item.ruleId ? "Aturan: " + item.ruleId : "Belum Terpenuhi"}</span>
-                    </div>
+              <div class="p-4 flex flex-col sm:flex-row gap-4 items-start ${isSel ? "bg-surface-muted/70" : ""}">
+                <img src="${imgSrc}" onerror="this.src='${makeFallbackSvgDataUri(dis ? dis.name : "Parsial")}'" alt="${dis ? dis.name : "Belum lengkap"}" class="w-full sm:w-24 h-20 rounded-lg object-cover shrink-0 bg-surface-muted border border-line" />
+                <div class="flex-1 w-full space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="text-ink-muted font-mono">${item.timestamp}</span>
+                    <span class="font-mono font-bold ${dis ? "text-leaf" : "text-warn"}">${dis ? `${dis.code} • ${item.ruleId}` : "PARSIAL"}</span>
                   </div>
-                  <div class="font-bold text-primary">${dis ? `${dis.code} • ${dis.name}` : "Gejala belum memenuhi aturan diagnosis"}</div>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${item.answers.map(a => `<span class="px-2 py-0.5 rounded bg-surface-subtle font-mono text-[11px] font-semibold ${a.ans ? "text-emerald-800" : "text-red-700"}">${a.code}:${a.ans ? "Ya" : "Tidak"}</span>`).join("")}
+                  <div class="font-bold text-ink">${dis ? `${dis.code}: ${dis.name}` : "Gejala belum memenuhi aturan diagnosis"}</div>
+                  <div class="font-mono text-[11px] text-ink-secondary">
+                    ${item.answers.map(a => `${a.code}:${a.ans ? "Ya" : "Tidak"}`).join("  |  ")}
                   </div>
-                  <div class="flex items-center justify-between pt-1 no-print">
-                    <button type="button" onclick="appState.selectedHistoryId='${item.id}'; renderApp();" class="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-bold">Lihat Detail</button>
-                    <button type="button" onclick="const next=loadHistory().filter(x=>x.id!=='${item.id}'); saveHistory(next); renderApp();" class="text-xs font-semibold text-red-600 hover:underline">Hapus</button>
+                  <div class="flex items-center gap-4 pt-1 no-print text-xs">
+                    <button type="button" onclick="appState.selectedHistoryId='${item.id}'; renderApp();" class="font-bold text-brand hover:underline">Lihat Detail</button>
+                    <button type="button" onclick="const next=loadHistory().filter(x=>x.id!=='${item.id}'); saveHistory(next); renderApp();" class="font-semibold text-warn hover:underline">Hapus</button>
                   </div>
                 </div>
               </div>
@@ -1195,47 +1097,47 @@ function renderRiwayat() {
 
         <div class="lg:col-span-5">
           ${selected ? `
-            <div class="bg-surface-white rounded-2xl border border-outline-variant/40 shadow-sm overflow-hidden">
-              <div class="${selDis ? "bg-primary-container" : "bg-amber-600"} text-white px-5 py-3.5 flex items-center justify-between">
-                <span class="font-bold text-sm">${selDis ? "Ringkasan Hasil Konsultasi" : "Hasil Fakta Belum Lengkap"}</span>
-                <span class="font-mono text-xs opacity-90">${selected.id}</span>
+            <div class="bg-surface rounded-xl border border-line overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-line flex items-center justify-between ${selDis ? "bg-leaf-tint" : "bg-warn-tint"}">
+                <span class="font-bold text-sm text-ink">${selDis ? "Ringkasan Hasil Konsultasi" : "Hasil Fakta Belum Lengkap"}</span>
+                <span class="font-mono text-xs text-ink-muted">${selected.id}</span>
               </div>
               <div class="p-5 space-y-4">
                 <div class="flex gap-3.5 items-center">
-                  <img src="${selDis ? selDis.image : makeFallbackSvgDataUri("Parsial", "#F59E0B")}" onerror="this.src='${makeFallbackSvgDataUri("PakarCabai")}'" alt="Preview hasil" class="w-16 h-16 rounded-xl object-cover bg-surface-subtle shrink-0" />
+                  <img src="${selDis ? selDis.image : makeFallbackSvgDataUri("Parsial", "#9A3412")}" onerror="this.src='${makeFallbackSvgDataUri("PakarCabai")}'" alt="Preview hasil" class="w-16 h-16 rounded-lg object-cover bg-surface-muted border border-line shrink-0" />
                   <div>
-                    <div class="font-mono text-[11px] text-text-muted">${selected.timestamp}</div>
-                    <div class="font-bold text-base text-primary">${selDis ? `${selDis.code} • ${selDis.name}` : "Diagnosis Belum Dapat Ditentukan"}</div>
-                    ${selDis ? `<div class="text-xs italic text-text-muted">${selDis.agent}</div>` : ""}
+                    <div class="font-mono text-[11px] text-ink-muted">${selected.timestamp}</div>
+                    <div class="font-bold text-base text-ink">${selDis ? `${selDis.code}: ${selDis.name}` : "Diagnosis Belum Dapat Ditentukan"}</div>
+                    ${selDis ? `<div class="text-xs italic text-ink-muted">${selDis.agent}</div>` : ""}
                   </div>
                 </div>
 
-                <div class="bg-surface-subtle rounded-xl p-3.5 space-y-2">
-                  <div class="font-mono text-[11px] font-bold text-primary uppercase">Bukti Inferensi</div>
-                  <div class="font-mono text-xs bg-surface-white px-2.5 py-1.5 rounded border border-outline-variant/30 text-primary">
+                <div class="border-t border-line pt-3 space-y-2">
+                  <div class="font-mono text-[11px] font-bold text-accent uppercase">Bukti Inferensi</div>
+                  <div class="font-mono text-xs bg-surface-muted px-3 py-2 rounded-lg text-ink">
                     ${selDis ? selDis.ruleText : `Working Memory F = { ${selected.factsYes.join(", ") || "kosong"} }`}
                   </div>
-                  <ul class="space-y-1 text-xs">
-                    ${selected.answers.map(a => `<li><strong class="font-mono">${a.code} (${a.ans ? "Ya" : "Tidak"}):</strong> ${SYMPTOMS[a.code].short}</li>`).join("")}
+                  <ul class="space-y-1 text-xs text-ink-secondary">
+                    ${selected.answers.map(a => `<li><strong class="font-mono text-ink">${a.code} (${a.ans ? "Ya" : "Tidak"}):</strong> ${SYMPTOMS[a.code].short}</li>`).join("")}
                   </ul>
                 </div>
 
                 ${selDis ? `
-                  <div class="space-y-1.5">
-                    <div class="font-bold text-xs text-primary">Saran Penanganan Awal</div>
-                    <ol class="list-decimal pl-4 space-y-1 text-xs text-on-surface-variant">
+                  <div class="border-t border-line pt-3 space-y-1.5">
+                    <div class="font-bold text-xs text-ink">Saran Penanganan Awal</div>
+                    <ol class="list-decimal pl-4 space-y-1 text-xs text-ink-secondary">
                       ${selDis.advice.map(a => `<li>${a}</li>`).join("")}
                     </ol>
                   </div>
                 ` : `
-                  <p class="text-xs text-on-surface-variant">Lanjutkan pemeriksaan fisik tanaman cabai atau konsultasikan kondisi lapangan dengan petugas pertanian.</p>
+                  <p class="text-xs text-ink-secondary border-t border-line pt-3">Lanjutkan pemeriksaan fisik tanaman cabai atau konsultasikan kondisi lapangan dengan petugas pertanian.</p>
                 `}
 
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900">
+                <p class="border-l-2 border-warn-line pl-3 text-[11px] text-warn">
                   <strong>Disclaimer:</strong> Hasil merupakan dugaan awal dari aturan simulasi dan memerlukan konfirmasi petugas pertanian.
-                </div>
+                </p>
 
-                <button type="button" onclick="window.print()" class="w-full py-2.5 rounded-xl bg-surface-subtle text-primary font-bold text-xs hover:bg-surface-container transition-colors no-print">Cetak / Simpan PDF</button>
+                <button type="button" onclick="window.print()" class="ui-transition w-full py-2.5 rounded-lg bg-surface border border-line text-ink font-bold text-xs hover:bg-surface-muted no-print">Cetak / Simpan PDF</button>
               </div>
             </div>
           ` : ""}
@@ -1246,56 +1148,58 @@ function renderRiwayat() {
 }
 
 // ============================================================================
-// RENDER HALAMAN 5: TENTANG & METODE
+// HALAMAN 5: TENTANG & METODE
 // ============================================================================
 function renderTentangMetode() {
   const steps = [
     { num: 1, title: "Inisialisasi Working Memory", short: "Mempersiapkan himpunan fakta F = {} saat sesi dimulai.", code: "INIT: F = {}", detail: "Pada awal sesi konsultasi, himpunan fakta F diinisialisasi kosong. Sistem tidak membuat asumsi penyakit sebelum gejala dikonfirmasi." },
     { num: 2, title: "Pencatatan Fakta Ya/Tidak", short: "Jawaban YA memasukkan kode gejala ke dalam Working Memory F.", code: "IF Jawab == YA THEN F = F U {G_i}", detail: "Setiap pertanyaan gejala yang dijawab YA menambahkan kode gejala ke Working Memory F, sedangkan jawaban TIDAK mengarahkan cabang pohon keputusan." },
-    { num: 3, title: "Pencocokan Premis Aturan", short: "Inference Engine memeriksa kecocokan fakta terhadap aturan R1–R5.", code: "MATCH: Premis(R_k) subset F", detail: "Karena seluruh aturan memakai operator logika AND, seluruh premis gejala pada suatu rule harus bernilai Ya agar rule aktif." },
-    { num: 4, title: "Kesimpulan atau Fakta Belum Lengkap", short: "Menampilkan dugaan penyakit (P001–P005) atau pesan pemeriksaan lanjut.", code: "RETURN P_k OR 'Belum Memenuhi Rule'", detail: "Jika ada satu rule terpenuhi, sistem menampilkan dugaan penyakit beserta alasan dan saran awal; jika tidak, sistem menolak memaksakan diagnosis." }
+    { num: 3, title: "Pencocokan Premis Aturan", short: "Inference Engine memeriksa kecocokan fakta terhadap aturan R1-R5.", code: "MATCH: Premis(R_k) subset F", detail: "Karena seluruh aturan memakai operator logika AND, seluruh premis gejala pada suatu rule harus bernilai Ya agar rule aktif." },
+    { num: 4, title: "Kesimpulan atau Fakta Belum Lengkap", short: "Menampilkan dugaan penyakit (P001-P005) atau pesan pemeriksaan lanjut.", code: "RETURN P_k OR 'Belum Memenuhi Rule'", detail: "Jika ada satu rule terpenuhi, sistem menampilkan dugaan penyakit beserta alasan dan saran awal; jika tidak, sistem menolak memaksakan diagnosis." }
   ];
   const activeStep = steps.find(s => s.num === appState.activeMethodStep) || steps[0];
 
   return `
-    <section class="bg-navy-header text-white py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <section class="bg-brand text-white py-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-4">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 font-mono text-xs font-bold text-tertiary-fixed">METODOLOGI &amp; KNOWLEDGE RESOURCE</span>
+          <div class="font-mono text-xs font-bold text-accent-tint uppercase tracking-wider">Metodologi &amp; Knowledge Resource</div>
           <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">Tentang PakarCabai &amp; Metode Forward Chaining</h1>
-          <p class="text-sm text-white/80 leading-relaxed max-w-2xl">
-            PakarCabai dibangun menggunakan pendekatan berbasis aturan dari studi literatur ilmiah tahun 2022–2025 (Supriatin et al., 2022; Alindi et al., 2023; Yasin et al., 2024; Nazelliana et al., 2025) dengan mesin inferensi Forward Chaining.
+          <p class="text-sm text-white/85 leading-relaxed max-w-2xl">
+            PakarCabai dibangun menggunakan pendekatan berbasis aturan dari studi literatur ilmiah tahun 2022-2025 (Supriatin et al., 2022; Alindi et al., 2023; Yasin et al., 2024; Nazelliana et al., 2025) dengan mesin inferensi Forward Chaining.
           </p>
-          <div class="grid grid-cols-3 gap-3 max-w-md pt-2">
-            <div class="bg-white/10 rounded-xl p-3"><div class="text-2xl font-extrabold text-tertiary-fixed">5</div><div class="text-xs text-white/80">Aturan Produksi</div></div>
-            <div class="bg-white/10 rounded-xl p-3"><div class="text-2xl font-extrabold text-tertiary-fixed">15</div><div class="text-xs text-white/80">Gejala Terpilih</div></div>
-            <div class="bg-white/10 rounded-xl p-3"><div class="text-2xl font-extrabold text-tertiary-fixed">5</div><div class="text-xs text-white/80">Klasifikasi Penyakit</div></div>
+          <div class="flex flex-wrap gap-6 pt-2 text-xs">
+            <div><strong class="block text-2xl font-extrabold">5</strong><span class="text-white/75">Aturan Produksi</span></div>
+            <div><strong class="block text-2xl font-extrabold">15</strong><span class="text-white/75">Gejala Terpilih</span></div>
+            <div><strong class="block text-2xl font-extrabold">5</strong><span class="text-white/75">Klasifikasi Penyakit</span></div>
           </div>
         </div>
         <div class="lg:col-span-5">
-          <img src="${IMAGES.agronomist}" onerror="this.src='${makeFallbackSvgDataUri("Knowledge Resource PakarCabai")}'" alt="Pengamatan tanaman cabai di lapangan" class="w-full h-60 object-cover rounded-2xl border border-white/15 shadow-lg" />
+          <img src="${IMAGES.agronomist}" onerror="this.src='${makeFallbackSvgDataUri("Knowledge Resource PakarCabai")}'" alt="Pengamatan tanaman cabai di lapangan" class="w-full h-60 object-cover rounded-xl border border-white/15" />
         </div>
       </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-8">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       <div class="space-y-4">
         <div>
-          <div class="font-mono text-xs font-bold text-secondary uppercase">01 / Mesin Inferensi Data-Driven</div>
-          <h2 class="text-2xl font-bold text-text-display mt-1">Cara Kerja Forward Chaining</h2>
+          <div class="font-mono text-xs font-semibold text-accent uppercase">01 / Mesin Inferensi Data-Driven</div>
+          <h2 class="text-2xl font-bold text-ink mt-1">Cara Kerja Forward Chaining</h2>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line bg-surface rounded-xl border border-line">
           ${steps.map(s => `
-            <button type="button" onclick="appState.activeMethodStep=${s.num}; renderApp();" class="text-left rounded-2xl p-5 border transition-all ${appState.activeMethodStep === s.num ? "bg-surface-container-low border-secondary shadow-sm" : "bg-surface-white border-outline-variant/40 hover:border-secondary/50"}">
-              <div class="font-mono text-xs font-bold text-secondary mb-2">0${s.num}</div>
-              <div class="font-bold text-sm text-primary mb-1">${s.title}</div>
-              <p class="text-xs text-on-surface-variant">${s.short}</p>
+            <button type="button" onclick="appState.activeMethodStep=${s.num}; renderApp();" class="ui-transition text-left p-5 ${appState.activeMethodStep === s.num ? "bg-surface-muted" : "hover:bg-surface-muted/50"}">
+              <div class="font-mono text-xs font-bold text-accent mb-1.5">0${s.num}</div>
+              <div class="font-bold text-sm text-ink mb-1">${s.title}</div>
+              <p class="text-xs text-ink-secondary">${s.short}</p>
             </button>
           `).join("")}
         </div>
-        <div class="bg-navy-header text-white rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+
+        <div class="bg-brand text-white rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div class="font-bold text-sm text-tertiary-fixed">Langkah 0${activeStep.num}: ${activeStep.title}</div>
+            <div class="font-bold text-sm text-accent-tint">Langkah 0${activeStep.num}: ${activeStep.title}</div>
             <p class="text-xs text-white/85 mt-1">${activeStep.detail}</p>
           </div>
           <div class="font-mono text-xs bg-white/10 px-3.5 py-2 rounded-lg shrink-0">${activeStep.code}</div>
@@ -1304,12 +1208,12 @@ function renderTentangMetode() {
 
       <div class="space-y-3">
         <div>
-          <div class="font-mono text-xs font-bold text-secondary uppercase">02 / Basis Pengetahuan</div>
-          <h2 class="text-2xl font-bold text-text-display mt-1">Tabel Aturan Produksi (R1–R5)</h2>
+          <div class="font-mono text-xs font-semibold text-accent uppercase">02 / Basis Pengetahuan</div>
+          <h2 class="text-2xl font-bold text-ink mt-1">Tabel Aturan Produksi (R1-R5)</h2>
         </div>
-        <div class="bg-surface-white rounded-2xl border border-outline-variant/40 overflow-x-auto shadow-sm">
+        <div class="bg-surface rounded-xl border border-line overflow-x-auto">
           <table class="w-full text-left text-xs">
-            <thead class="bg-navy-header text-white">
+            <thead class="bg-brand text-white">
               <tr>
                 <th class="px-4 py-3">Rule</th>
                 <th class="px-4 py-3">Premis Gejala (IF)</th>
@@ -1317,13 +1221,13 @@ function renderTentangMetode() {
                 <th class="px-4 py-3">Kesimpulan (THEN)</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-outline-variant/30">
+            <tbody class="divide-y divide-line">
               ${RULES.map(r => `
                 <tr>
-                  <td class="px-4 py-3 font-mono font-bold text-primary">${r.id}</td>
-                  <td class="px-4 py-3 font-mono text-secondary">${r.premises.join(" AND ")}</td>
-                  <td class="px-4 py-3 font-mono font-bold text-primary">${r.diseaseId}</td>
-                  <td class="px-4 py-3 font-semibold text-on-surface">${r.label}</td>
+                  <td class="px-4 py-3 font-mono font-bold text-ink">${r.id}</td>
+                  <td class="px-4 py-3 font-mono text-accent">${r.premises.join(" AND ")}</td>
+                  <td class="px-4 py-3 font-mono font-bold text-ink">${r.diseaseId}</td>
+                  <td class="px-4 py-3 font-semibold text-ink-secondary">${r.label}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -1333,14 +1237,14 @@ function renderTentangMetode() {
 
       <div class="space-y-3">
         <div>
-          <div class="font-mono text-xs font-bold text-secondary uppercase">03 / Sumber Pengetahuan</div>
-          <h2 class="text-2xl font-bold text-text-display mt-1">Knowledge Resource (Literatur 2022–2025)</h2>
+          <div class="font-mono text-xs font-semibold text-accent uppercase">03 / Sumber Pengetahuan</div>
+          <h2 class="text-2xl font-bold text-ink mt-1">Knowledge Resource (Literatur 2022-2025)</h2>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div class="bg-surface-white rounded-xl p-4 border border-outline-variant/40"><strong>Supriatin et al. (2022)</strong>: Implementasi metode forward chaining untuk mendiagnosa hama dan penyakit tanaman cabai rawit (Seminar Nasional CORISINDO).</div>
-          <div class="bg-surface-white rounded-xl p-4 border border-outline-variant/40"><strong>Alindi, Idmayanti, &amp; Lestari (2023)</strong>: Acuan 5 klasifikasi penyakit cabai (JITSI, Vol. 4 No. 2).</div>
-          <div class="bg-surface-white rounded-xl p-4 border border-outline-variant/40"><strong>Yasin, Mujiyono, &amp; Rohman (2024)</strong>: Contoh penerapan aturan IF–THEN pada penyakit tanaman cabai (Multimatrix, Vol. 6 No. 1).</div>
-          <div class="bg-surface-white rounded-xl p-4 border border-outline-variant/40"><strong>Nazelliana, Nurcahya, &amp; Purwanti (2025)</strong>: Acuan kode dan tabel keputusan 15 indikator gejala terpilih G1–G26 (JNKTI, Vol. 8 No. 6).</div>
+        <div class="bg-surface rounded-xl border border-line divide-y divide-line text-xs text-ink-secondary">
+          <div class="p-4"><strong class="text-ink">Supriatin et al. (2022)</strong> - Implementasi metode forward chaining untuk mendiagnosa hama dan penyakit tanaman cabai rawit (Seminar Nasional CORISINDO).</div>
+          <div class="p-4"><strong class="text-ink">Alindi, Idmayanti, &amp; Lestari (2023)</strong> - Acuan 5 klasifikasi penyakit cabai (JITSI, Vol. 4 No. 2).</div>
+          <div class="p-4"><strong class="text-ink">Yasin, Mujiyono, &amp; Rohman (2024)</strong> - Contoh penerapan aturan IF-THEN pada penyakit tanaman cabai (Multimatrix, Vol. 6 No. 1).</div>
+          <div class="p-4"><strong class="text-ink">Nazelliana, Nurcahya, &amp; Purwanti (2025)</strong> - Acuan kode dan tabel keputusan 15 indikator gejala terpilih G1-G26 (JNKTI, Vol. 8 No. 6).</div>
         </div>
       </div>
     </section>
@@ -1356,11 +1260,11 @@ function updateActiveNavStyles() {
     const isBrand = btn.querySelector("span.tracking-tight");
     if (isBrand) return;
     if (target === appState.route) {
-      btn.classList.add("bg-secondary-fixed", "text-on-secondary-fixed", "font-bold");
-      btn.classList.remove("text-on-surface-variant");
+      btn.classList.add("bg-brand", "text-white");
+      btn.classList.remove("text-ink-secondary", "hover:bg-surface-muted");
     } else {
-      btn.classList.remove("bg-secondary-fixed", "text-on-secondary-fixed", "font-bold");
-      btn.classList.add("text-on-surface-variant");
+      btn.classList.remove("bg-brand", "text-white");
+      btn.classList.add("text-ink-secondary", "hover:bg-surface-muted");
     }
   });
 }
@@ -1375,7 +1279,6 @@ function renderApp() {
 
   updateActiveNavStyles();
 
-  // Re-bind live search inputs cleanly without losing focus
   const disSearch = document.getElementById("disease-search-input");
   if (disSearch) {
     disSearch.addEventListener("input", e => {
