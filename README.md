@@ -2,7 +2,7 @@
 
 Aplikasi web sistem pakar berbasis aturan untuk membantu identifikasi awal penyakit tanaman cabai menggunakan metode Forward Chaining. Proyek ini disusun untuk memenuhi Tugas 3 Mata Kuliah Kecerdasan Artifisial.
 
-Demo langsung (GitHub Pages): [https://emzyjeppp.github.io/pakarcabai/](https://emzyjeppp.github.io/pakarcabai/)
+Demo langsung (GitHub Pages): [https://jeppp.is-a.dev/pakarcabai/](https://jeppp.is-a.dev/pakarcabai/)
 
 ## Ruang Lingkup dan Fitur
 
