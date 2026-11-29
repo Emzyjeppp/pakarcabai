@@ -1796,16 +1796,9 @@ function handleLoginSubmit(event) {
     appState.route = "admin";
     renderApp();
   } else {
-    appState.loginError = "Username atau kata sandi salah. Gunakan akun demo di bawah.";
+    appState.loginError = "Username atau kata sandi salah.";
     renderApp();
   }
-}
-
-function fillDemoCredentials() {
-  const uEl = document.getElementById("login-username");
-  const pEl = document.getElementById("login-password");
-  if (uEl) uEl.value = DEMO_ADMIN.username;
-  if (pEl) pEl.value = DEMO_ADMIN.password;
 }
 
 function renderLogin() {
@@ -1836,19 +1829,6 @@ function renderLogin() {
           <button type="submit" class="ui-transition w-full py-2.5 px-4 rounded-lg bg-brand text-white text-sm font-bold hover:bg-brand-hover">
             Masuk sebagai Admin
           </button>
-
-          <div class="pt-3 border-t border-line space-y-2">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-ink-secondary">Akun Demo Lokal:</span>
-              <button type="button" onclick="fillDemoCredentials()" class="font-bold text-accent hover:underline">Isi Otomatis</button>
-            </div>
-            <div class="font-mono text-xs bg-surface-muted px-3 py-2 rounded-lg text-ink">
-              User: <strong>${DEMO_ADMIN.username}</strong> | Sandi: <strong>${DEMO_ADMIN.password}</strong>
-            </div>
-            <p class="text-[11px] text-ink-muted leading-relaxed">
-              Mode Demo GitHub Pages: sesi disimpan secara lokal di peramban (sessionStorage) tanpa server backend.
-            </p>
-          </div>
         </form>
       </div>
     </section>
