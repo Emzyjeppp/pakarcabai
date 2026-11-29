@@ -9,7 +9,7 @@ Demo langsung (GitHub Pages): [https://jeppp.is-a.dev/pakarcabai/](https://jeppp
 Aplikasi memadukan alur pengalaman pengguna (UX) konsultasi bertahap dengan antarmuka sistem desain AgroClinical Precision:
 
 - **Beranda**: Ringkasan sistem pakar, status mesin inferensi, akses cepat fitur, ringkasan sesi terakhir, serta batasan sistem.
-- **Konsultasi (Forward Chaining Wizard)**: Pertanyaan gejala satu per layar yang mengikuti pohon keputusan, disertai panduan pengamatan, tombol kembali/reset, tombol skenario uji cepat (`TC-01` sampai `TC-07`), serta panel *Working Memory* dan status evaluasi aturan secara langsung.
+- **Konsultasi (Forward Chaining Wizard + Kamera Spesimen)**: Pertanyaan gejala satu per layar yang mengikuti pohon keputusan, disertai panduan pengamatan, tombol kembali/reset, tombol skenario uji cepat (`TC-01` sampai `TC-07`), panel *Working Memory* langsung, serta fitur kamera peramban (`getUserMedia` dan unggah foto) dengan pra-pemeriksaan warna piksel HSV di Canvas untuk mengarahkan cabang pertanyaan awal.
 - **Hasil Diagnosis dan Fallback**: Menampilkan dugaan penyakit (`P001` sampai `P005`), gejala pendukung, aturan `IF-THEN` yang aktif, dan saran penanganan awal; atau menampilkan pesan bahwa fakta belum memenuhi aturan apabila ada premis yang tidak terpenuhi.
 - **Daftar Penyakit**: Katalog 5 penyakit tanaman cabai lengkap dengan filter kategori, pencarian, saran penanganan awal, serta panel perbandingan pembeda antara Layu Fusarium (`P003`) dan Layu Bakteri Ralstonia (`P005`).
 - **Riwayat Konsultasi**: Penyimpanan riwayat sesi di peramban (`localStorage`), filter status, pratinjau bukti inferensi, dan opsi cetak atau simpan PDF.
@@ -72,4 +72,4 @@ Lalu akses `http://localhost:8080`.
 
 ## Batasan Sistem
 
-Rancangan dan simulasi ini disusun untuk kebutuhan akademik sebagai alat bantu konsultasi awal. Basis pengetahuan masih dibatasi pada 5 penyakit dan 15 gejala tanpa pengujian sampel lapangan maupun validasi langsung dari pakar fitopatologi, sehingga tidak mengklaim tingkat akurasi diagnosis tertentu. Konfirmasi dengan petugas pertanian lapangan tetap diperlukan sebelum tindakan pengendalian kimiawi.
+Rancangan dan simulasi ini disusun untuk kebutuhan akademik sebagai alat bantu konsultasi awal. Basis pengetahuan masih dibatasi pada 5 penyakit dan 15 gejala tanpa pengujian sampel lapangan maupun validasi langsung dari pakar fitopatologi, sehingga tidak mengklaim tingkat akurasi diagnosis tertentu. Fitur kamera menjalankan analisis warna piksel (HSV) secara lokal di peramban untuk membantu memilih cabang pertanyaan awal; kesimpulan akhir tetap ditentukan oleh aturan Forward Chaining berdasarkan jawaban pengguna. Konfirmasi dengan petugas pertanian lapangan tetap diperlukan sebelum tindakan pengendalian kimiawi.

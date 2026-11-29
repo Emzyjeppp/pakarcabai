@@ -391,6 +391,7 @@ const appState = {
   consultHistory: [],
   resultDiseaseId: null,
   activeTestLabel: "Manual",
+  leftPanelTab: "camera", // camera | reference
   diseaseFilter: "Semua",
   diseaseSearch: "",
   openAdviceId: null,
@@ -400,7 +401,248 @@ const appState = {
   activeMethodStep: 1
 };
 
+const cameraState = {
+  stream: null,
+  isLive: false,
+  facingMode: "environment",
+  plantPart: "daun", // buah | daun | batang
+  error: "",
+  capturedImage: null,
+  analysis: null
+};
+
+function rgbToHsv(r, g, b) {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const d = max - min;
+  let h = 0;
+  if (d !== 0) {
+    if (max === rn) h = ((gn - bn) / d) % 6;
+    else if (max === gn) h = (bn - rn) / d + 2;
+    else h = (rn - gn) / d + 4;
+    h = Math.round(h * 60);
+    if (h < 0) h += 360;
+  }
+  const s = max === 0 ? 0 : Math.round((d / max) * 100);
+  const v = Math.round(max * 100);
+  return { h, s, v };
+}
+
+function analyzeRgbaPixels(data, plantPart) {
+  let total = 0;
+  let green = 0;
+  let yellow = 0;
+  let dark = 0;
+  let pale = 0;
+  let red = 0;
+
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] < 128) continue;
+    total++;
+    const { h, s, v } = rgbToHsv(data[i], data[i + 1], data[i + 2]);
+    if (v < 28 || (h < 42 && s >= 20 && v < 52)) {
+      dark++;
+    } else if (s < 20 && v >= 55 && v <= 95) {
+      pale++;
+    } else if (h >= 75 && h <= 165 && s >= 22 && v >= 20) {
+      green++;
+    } else if (h >= 38 && h <= 74 && s >= 28 && v >= 35) {
+      yellow++;
+    } else if ((h <= 20 || h >= 340) && s >= 35 && v >= 28) {
+      red++;
+    }
+  }
+
+  const denom = total || 1;
+  const greenPct = Math.round((green / denom) * 100);
+  const yellowPct = Math.round((yellow / denom) * 100);
+  const darkPct = Math.round((dark / denom) * 100);
+  const palePct = Math.round((pale / denom) * 100);
+  const redPct = Math.round((red / denom) * 100);
+
+  let suggestedCode = "G9";
+  let suggestedTitle = "Pemeriksaan Buah (Cabang P001 Antraknosa)";
+  let reason = "Mulai pemeriksaan dari gejala bercak pada buah cabai (G9).";
+
+  if (plantPart === "buah") {
+    suggestedCode = "G9";
+    suggestedTitle = "Cabang Buah: Dugaan Awal P001 (Antraknosa)";
+    if (darkPct >= 6 || palePct >= 10) {
+      reason = `Terdeteksi area gelap/cokelat ${darkPct}% dan pucat ${palePct}% pada foto buah. Arahkan ke pertanyaan G9-G11.`;
+    } else {
+      reason = "Objek buah cabai dipilih. Arahkan ke pertanyaan gejala buah (G9-G11) untuk memastikan kondisi.";
+    }
+  } else if (plantPart === "daun") {
+    if (yellowPct > darkPct && yellowPct >= 12) {
+      suggestedCode = "G1";
+      suggestedTitle = "Cabang Daun Kuning: Dugaan Awal P004 (Virus Kuning)";
+      reason = `Dominasi warna kuning/klorosis ${yellowPct}% lebih tinggi dari bercak gelap (${darkPct}%). Prioritaskan cek G1-G3.`;
+    } else {
+      suggestedCode = "G13";
+      suggestedTitle = "Cabang Bercak Daun: Dugaan Awal P002 (Cercospora)";
+      reason = `Terdeteksi bercak gelap ${darkPct}% dan area pucat/kering ${palePct}% pada foto daun. Prioritaskan cek G13-G15.`;
+    }
+  } else if (plantPart === "batang") {
+    if (yellowPct >= 12) {
+      suggestedCode = "G21";
+      suggestedTitle = "Cabang Layu: Dugaan Awal P003 (Layu Fusarium)";
+      reason = `Terdapat warna kuning ${yellowPct}% pada foto tanaman layu. Prioritaskan cek Layu Fusarium (G21-G23).`;
+    } else {
+      suggestedCode = "G24";
+      suggestedTitle = "Cabang Layu: Dugaan Awal P005 (Layu Ralstonia)";
+      reason = `Daun masih didominasi hijau (${greenPct}%) dengan bagian gelap/cokelat (${darkPct}%). Prioritaskan cek Layu Ralstonia (G24-G26).`;
+    }
+  }
+
+  return {
+    totalPixels: total,
+    greenPct,
+    yellowPct,
+    darkPct,
+    palePct,
+    redPct,
+    plantPart,
+    suggestedCode,
+    suggestedTitle,
+    reason
+  };
+}
+
+function stopCameraStream() {
+  if (cameraState.stream) {
+    cameraState.stream.getTracks().forEach(t => t.stop());
+    cameraState.stream = null;
+  }
+  cameraState.isLive = false;
+}
+
+function attachVideoStreamIfReady() {
+  const videoEl = document.getElementById("camera-video");
+  if (videoEl && cameraState.stream && videoEl.srcObject !== cameraState.stream) {
+    videoEl.srcObject = cameraState.stream;
+    videoEl.play().catch(() => {});
+  }
+}
+
+async function startCameraStream() {
+  cameraState.error = "";
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    cameraState.error = "Peramban tidak mendukung akses kamera langsung. Gunakan tombol Unggah Foto di bawah.";
+    renderApp();
+    return;
+  }
+  stopCameraStream();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: { ideal: cameraState.facingMode },
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      },
+      audio: false
+    });
+    cameraState.stream = stream;
+    cameraState.isLive = true;
+    renderApp();
+  } catch (err) {
+    cameraState.isLive = false;
+    if (err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError")) {
+      cameraState.error = "Izin kamera ditolak. Izinkan akses kamera di browser atau gunakan Unggah Foto.";
+    } else if (err && err.name === "NotFoundError") {
+      cameraState.error = "Perangkat kamera tidak ditemukan. Gunakan tombol Unggah Foto untuk menganalisis gambar.";
+    } else {
+      cameraState.error = "Kamera gagal dibuka di lingkungan ini. Gunakan Unggah Foto sebagai alternatif.";
+    }
+    renderApp();
+  }
+}
+
+function switchCameraFacing() {
+  cameraState.facingMode = cameraState.facingMode === "environment" ? "user" : "environment";
+  if (cameraState.isLive) startCameraStream();
+}
+
+function processVisualSource(sourceEl, srcWidth, srcHeight) {
+  const sampleCanvas = document.createElement("canvas");
+  const sampleSize = 160;
+  sampleCanvas.width = sampleSize;
+  sampleCanvas.height = sampleSize;
+  const sCtx = sampleCanvas.getContext("2d", { willReadFrequently: true });
+  sCtx.drawImage(sourceEl, 0, 0, sampleSize, sampleSize);
+  const imgData = sCtx.getImageData(0, 0, sampleSize, sampleSize).data;
+  cameraState.analysis = analyzeRgbaPixels(imgData, cameraState.plantPart);
+
+  const thumbCanvas = document.createElement("canvas");
+  const maxW = 360;
+  const scale = srcWidth > 0 ? Math.min(1, maxW / srcWidth) : 1;
+  thumbCanvas.width = Math.max(120, Math.round((srcWidth || 360) * scale));
+  thumbCanvas.height = Math.max(90, Math.round((srcHeight || 240) * scale));
+  const tCtx = thumbCanvas.getContext("2d");
+  tCtx.drawImage(sourceEl, 0, 0, thumbCanvas.width, thumbCanvas.height);
+  cameraState.capturedImage = thumbCanvas.toDataURL("image/jpeg", 0.72);
+}
+
+function captureFromCamera() {
+  const videoEl = document.getElementById("camera-video");
+  if (!videoEl || !videoEl.videoWidth) {
+    cameraState.error = "Video kamera belum siap. Tunggu sebentar lalu coba ambil foto lagi.";
+    renderApp();
+    return;
+  }
+  processVisualSource(videoEl, videoEl.videoWidth, videoEl.videoHeight);
+  stopCameraStream();
+  cameraState.error = "";
+  renderApp();
+}
+
+function handleSpecimenUpload(event) {
+  const file = event.target && event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      processVisualSource(img, img.naturalWidth, img.naturalHeight);
+      stopCameraStream();
+      cameraState.error = "";
+      renderApp();
+    };
+    img.onerror = () => {
+      cameraState.error = "File gambar tidak dapat dibaca. Pilih gambar JPG atau PNG.";
+      renderApp();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function applyCameraBranchRecommendation() {
+  if (!cameraState.analysis) return;
+  appState.route = "konsultasi";
+  appState.consultPhase = "question";
+  appState.currentCode = cameraState.analysis.suggestedCode;
+  appState.consultHistory = [];
+  appState.resultDiseaseId = null;
+  appState.activeTestLabel = "Kamera (" + cameraState.analysis.suggestedCode + ")";
+  renderApp();
+}
+
+function startCameraConsultation() {
+  appState.route = "konsultasi";
+  appState.consultPhase = "question";
+  appState.currentCode = "G9";
+  appState.consultHistory = [];
+  appState.resultDiseaseId = null;
+  appState.activeTestLabel = "Manual";
+  appState.leftPanelTab = "camera";
+  renderApp();
+}
+
 function navigateTo(route) {
+  if (route !== "konsultasi") stopCameraStream();
   appState.route = route;
   const mobileNav = document.getElementById("mobile-nav");
   if (mobileNav) mobileNav.classList.add("hidden");
@@ -409,6 +651,7 @@ function navigateTo(route) {
 }
 
 function startNewConsultation() {
+  stopCameraStream();
   appState.route = "konsultasi";
   appState.consultPhase = "question";
   appState.currentCode = "G9";
@@ -428,9 +671,11 @@ function recordSessionToHistory(status, diseaseId) {
     diseaseId: diseaseId || null,
     ruleId: diseaseId ? DISEASES[diseaseId].ruleId : null,
     factsYes,
-    answers: [...appState.consultHistory]
+    answers: [...appState.consultHistory],
+    specimenImage: cameraState.capturedImage || null
   };
   list.unshift(newItem);
+  if (list.length > 15) list.length = 15;
   saveHistory(list);
   appState.selectedHistoryId = newItem.id;
 }
@@ -525,8 +770,12 @@ function renderBeranda() {
               <span class="material-symbols-outlined text-[18px]">clinical_notes</span>
               <span>Mulai Konsultasi</span>
             </button>
-            <button type="button" onclick="navigateTo('daftar-penyakit')" class="ui-transition inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface text-ink border border-line font-semibold text-sm hover:bg-surface-muted">
-              <span>Lihat Daftar Penyakit</span>
+            <button type="button" onclick="startCameraConsultation()" class="ui-transition inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface text-ink border border-line font-semibold text-sm hover:bg-surface-muted">
+              <span class="material-symbols-outlined text-[18px] text-accent">photo_camera</span>
+              <span>Deteksi Kamera Cabai</span>
+            </button>
+            <button type="button" onclick="navigateTo('daftar-penyakit')" class="ui-transition inline-flex items-center gap-2 px-4 py-3 rounded-lg text-ink-secondary font-semibold text-sm hover:text-ink">
+              <span>Daftar Penyakit</span>
             </button>
           </div>
         </div>
@@ -689,6 +938,129 @@ function renderRulesStatusRows() {
       </tr>
     `;
   }).join("");
+}
+
+function renderCameraLeftContent() {
+  const parts = [
+    { id: "daun", label: "Daun Cabai" },
+    { id: "buah", label: "Buah Cabai" },
+    { id: "batang", label: "Batang / Layu" }
+  ];
+
+  const a = cameraState.analysis;
+
+  let viewportHtml = "";
+  if (cameraState.isLive) {
+    viewportHtml = `
+      <div class="relative h-56 bg-ink overflow-hidden">
+        <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+        <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-ink/80 text-white font-mono text-[11px]">KAMERA AKTIF</div>
+      </div>
+    `;
+  } else if (cameraState.capturedImage) {
+    viewportHtml = `
+      <div class="relative h-56 bg-surface-muted overflow-hidden">
+        <img src="${cameraState.capturedImage}" alt="Foto spesimen cabai" class="w-full h-full object-cover" />
+      </div>
+    `;
+  } else {
+    viewportHtml = `
+      <div class="h-44 bg-surface-muted flex flex-col items-center justify-center text-center px-5 gap-2">
+        <span class="material-symbols-outlined text-[32px] text-ink-muted">photo_camera</span>
+        <div class="text-xs font-semibold text-ink">Arahkan kamera ke buah, daun, atau batang cabai</div>
+        <div class="text-[11px] text-ink-muted">Berjalan 100% di peramban (HTTPS GitHub Pages) tanpa mengunggah foto ke server.</div>
+      </div>
+    `;
+  }
+
+  const analysisHtml = a ? `
+    <div class="pt-4 border-t border-line space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-[11px] font-bold text-accent uppercase">Hasil Pra-Pemeriksaan Piksel (HSV)</span>
+        <span class="font-mono text-[11px] text-ink-muted">Sampel ${a.totalPixels} px</span>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div>
+          <div class="flex justify-between mb-1"><span class="text-ink-secondary">Hijau Sehat</span><span class="font-mono font-bold text-ink">${a.greenPct}%</span></div>
+          <div class="h-1.5 bg-surface-muted rounded-full overflow-hidden"><div class="h-full bg-leaf" style="width:${a.greenPct}%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span class="text-ink-secondary">Kuning / Klorosis</span><span class="font-mono font-bold text-ink">${a.yellowPct}%</span></div>
+          <div class="h-1.5 bg-surface-muted rounded-full overflow-hidden"><div class="h-full bg-amber-500" style="width:${a.yellowPct}%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span class="text-ink-secondary">Bercak Gelap / Cokelat</span><span class="font-mono font-bold text-ink">${a.darkPct}%</span></div>
+          <div class="h-1.5 bg-surface-muted rounded-full overflow-hidden"><div class="h-full bg-warn" style="width:${a.darkPct}%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span class="text-ink-secondary">Area Pucat / Kering</span><span class="font-mono font-bold text-ink">${a.palePct}%</span></div>
+          <div class="h-1.5 bg-surface-muted rounded-full overflow-hidden"><div class="h-full bg-slate-400" style="width:${a.palePct}%"></div></div>
+        </div>
+      </div>
+
+      <div class="border-l-2 border-accent pl-3 py-1 space-y-1">
+        <div class="font-bold text-xs text-ink">${a.suggestedTitle}</div>
+        <p class="text-xs text-ink-secondary leading-relaxed">${a.reason}</p>
+      </div>
+
+      <button type="button" onclick="applyCameraBranchRecommendation()" class="ui-transition w-full py-2.5 px-3 rounded-lg bg-brand text-white text-xs font-bold hover:bg-brand-hover">
+        Mulai Pertanyaan dari ${a.suggestedCode}
+      </button>
+
+      <p class="text-[11px] text-ink-muted leading-relaxed">
+        Analisis warna piksel hanya membantu memilih cabang pertanyaan awal; kesimpulan akhir tetap ditentukan oleh aturan Forward Chaining.
+      </p>
+    </div>
+  ` : "";
+
+  return `
+    ${viewportHtml}
+    <div class="p-4 space-y-4">
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-bold text-ink-muted uppercase">Objek yang Difoto</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          ${parts.map(p => `
+            <button type="button" onclick="cameraState.plantPart='${p.id}'; if(cameraState.capturedImage){ const im=document.createElement('img'); im.onload=()=>{processVisualSource(im,im.naturalWidth,im.naturalHeight); renderApp();}; im.src=cameraState.capturedImage; } else { renderApp(); }" class="ui-transition py-1.5 px-2 rounded-md text-xs font-semibold border ${cameraState.plantPart === p.id ? "bg-brand text-white border-brand" : "bg-surface text-ink-secondary border-line hover:bg-surface-muted"}">${p.label}</button>
+          `).join("")}
+        </div>
+      </div>
+
+      ${cameraState.error ? `
+        <div class="border-l-2 border-warn-line bg-warn-tint px-3 py-2 text-xs text-warn">${cameraState.error}</div>
+      ` : ""}
+
+      <div class="flex flex-wrap gap-2">
+        ${!cameraState.isLive ? `
+          <button type="button" onclick="startCameraStream()" class="ui-transition flex-1 py-2 px-3 rounded-lg bg-brand text-white text-xs font-bold hover:bg-brand-hover inline-flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">videocam</span>
+            <span>Buka Kamera</span>
+          </button>
+        ` : `
+          <button type="button" onclick="captureFromCamera()" class="ui-transition flex-1 py-2 px-3 rounded-lg bg-leaf text-white text-xs font-bold hover:bg-emerald-700 inline-flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+            <span>Ambil Foto &amp; Analisis</span>
+          </button>
+          <button type="button" onclick="switchCameraFacing()" class="ui-transition py-2 px-3 rounded-lg bg-surface border border-line text-ink text-xs font-semibold hover:bg-surface-muted" title="Ganti Kamera Depan/Belakang">Putar</button>
+          <button type="button" onclick="stopCameraStream(); renderApp();" class="ui-transition py-2 px-3 rounded-lg bg-surface border border-line text-warn text-xs font-semibold hover:bg-warn-tint">Tutup</button>
+        `}
+
+        <label class="ui-transition flex-1 py-2 px-3 rounded-lg bg-surface border border-line text-ink text-xs font-bold hover:bg-surface-muted inline-flex items-center justify-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">upload_file</span>
+          <span>Unggah Foto</span>
+          <input type="file" accept="image/*" capture="environment" onchange="handleSpecimenUpload(event)" class="hidden" />
+        </label>
+      </div>
+
+      ${cameraState.capturedImage ? `
+        <div class="flex justify-end">
+          <button type="button" onclick="cameraState.capturedImage=null; cameraState.analysis=null; renderApp();" class="text-[11px] font-semibold text-ink-muted hover:text-warn">Hapus Foto Spesimen</button>
+        </div>
+      ` : ""}
+
+      ${analysisHtml}
+    </div>
+  `;
 }
 
 function renderKonsultasi() {
@@ -857,14 +1229,25 @@ function renderKonsultasi() {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 space-y-6">
           <div class="bg-surface rounded-xl border border-line overflow-hidden">
-            <div class="h-52 bg-surface-muted">
-              <img src="${leftImage}" onerror="this.src='${makeFallbackSvgDataUri(leftCaption)}'" alt="${leftCaption}" class="w-full h-full object-cover" />
+            <div class="grid grid-cols-2 border-b border-line text-xs font-bold">
+              <button type="button" onclick="appState.leftPanelTab='camera'; renderApp();" class="ui-transition py-2.5 px-3 text-center ${appState.leftPanelTab === "camera" ? "bg-brand text-white" : "bg-surface text-ink-secondary hover:bg-surface-muted"}">
+                Kamera / Foto Cabai
+              </button>
+              <button type="button" onclick="stopCameraStream(); appState.leftPanelTab='reference'; renderApp();" class="ui-transition py-2.5 px-3 text-center ${appState.leftPanelTab === "reference" ? "bg-brand text-white" : "bg-surface text-ink-secondary hover:bg-surface-muted"}">
+                Referensi Gejala
+              </button>
             </div>
-            <div class="p-4 space-y-1">
-              <div class="font-mono text-[11px] font-semibold text-accent uppercase">Referensi Pengamatan</div>
-              <div class="font-bold text-sm text-ink">${leftCaption}</div>
-              <p class="text-xs text-ink-secondary">Pembanding visual saat mengamati tanaman. Mesin inferensi memproses jawaban Ya/Tidak, bukan pemindaian kamera otomatis.</p>
-            </div>
+
+            ${appState.leftPanelTab === "camera" ? renderCameraLeftContent() : `
+              <div class="h-52 bg-surface-muted">
+                <img src="${leftImage}" onerror="this.src='${makeFallbackSvgDataUri(leftCaption)}'" alt="${leftCaption}" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 space-y-1">
+                <div class="font-mono text-[11px] font-semibold text-accent uppercase">Referensi Pengamatan</div>
+                <div class="font-bold text-sm text-ink">${leftCaption}</div>
+                <p class="text-xs text-ink-secondary">Pembanding visual saat mengamati tanaman cabai di lapangan.</p>
+              </div>
+            `}
           </div>
 
           <div class="space-y-2 border-t border-line pt-4">
@@ -1071,7 +1454,7 @@ function renderRiwayat() {
             <div class="p-6 text-center text-sm text-ink-muted">Tidak ada riwayat yang cocok dengan filter.</div>
           ` : filtered.map(item => {
             const dis = item.diseaseId ? DISEASES[item.diseaseId] : null;
-            const imgSrc = dis ? dis.image : makeFallbackSvgDataUri("Fakta Belum Lengkap", "#9A3412");
+            const imgSrc = item.specimenImage || (dis ? dis.image : makeFallbackSvgDataUri("Fakta Belum Lengkap", "#9A3412"));
             const isSel = selected && selected.id === item.id;
             return `
               <div class="p-4 flex flex-col sm:flex-row gap-4 items-start ${isSel ? "bg-surface-muted/70" : ""}">
@@ -1104,7 +1487,7 @@ function renderRiwayat() {
               </div>
               <div class="p-5 space-y-4">
                 <div class="flex gap-3.5 items-center">
-                  <img src="${selDis ? selDis.image : makeFallbackSvgDataUri("Parsial", "#9A3412")}" onerror="this.src='${makeFallbackSvgDataUri("PakarCabai")}'" alt="Preview hasil" class="w-16 h-16 rounded-lg object-cover bg-surface-muted border border-line shrink-0" />
+                  <img src="${selected.specimenImage || (selDis ? selDis.image : makeFallbackSvgDataUri("Parsial", "#9A3412"))}" onerror="this.src='${makeFallbackSvgDataUri("PakarCabai")}'" alt="Preview hasil" class="w-16 h-16 rounded-lg object-cover bg-surface-muted border border-line shrink-0" />
                   <div>
                     <div class="font-mono text-[11px] text-ink-muted">${selected.timestamp}</div>
                     <div class="font-bold text-base text-ink">${selDis ? `${selDis.code}: ${selDis.name}` : "Diagnosis Belum Dapat Ditentukan"}</div>
@@ -1278,6 +1661,7 @@ function renderApp() {
   else if (appState.route === "tentang-metode") root.innerHTML = renderTentangMetode();
 
   updateActiveNavStyles();
+  attachVideoStreamIfReady();
 
   const disSearch = document.getElementById("disease-search-input");
   if (disSearch) {
